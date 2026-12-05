@@ -9,7 +9,7 @@ summary: "A shop owner creates and edits the one public profile of their butcher
 
 ## Purpose
 
-The first marketplace feature of {{project.name}} (see [[what-is]]). A user registered with the ShopOwner role creates the profile of their butcher shop and keeps it up to date; customers and anonymous visitors browse the shop list, filter it by city and open a shop's details. Product offers and orders will hang off the shop later, so the `Shop` aggregate and its owner link are the anchor for those features.
+The first marketplace feature of {{project.name}} (see [[what-is]]). A user registered with the ShopOwner role creates the profile of their butcher shop and keeps it up to date; customers and anonymous visitors browse the shop list, filter it by city and open a shop's details. Product offers ([[product-catalog]]) and, later, orders hang off the shop, so the `Shop` aggregate and its owner link are the anchor for those features.
 
 ## Core Concepts
 

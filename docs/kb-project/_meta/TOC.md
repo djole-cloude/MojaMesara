@@ -19,6 +19,7 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 ## 03 Features
 
 - [Feature Docs — How They Are Organised](../03_FEATURES/README.md) — What goes in 03_FEATURES: one map per feature area with its code locations and the business rules that bite, the house style every feature doc follows, and the list of areas not documented yet.
+- [Product Catalog](../03_FEATURES/product-catalog.md) — A shop owner keeps the products of their own shop (name, category, price in RSD per unit, availability) and anyone can browse a shop's products; owner routes resolve the shop from the current user and find a product by its id and that shop together, so another shop's product is always NotFound.
 - [Shop Profile](../03_FEATURES/shop-profile.md) — A shop owner creates and edits the one public profile of their butcher shop (name, address, phone, description, weekly opening hours) and anyone can list and read profiles; the owner always comes from the current user, never from a route or body value.
 
 ## 04 Standards

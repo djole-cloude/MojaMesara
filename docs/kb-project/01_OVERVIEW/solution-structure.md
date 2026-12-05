@@ -83,25 +83,25 @@ UI areas follow what the user sees (for example a shop page shows products), so 
 
 ### Feature folders (Application)
 
-One (1): `Shops` (`Commands/`, `Queries/`; see [[shop-profile]]). Account work is an auth-transport exception and lives behind `IAccountService` (Application `Abstractions/`), not in a feature folder. The next features are expected around Product, Customer and Order (see [[what-is]]).
+Two (2): `Shops` (`Commands/`, `Queries/`; see [[shop-profile]]) and `Products` (`Commands/`, `Queries/`, plus `OwnerShopLookup`; see [[product-catalog]]). Account work is an auth-transport exception and lives behind `IAccountService` (Application `Abstractions/`), not in a feature folder. The next features are expected around Customer and Order (see [[what-is]]).
 
 Shared Application folders: `Abstractions/` (ports: `ICurrentUser`, `IAccountService`, the repositories and the unit of work, see the project [[persistence]] overlay), `Mappers/`, `Extensions/`.
 
 ### Domain areas
 
-One (1): `Aggregates/Shops/`. Base class `AggregateRoot<TId>` lives in `Common/`.
+Two (2): `Aggregates/Shops/`, `Aggregates/Products/`. Base class `AggregateRoot<TId>` lives in `Common/`.
 
 ### API endpoint groups
 
-Two (2): `Account` (`/v1/account`, see [[authentication]]), `Shops` (`/v1/shops`).
+Three (3): `Account` (`/v1/account`, see [[authentication]]), `Shops` (`/v1/shops`), `Products` (`/v1/shops/{shopId}/products`, `/v1/products/{productId}` and `/v1/shops/mine/products`; mapped with full patterns because they span two path roots).
 
 ### UI areas
 
-Three (3): `Account`, `Home`, `Shops`.
+Four (4): `Account`, `Home`, `Products`, `Shops`. The shop page (`Shops`) embeds the `Products` component `ShopProducts`.
 
 ### HTTP client areas
 
-Two (2): `Account`, `Shops`. Every request and response type is also listed in `ApiJsonContext`.
+Three (3): `Account`, `Products`, `Shops`. Every request and response type is also listed in `ApiJsonContext`.
 
 ## Regenerating this file
 

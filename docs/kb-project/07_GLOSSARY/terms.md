@@ -19,12 +19,18 @@ Definitions for terms that appear repeatedly in code, issues and conversations. 
 |---|---|
 | **Customer** | A user with the self-service role `Customer`; buys from shops. No customer aggregate exists yet |
 | **Daily opening hours** | `DailyOpeningHours`: a shop's opening and closing wall-clock time on one weekday, or closed. Child of `Shop` |
+| **Availability** | `Product.IsAvailable`: whether the shop has the product right now. An unavailable product stays listed, shown as "Trenutno nema" |
+| **Category** | `ProductCategory`: the kind of meat (Beef, Pork, Chicken, Lamb, CuredMeat, Other); "Junetina" … "Ostalo" in the UI |
+| **My products** | The signed-in shop owner's own products, addressed as `/v1/shops/mine/products`; products of another shop answer NotFound |
 | **My shop** | The signed-in shop owner's own shop, addressed as `/v1/shops/mine`; never by id on the write path |
 | **Normalized city** | `Shop.NormalizedCity`: the trimmed, upper-cased city used by the city filter |
-| **Owner** | The authenticated user an aggregate belongs to; for a shop, `Shop.OwnerUserId` (see [[owner-only-writes]]) |
+| **Owner** | The authenticated user an aggregate belongs to; for a shop, `Shop.OwnerUserId`; for a product, the owner of its shop (see [[owner-only-writes]]) |
+| **Price** | `Product.Price`: Serbian dinars (RSD) per unit, greater than zero, at most two decimals, never rounded silently |
+| **Product** | Aggregate root `Product`: one item a shop sells, belonging to exactly one shop (see [[product-catalog]]) |
 | **Shop** | Aggregate root `Shop`: one butcher shop's public profile. One per shop-owner account in v1 |
 | **Shop owner** | A user with the self-service role `ShopOwner`; may create and change exactly one shop |
 | **Shop profile** | The public data of a shop: name, address, phone, description, opening hours (see [[shop-profile]]) |
+| **Unit** | `ProductUnit`: what a price is for (Kilogram, Piece, HundredGrams); "kg", "komad", "100 g" in the UI |
 
 ### UI vocabulary (Serbian, Latin script)
 
@@ -38,9 +44,15 @@ The UI speaks Serbian; code, comments and the knowledge base stay English.
 | **Zatvoreno** | Closed (a day without hours) |
 | **Grad** | City |
 | **Sačuvaj** | Save |
+| **Ponuda** | The shop's products (section on the shop page) |
+| **Moji proizvodi** | My products (the owner's product page) |
+| **Trenutno nema** | Currently unavailable (badge on an unavailable product) |
+| **Na stanju** | In stock (the availability switch) |
+| **Junetina, Svinjetina, Piletina, Jagnjetina, Suhomesnato, Ostalo** | Beef, pork, chicken, lamb, cured meat, other (the categories) |
 
 ## Related Files
 
 - [[what-is]]
 - [[domain-conventions]]
 - [[shop-profile]]
+- [[product-catalog]]

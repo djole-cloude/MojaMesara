@@ -39,6 +39,7 @@ Every feature doc is created from core `_templates/feature.md` and has this shap
 | Doc | Feature | Areas in code |
 |---|---|---|
 | [[shop-profile]] | Shop profile: public list and details, the owner's create and edit | Application `Shops/`, UI `Features/Shops/` |
+| [[product-catalog]] | Product catalog: a shop's public products, the owner's add, edit, delete and availability | Application `Products/`, UI `Features/Products/` (shown on the shop page too) |
 
 ### Not documented yet
 
