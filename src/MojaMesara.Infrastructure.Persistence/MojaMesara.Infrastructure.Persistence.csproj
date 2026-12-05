@@ -7,4 +7,8 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The SQL translation tests read the query classes' queries without a database. -->
+    <InternalsVisibleTo Include="MojaMesara.Tests.Integration" />
+  </ItemGroup>
 </Project>

@@ -4,6 +4,7 @@ using ForEach.Conduit.Dispatching;
 using Microsoft.Extensions.DependencyInjection;
 using MojaMesara.Application.Abstractions;
 using MojaMesara.Application.Extensions;
+using MojaMesara.Domain.Aggregates.Orders;
 using MojaMesara.Domain.Aggregates.Products;
 using MojaMesara.Domain.Aggregates.Shops;
 using NSubstitute;
@@ -29,6 +30,9 @@ public sealed class ApplicationLayerRegistrationTests
         services.AddSingleton(Substitute.For<IRepository<Shop>>());
         services.AddSingleton(Substitute.For<IReadOnlyRepository<Product>>());
         services.AddSingleton(Substitute.For<IRepository<Product>>());
+        services.AddSingleton(Substitute.For<IReadOnlyRepository<Order>>());
+        services.AddSingleton(Substitute.For<IRepository<Order>>());
+        services.AddSingleton(Substitute.For<IShopOrderCustomerReader>());
         services.AddSingleton(Substitute.For<IUnitOfWork>());
         services.AddSingleton(Substitute.For<ICurrentUser>());
         services.AddSingleton(TimeProvider.System);

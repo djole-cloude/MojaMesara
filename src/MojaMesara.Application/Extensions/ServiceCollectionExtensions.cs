@@ -12,6 +12,7 @@ public static partial class ServiceCollectionExtensions
         // One Add{Feature}Handlers() call per feature, each in ServiceCollectionExtensions.{Feature}.cs.
         services.AddShopsHandlers();
         services.AddProductsHandlers();
+        services.AddOrdersHandlers();
         return services;
     }
 }
