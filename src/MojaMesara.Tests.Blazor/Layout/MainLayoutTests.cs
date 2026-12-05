@@ -47,6 +47,29 @@ public sealed class MainLayoutTests : UiTestContext
     }
 
     [Fact]
+    public void ShopOwnerSeesMyProducts()
+    {
+        Authorization.SetAuthorized("mesar@example.test");
+        Authorization.SetRoles(AuthRoles.ShopOwner);
+
+        var cut = Render<MainLayout>();
+
+        cut.Find("a.nav-my-products").TextContent.Should().Be("Moji proizvodi");
+        cut.Find("a.nav-my-products").GetAttribute("href").Should().Be("my-shop/products");
+    }
+
+    [Fact]
+    public void CustomerDoesNotSeeMyProducts()
+    {
+        Authorization.SetAuthorized("kupac@example.test");
+        Authorization.SetRoles(AuthRoles.Customer);
+
+        var cut = Render<MainLayout>();
+
+        cut.FindAll("a.nav-my-products").Should().BeEmpty();
+    }
+
+    [Fact]
     public void NavigationLinksAreBaseRelative()
     {
         Authorization.SetAuthorized("mesar@example.test");

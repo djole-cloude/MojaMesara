@@ -18,7 +18,8 @@
       <NavLink href="./" Match="NavLinkMatch.All" class="nav-link">Početna</NavLink>
       <NavLink href="shops" class="nav-link nav-shops">Mesare</NavLink>
       <AuthorizeView Roles="@AuthRoles.ShopOwner">
-        <NavLink href="my-shop" class="nav-link nav-my-shop">Moja mesara</NavLink>
+        <NavLink href="my-shop" Match="NavLinkMatch.All" class="nav-link nav-my-shop">Moja mesara</NavLink>
+        <NavLink href="my-shop/products" class="nav-link nav-my-products">Moji proizvodi</NavLink>
       </AuthorizeView>
       <a href="./#kako-radi" class="nav-link">Kako radi</a>
       <a href="./#za-mesare" class="nav-link">Za mesare</a>

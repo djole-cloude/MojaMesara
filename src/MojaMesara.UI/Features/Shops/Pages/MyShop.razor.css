@@ -17,6 +17,19 @@
   margin: 0;
 }
 
+.products-link-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.products-link-card p {
+  margin: 0;
+}
+
 .form-section {
   display: grid;
   gap: var(--space-4);

@@ -59,6 +59,26 @@ public sealed class MyShopPageTests : UiTestContext
     }
 
     [Fact]
+    public void OwnerWithShopIsLinkedToTheirProducts()
+    {
+        ShopsApi.GetMyShopAsync(Arg.Any<CancellationToken>()).Returns(Existing);
+
+        var cut = Render<MyShop>();
+
+        cut.Find("a.products-link").GetAttribute("href").Should().Be("my-shop/products");
+    }
+
+    [Fact]
+    public async Task OwnerWithoutShopSeesNoProductsLink()
+    {
+        await GivenNoShopAsync();
+
+        var cut = Render<MyShop>();
+
+        cut.FindAll("a.products-link").Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task MissingRequiredFieldsAreNotSent()
     {
         await GivenNoShopAsync();

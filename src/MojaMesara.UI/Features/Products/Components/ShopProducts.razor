@@ -1,0 +1,51 @@
+<section class="card card-body shop-products" aria-labelledby="products-title">
+  <h2 id="products-title">Ponuda</h2>
+
+  @if (_error is not null)
+  {
+    <div class="alert alert-error error" role="alert">@_error</div>
+  }
+  else if (_products is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje ponude...</p>
+  }
+  else if (_products.Count == 0)
+  {
+    <div class="products-empty">
+      <p class="muted">Ova mesara još nije dodala proizvode. Pozovi je ili svrati u radnju, a do tada pogledaj i druge mesare.</p>
+      <a href="shops" class="btn btn-secondary">Pogledaj druge mesare</a>
+    </div>
+  }
+  else
+  {
+    <div class="category-filters" role="group" aria-label="Filtriraj po vrsti mesa">
+      <button type="button" class="chip" aria-pressed="@Pressed(null)" @onclick="() => Select(null)">Sve</button>
+      @foreach (var category in PresentCategories)
+      {
+        <button type="button" class="chip" data-category="@category" aria-pressed="@Pressed(category)" @onclick="() => Select(category)">@ProductText.CategoryName(category)</button>
+      }
+    </div>
+
+    <ul class="product-grid">
+      @foreach (var product in Visible)
+      {
+        <li class="@CardClass(product)" data-product="@product.ProductId">
+          <img src="@ProductText.ImageFor(product.Category)" alt="" width="72" height="72" class="product-image" />
+          <div class="product-text">
+            <span class="product-category">@ProductText.CategoryName(product.Category)</span>
+            <h3 class="product-name">@product.Name</h3>
+            @if (product.Description is not null)
+            {
+              <p class="product-description">@product.Description</p>
+            }
+            <p class="product-price">@ProductText.PricePerUnit(product.Price, product.Unit)</p>
+            @if (!product.IsAvailable)
+            {
+              <span class="badge unavailable-badge">@ProductText.Unavailable</span>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

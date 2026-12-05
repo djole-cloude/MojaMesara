@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ostalo">
+  <rect width="120" height="120" rx="28" fill="#f6e7e9"/>
+  <path d="M22 60h76" stroke="#c8963e" stroke-width="4" stroke-linecap="round"/>
+  <rect x="30" y="48" width="16" height="24" rx="6" fill="#9b2335"/>
+  <rect x="52" y="46" width="16" height="28" rx="6" fill="#d1606a"/>
+  <rect x="74" y="48" width="16" height="24" rx="6" fill="#7a1a29"/>
+  <circle cx="98" cy="60" r="5" fill="#faf7f2"/>
+  <path d="M34 56h8M56 56h8M78 56h8" stroke="#f6e7e9" stroke-width="3" stroke-linecap="round"/>
+</svg>

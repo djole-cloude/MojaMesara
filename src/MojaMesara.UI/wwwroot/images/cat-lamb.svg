@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Jagnjetina">
+  <rect width="120" height="120" rx="28" fill="#f6e7e9"/>
+  <path d="M30 70c0-14 12-24 26-24 12 0 20 8 20 18 0 14-12 22-26 22-12 0-20-6-20-16z" fill="#b8434f"/>
+  <path d="M38 66c6-6 16-7 24-3" stroke="#f6e7e9" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="70" y="34" width="9" height="34" rx="4.5" fill="#faf7f2" transform="rotate(40 74 51)"/>
+  <circle cx="88" cy="34" r="6" fill="#faf7f2"/>
+  <circle cx="94" cy="40" r="5" fill="#faf7f2"/>
+  <path d="M30 88h52" stroke="#c8963e" stroke-width="4" stroke-linecap="round"/>
+</svg>

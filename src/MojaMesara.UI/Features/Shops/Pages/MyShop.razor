@@ -26,6 +26,13 @@
         <p class="intro">Još nemaš mesaru na MojojMesari. Popuni podatke i sačuvaj da bi je otvorio, a kupci će je odmah videti.</p>
       </div>
     }
+    else
+    {
+      <div class="card card-body products-link-card">
+        <p>Ponudu, cene i šta je trenutno na stanju uređuješ na posebnoj stranici.</p>
+        <a href="my-shop/products" class="btn btn-secondary products-link">Moji proizvodi</a>
+      </div>
+    }
 
     <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" class="form shop-form">
       <DataAnnotationsValidator />

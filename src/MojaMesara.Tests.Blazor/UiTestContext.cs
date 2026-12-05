@@ -3,7 +3,9 @@ using Bunit.TestDoubles;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 using MojaMesara.Contracts.Account;
+using MojaMesara.Contracts.Products;
 using MojaMesara.Infrastructure.HttpClients.ApiClients.Account;
+using MojaMesara.Infrastructure.HttpClients.ApiClients.Products;
 using MojaMesara.Infrastructure.HttpClients.ApiClients.Shops;
 using MojaMesara.UI.Authentication;
 using NSubstitute;
@@ -22,6 +24,9 @@ public abstract class UiTestContext : BunitContext
 
         Services.AddSingleton(AccountApi);
         Services.AddSingleton(ShopsApi);
+        ProductsApi.ListShopProductsAsync(Arg.Any<Guid>(), Arg.Any<ProductCategory?>(), Arg.Any<CancellationToken>())
+            .Returns(Array.Empty<ProductDto>());
+        Services.AddSingleton(ProductsApi);
         Services.AddSingleton(new ApiAuthenticationStateProvider(AccountApi));
         Services.AddSingleton<TimeProvider>(Time);
         Authorization = AddAuthorization();
@@ -30,6 +35,8 @@ public abstract class UiTestContext : BunitContext
     protected IAccountApiClient AccountApi { get; } = Substitute.For<IAccountApiClient>();
 
     protected IShopsApiClient ShopsApi { get; } = Substitute.For<IShopsApiClient>();
+
+    protected IProductsApiClient ProductsApi { get; } = Substitute.For<IProductsApiClient>();
 
     protected FakeTimeProvider Time { get; } = new();
 

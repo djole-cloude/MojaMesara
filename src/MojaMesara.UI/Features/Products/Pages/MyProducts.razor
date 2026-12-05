@@ -1,0 +1,174 @@
+@page "/my-shop/products"
+@attribute [Authorize(Roles = AuthRoles.ShopOwner)]
+
+<PageTitle>Moji proizvodi - MojaMesara</PageTitle>
+
+<div class="container my-products-page">
+  <header class="page-heading">
+    <span class="eyebrow">Upravljanje</span>
+    <h1>Moji proizvodi</h1>
+    <p class="lead">Ovo kupci vide u ponudi tvoje mesare. Proizvod koji privremeno nemaš označi kao nedostupan umesto da ga brišeš.</p>
+  </header>
+
+  @if (_loadError is not null)
+  {
+    <div class="alert alert-error error" role="alert">@_loadError</div>
+  }
+  else if (_noShop)
+  {
+    <div class="card card-body no-shop">
+      <h2>Prvo otvori svoju mesaru</h2>
+      <p class="muted">Proizvodi se prikazuju na stranici tvoje mesare, pa nju treba napraviti pre prvog proizvoda.</p>
+      <a href="my-shop" class="btn btn-primary open-shop">Otvori mesaru</a>
+    </div>
+  }
+  else if (_products is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+  }
+  else
+  {
+    @if (_status is not null)
+    {
+      <p class="success" role="status">&#10003; @_status</p>
+    }
+    @if (_rowError is not null)
+    {
+      <div class="alert alert-error row-error" role="alert">@_rowError</div>
+    }
+
+    @if (_form is null)
+    {
+      <button type="button" class="btn btn-primary add-product" @onclick="StartNew">+ Dodaj proizvod</button>
+    }
+    else
+    {
+      <section class="card card-body product-form-panel" aria-labelledby="form-title">
+        <h2 id="form-title">@(_editingId is null ? "Novi proizvod" : "Izmeni proizvod")</h2>
+        <EditForm EditContext="_editContext" OnSubmit="SaveAsync" class="form product-form">
+          <DataAnnotationsValidator />
+
+          <div class="form-field">
+            <label for="product-name">Naziv</label>
+            <InputText id="product-name" placeholder="npr. Juneći biftek" @bind-Value="_form.Name" />
+            <ValidationMessage For="() => _form.Name" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="product-category">Vrsta mesa</label>
+              <InputSelect id="product-category" @bind-Value="_form.Category">
+                @foreach (var category in ProductText.Categories)
+                {
+                  <option value="@category">@ProductText.CategoryName(category)</option>
+                }
+              </InputSelect>
+            </div>
+            <div class="form-field">
+              <label for="product-unit">Cena za</label>
+              <InputSelect id="product-unit" @bind-Value="_form.Unit">
+                @foreach (var unit in ProductText.Units)
+                {
+                  <option value="@unit">@ProductText.UnitName(unit)</option>
+                }
+              </InputSelect>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="product-price">Cena (RSD)</label>
+            <input id="product-price" type="text" inputmode="decimal" autocomplete="off" placeholder="npr. 1290,00" value="@_priceText" @onchange="OnPriceChanged" aria-describedby="price-hint" />
+            <span class="form-hint" id="price-hint">Decimale odvoji zarezom ili tačkom, npr. 1290,50.</span>
+            @if (_priceError is not null)
+            {
+              <div class="validation-message price-error">@_priceError</div>
+            }
+            else
+            {
+              <ValidationMessage For="() => _form.Price" />
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="product-description">Opis</label>
+            <InputTextArea id="product-description" rows="3" placeholder="Poreklo, priprema, za šta je dobro..." @bind-Value="_form.Description" />
+            <ValidationMessage For="() => _form.Description" />
+          </div>
+
+          <label class="check">
+            <InputCheckbox id="product-available" @bind-Value="_form.IsAvailable" />
+            Imam ga na stanju
+          </label>
+
+          @if (_formError is not null)
+          {
+            <div class="alert alert-error form-error" role="alert">@_formError</div>
+          }
+
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary save" disabled="@_isSaving">
+              @if (_isSaving)
+              {
+                <span class="spinner" aria-hidden="true"></span>
+              }
+              Sačuvaj
+            </button>
+            <button type="button" class="btn btn-ghost cancel" disabled="@_isSaving" @onclick="CancelForm">Odustani</button>
+          </div>
+        </EditForm>
+      </section>
+    }
+
+    @if (_products.Count == 0)
+    {
+      <div class="card card-body products-empty">
+        <p>Još nemaš nijedan proizvod. Dodaj prvi, npr. ono po čemu te kupci najviše znaju.</p>
+      </div>
+    }
+    else
+    {
+      <ul class="my-product-list">
+        @foreach (var item in _products)
+        {
+          <li class="@RowClass(item)" data-product="@item.ProductId">
+            <img src="@ProductText.ImageFor(item.Details.Category)" alt="" width="56" height="56" class="product-image" />
+            <div class="product-text">
+              <span class="product-name">@item.Details.Name</span>
+              <span class="muted product-meta">@ProductText.CategoryName(item.Details.Category) · @ProductText.PricePerUnit(item.Details.Price, item.Details.Unit)</span>
+              @if (!item.Details.IsAvailable)
+              {
+                <span class="badge unavailable-badge">@ProductText.Unavailable</span>
+              }
+            </div>
+
+            @if (_confirmDeleteId == item.ProductId)
+            {
+              <div class="confirm-delete" role="group" aria-label="Potvrda brisanja">
+                <span>Obrisati „@item.Details.Name“?</span>
+                <button type="button" class="btn btn-primary confirm" disabled="@IsBusy(item)" @onclick="() => DeleteAsync(item)">
+                  @if (IsBusy(item))
+                  {
+                    <span class="spinner" aria-hidden="true"></span>
+                  }
+                  Da, obriši
+                </button>
+                <button type="button" class="btn btn-ghost keep" disabled="@IsBusy(item)" @onclick="CancelDelete">Odustani</button>
+              </div>
+            }
+            else
+            {
+              <div class="row-actions">
+                <label class="check availability">
+                  <input type="checkbox" role="switch" class="toggle" checked="@item.Details.IsAvailable" disabled="@IsBusy(item)" @onchange="() => ToggleAsync(item)" aria-label="@($"{item.Details.Name}: na stanju")" />
+                  Na stanju
+                </label>
+                <button type="button" class="btn btn-secondary edit" disabled="@IsBusy(item)" @onclick="() => StartEdit(item)">Izmeni</button>
+                <button type="button" class="btn btn-ghost delete" disabled="@IsBusy(item)" @onclick="() => AskDelete(item)">Obriši</button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

@@ -1,6 +1,7 @@
 using System.Net;
 using AwesomeAssertions;
 using Bunit;
+using MojaMesara.Contracts.Products;
 using MojaMesara.Contracts.Shops;
 using MojaMesara.UI.Authentication;
 using MojaMesara.UI.Features.Shops.Pages;
@@ -74,6 +75,20 @@ public sealed class ShopDetailsPageTests : UiTestContext
         var cut = Render<ShopDetails>(p => p.Add(c => c.ShopId, ShopId));
 
         cut.Find(".error").TextContent.Should().Be(ApiErrorMessage.Unreachable);
+    }
+
+    [Fact]
+    public void ProductsOfTheShopReplaceThePlaceholder()
+    {
+        ShopsApi.GetShopByIdAsync(ShopId, Arg.Any<CancellationToken>()).Returns(Shop);
+        ProductsApi.ListShopProductsAsync(ShopId, Arg.Any<ProductCategory?>(), Arg.Any<CancellationToken>())
+            .Returns([new ProductDto { ProductId = Guid.NewGuid(), ShopId = ShopId, Name = "Biftek", Category = ProductCategory.Beef, Price = 1290m, Unit = ProductUnit.Kilogram, IsAvailable = true }]);
+
+        var cut = Render<ShopDetails>(p => p.Add(c => c.ShopId, ShopId));
+
+        cut.Find(".shop-products h2").TextContent.Should().Be("Ponuda");
+        cut.Find(".product-price").TextContent.Should().Be("1.290,00 RSD / kg");
+        cut.Markup.Should().NotContain("uskoro stiže");
     }
 
     [Fact]

@@ -1,0 +1,156 @@
+.my-products-page {
+  max-width: 48rem;
+  padding-block: var(--space-6) var(--space-7);
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.page-heading {
+  margin-bottom: var(--space-2);
+}
+
+.no-shop h2,
+.product-form-panel h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.25rem;
+}
+
+.add-product {
+  justify-self: start;
+}
+
+.product-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 36rem) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-brand);
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.success {
+  margin: 0;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.my-product-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-product {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.product-image {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.product-text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.product-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.product-meta {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-actions,
+.confirm-delete {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .my-product {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .row-actions,
+  .confirm-delete {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+}
+
+.confirm-delete span {
+  font-weight: 600;
+}
+
+.product-unavailable {
+  background: var(--color-surface-alt);
+}
+
+.product-unavailable .product-image {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.unavailable-badge {
+  justify-self: start;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.products-empty p {
+  margin: 0;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}

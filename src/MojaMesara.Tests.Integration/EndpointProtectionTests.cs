@@ -21,8 +21,10 @@ public sealed class EndpointProtectionTests(WebApplicationFactory<Program> facto
         "/v1/account/login",
         "/v1/account/me",
         "/v1/account/register",
+        "/v1/products/{productId:guid}",
         "/v1/shops/",
         "/v1/shops/{shopId:guid}",
+        "/v1/shops/{shopId:guid}/products",
         "{*path:nonfile}",
     ];
 
@@ -58,6 +60,26 @@ public sealed class EndpointProtectionTests(WebApplicationFactory<Program> facto
         using var client = factory.CreateClient();
         using var request = new HttpRequestMessage(new HttpMethod(method), new Uri("/v1/shops/mine", UriKind.Relative));
         if (method != "GET")
+        {
+            request.Content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+        }
+
+        using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
+    [Theory]
+    [InlineData("GET", "/v1/shops/mine/products")]
+    [InlineData("POST", "/v1/shops/mine/products")]
+    [InlineData("PUT", "/v1/shops/mine/products/0b8f2c1e-5d4a-4c3b-9a2e-1f0e9d8c7b6a")]
+    [InlineData("DELETE", "/v1/shops/mine/products/0b8f2c1e-5d4a-4c3b-9a2e-1f0e9d8c7b6a")]
+    [InlineData("PUT", "/v1/shops/mine/products/0b8f2c1e-5d4a-4c3b-9a2e-1f0e9d8c7b6a/availability")]
+    public async Task MyProductsWithoutSessionReturnsUnauthorized(string method, string route)
+    {
+        using var client = factory.CreateClient();
+        using var request = new HttpRequestMessage(new HttpMethod(method), new Uri(route, UriKind.Relative));
+        if (method is "POST" or "PUT")
         {
             request.Content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
         }

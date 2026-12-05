@@ -1,0 +1,143 @@
+.shop-products {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.shop-products h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--color-brand);
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-surface);
+}
+
+.product-grid {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.product-card {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.product-image {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.product-text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.product-category {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.product-description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.product-price {
+  margin: 0;
+  color: var(--color-brand-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dimmed, but the text stays readable: the badge says it in words, the image only fades. */
+.product-unavailable {
+  background: var(--color-surface-alt);
+}
+
+.product-unavailable .product-image {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.product-unavailable .product-price {
+  color: var(--color-text-muted);
+}
+
+.unavailable-badge {
+  justify-self: start;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.products-empty {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.products-empty p {
+  margin: 0;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
