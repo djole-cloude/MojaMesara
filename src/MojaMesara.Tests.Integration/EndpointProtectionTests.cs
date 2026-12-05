@@ -89,6 +89,28 @@ public sealed class EndpointProtectionTests(WebApplicationFactory<Program> facto
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
     }
 
+    [Theory]
+    [InlineData("GET", "/v1/orders/mine")]
+    [InlineData("POST", "/v1/orders/mine")]
+    [InlineData("GET", "/v1/orders/mine/0b8f2c1e-5d4a-4c3b-9a2e-1f0e9d8c7b6a")]
+    [InlineData("POST", "/v1/orders/mine/0b8f2c1e-5d4a-4c3b-9a2e-1f0e9d8c7b6a/cancel")]
+    [InlineData("GET", "/v1/shops/mine/orders")]
+    [InlineData("GET", "/v1/shops/mine/orders/0b8f2c1e-5d4a-4c3b-9a2e-1f0e9d8c7b6a")]
+    [InlineData("PUT", "/v1/shops/mine/orders/0b8f2c1e-5d4a-4c3b-9a2e-1f0e9d8c7b6a/status")]
+    public async Task OrdersWithoutSessionReturnUnauthorized(string method, string route)
+    {
+        using var client = factory.CreateClient();
+        using var request = new HttpRequestMessage(new HttpMethod(method), new Uri(route, UriKind.Relative));
+        if (method is "POST" or "PUT")
+        {
+            request.Content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+        }
+
+        using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
     [Fact]
     public async Task UnknownClientRouteServesTheWebAssemblyShell()
     {

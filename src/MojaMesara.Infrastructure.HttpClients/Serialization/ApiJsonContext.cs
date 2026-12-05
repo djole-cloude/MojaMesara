@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using MojaMesara.Contracts.Account;
 using MojaMesara.Contracts.Common;
+using MojaMesara.Contracts.Orders;
 using MojaMesara.Contracts.Products;
 using MojaMesara.Contracts.Shops;
 
@@ -30,6 +31,15 @@ namespace MojaMesara.Infrastructure.HttpClients.Serialization;
 [JsonSerializable(typeof(SetProductAvailabilityRequest))]
 [JsonSerializable(typeof(ProductCategory))]
 [JsonSerializable(typeof(ProductUnit))]
+[JsonSerializable(typeof(PlaceOrderRequest))]
+[JsonSerializable(typeof(PlaceOrderLineRequest))]
+[JsonSerializable(typeof(OrderDto))]
+[JsonSerializable(typeof(OrderLineDto))]
+[JsonSerializable(typeof(IReadOnlyList<OrderSummaryDto>))]
+[JsonSerializable(typeof(OrderSummaryDto))]
+[JsonSerializable(typeof(ShopOrderDto))]
+[JsonSerializable(typeof(ChangeOrderStatusRequest))]
+[JsonSerializable(typeof(OrderStatus))]
 public sealed partial class ApiJsonContext : JsonSerializerContext
 {
 }

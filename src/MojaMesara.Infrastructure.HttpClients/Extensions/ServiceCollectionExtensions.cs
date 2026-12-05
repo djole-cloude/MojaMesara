@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using MojaMesara.Infrastructure.HttpClients.ApiClients.Account;
+using MojaMesara.Infrastructure.HttpClients.ApiClients.Orders;
 using MojaMesara.Infrastructure.HttpClients.ApiClients.Products;
 using MojaMesara.Infrastructure.HttpClients.ApiClients.Shops;
 using MojaMesara.Infrastructure.HttpClients.Serialization;
@@ -21,6 +22,8 @@ public static class ServiceCollectionExtensions
         services.AddRefitGeneratedClient<IShopsApiClient>(ApiJsonContext.Default)
             .ConfigureHttpClient(client => client.BaseAddress = apiBaseAddress);
         services.AddRefitGeneratedClient<IProductsApiClient>(ApiJsonContext.Default)
+            .ConfigureHttpClient(client => client.BaseAddress = apiBaseAddress);
+        services.AddRefitGeneratedClient<IOrdersApiClient>(ApiJsonContext.Default)
             .ConfigureHttpClient(client => client.BaseAddress = apiBaseAddress);
 
         return services;
