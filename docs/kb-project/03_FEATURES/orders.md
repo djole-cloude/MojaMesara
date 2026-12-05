@@ -64,11 +64,11 @@ Negative facts: there is no order repository class, no `MapToEntity()` for order
 | `my-shop/orders` | `ShopOrders` | ShopOwner: status filter chips, list; 404 shows "Prvo otvori svoju mesaru" |
 | `my-shop/orders/{OrderId:guid}` | `ShopOrderDetail` | ShopOwner: lines, customer email (mailto), note, one button per allowed next status |
 
-Header: "Moje porudžbine" and "Korpa" with a line-count badge for customers; "Porudžbine" for shop owners. The owner's products link reads "Ponuda" so the owner header stays on one line from 56rem.
+Header: "Moje porudžbine" and "Korpa" with a line-count badge for customers; "Porudžbine" for shop owners. The owner's products link reads "Ponuda" and nav links use tighter padding between 56rem and 64rem, so the owner header stays on one line from the menu breakpoint (40px to spare at 896px, measured with Windows system fonts).
 
 ### Main flows
 
-1. **Basket.** `ShopProducts` shows a `QuantityStepper` and "Dodaj u korpu" on available products for a customer; an anonymous visitor gets a link to `account/login?returnUrl=shops/{id}`; a shop owner sees nothing. `BasketState.Put` stores product, name, unit and the shown price per shop and raises `Changed` for the badge.
+1. **Basket.** `ShopProducts` shows a basket bar to customers from the start (empty text, then count, estimated total and "Poruči"), so adding the first product moves no card, and a `QuantityStepper` and "Dodaj u korpu" on available products; an anonymous visitor gets a link to `account/login?returnUrl=shops/{id}`; a shop owner sees nothing. `BasketState.Put` stores product, name, unit and the shown price per shop and raises `Changed` for the badge.
 2. **Checkout.** `Checkout` loads the shop, builds the choices with `PickupPlanner.Days` (next seven Belgrade days, 30-minute slots from opening up to closing, at least two hours ahead, the spring daylight-saving gap skipped) and sends `PlaceOrderRequest` with the chosen slot as a UTC instant. On success the shop's basket empties and `my-orders/{id}?placed=true` opens.
 3. **Place.** `PlaceOrderCommand` checks the Customer role, loads the shop with `ShopMapper.ToDtoProjection` (name and hours), reads the shop's products with `productIds.Contains(p.Id) && p.ShopId == shopId` in one query (`= ANY (...)` in SQL), rejects a missing, foreign or unavailable product, then `Order.Place` validates lines, totals, note and the slot, and one commit saves order and lines.
 4. **Customer reads and cancel.** Every query and the cancel filter by order id **and** `CustomerUserId` in SQL; the cancel reads tracked and calls `CancelByCustomer`.
@@ -114,7 +114,7 @@ Header: "Moje porudžbine" and "Korpa" with a line-count badge for customers; "P
 
 ### Not verified
 
-- `_UNVERIFIED_`: the pages on a phone. The flow was clicked through in a desktop Chrome against a throwaway database (basket, checkout with slot selection, success page, shop status change, header width at 57–80rem, 360px layout through an iframe), not on a real phone or another browser.
+- `_UNVERIFIED_`: the pages on a phone. The flow was clicked through in a desktop Chrome against a throwaway database (basket, checkout with slot selection, success page, shop status change, header width from 896px to 1280px and 360px layout through borderless iframes), not on a real phone, another browser or macOS fonts, which are wider.
 - `_UNVERIFIED_`: time-zone data in a trimmed or invariant-globalization WebAssembly publish. "Europe/Belgrade" resolved in the Development build; a publish setting that drops time-zone data would make `OrderText.Belgrade` throw at first use.
 - `_UNVERIFIED_`: an autumn daylight-saving slot in the UI. During the repeated hour the UI picks the standard (later) offset; no shop open at 02:00–03:00 has been tried.
 

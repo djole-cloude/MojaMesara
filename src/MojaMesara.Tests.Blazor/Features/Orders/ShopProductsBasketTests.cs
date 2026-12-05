@@ -62,6 +62,17 @@ public sealed class ShopProductsBasketTests : UiTestContext
     }
 
     [Fact]
+    public void TheBasketBarIsThereBeforeTheFirstProductSoNothingMoves()
+    {
+        AsCustomer();
+
+        var cut = RenderProducts();
+
+        cut.Find(".basket-bar .basket-empty").TextContent.Should().StartWith("Korpa za ovu mesaru je prazna");
+        cut.FindAll(".checkout-link").Should().BeEmpty();
+    }
+
+    [Fact]
     public void AnonymousVisitorIsSentToSignInAndBack()
     {
         var cut = RenderProducts();

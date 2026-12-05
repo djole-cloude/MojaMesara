@@ -27,13 +27,17 @@
     </div>
 
     <AuthorizeView Roles="@AuthRoles.Customer" Context="auth">
-      @if (Basket is { Lines.Count: > 0 } basket)
-      {
-        <div class="basket-bar" role="status">
+      <div class="basket-bar" role="status">
+        @if (Basket is { Lines.Count: > 0 } basket)
+        {
           <span>U korpi: <strong>@OrderText.ProductCount(basket.Lines.Count)</strong> · @ProductText.Price(basket.EstimatedTotal)</span>
           <a href="@CheckoutHref" class="btn btn-primary checkout-link">Poruči</a>
-        </div>
-      }
+        }
+        else
+        {
+          <span class="muted basket-empty">Korpa za ovu mesaru je prazna. Izaberi količinu i dodaj proizvode.</span>
+        }
+      </div>
     </AuthorizeView>
 
     <ul class="product-grid">

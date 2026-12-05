@@ -165,6 +165,14 @@
   }
 }
 
+/* Just above the menu breakpoint the shop owner's links barely fit next to the brand: tighter padding keeps
+   the header on one line without shortening more labels. */
+@media (min-width: 56rem) and (max-width: 64rem) {
+  .site-nav ::deep .nav-link {
+    padding-inline: var(--space-2);
+  }
+}
+
 .site-main {
   min-height: calc(100dvh - var(--header-height) - 12rem);
 }

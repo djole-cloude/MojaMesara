@@ -115,7 +115,9 @@
   color: var(--color-text-muted);
 }
 
+/* Always shown to customers with a fixed minimum height, so the first "Dodaj u korpu" moves nothing. */
 .basket-bar {
+  min-height: calc(2.75rem + 2 * var(--space-3) + 2px);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
