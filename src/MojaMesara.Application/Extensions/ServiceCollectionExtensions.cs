@@ -10,6 +10,7 @@ public static partial class ServiceCollectionExtensions
         services.AddConduitHandlers();
 
         // One Add{Feature}Handlers() call per feature, each in ServiceCollectionExtensions.{Feature}.cs.
+        services.AddShopsHandlers();
         return services;
     }
 }
