@@ -1,0 +1,22 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Build logs (pr_gate redirects build output here)
+build.log
+*.log
+
+# Agent harness: local-only files
+.claude/logs/
+.claude/settings.local.json
+
+# Secrets and local configuration
+.env
+*.pfx
+appsettings.*.local.json

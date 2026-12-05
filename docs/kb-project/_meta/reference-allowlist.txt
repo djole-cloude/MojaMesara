@@ -1,0 +1,17 @@
+# Names and paths the project knowledge base mentions on purpose although they do not exist in this repository.
+# Read by .claude/skills/kb-curator/scripts/Check-KnowledgeBase.ps1 (reference checks on kb-project only;
+# kb-core ships its own list). One token per line, '#' starts a comment, '*' is a wildcard.
+# Keep this list short: a real dead reference is fixed in the document, not listed here.
+
+# Placeholder tokens used in fill-in guidance and examples
+TEMPLATE*
+I{Name}ApiClient.cs
+{Feature}*
+{Verb}*
+
+# Lives in another repository (e.g. a legacy system the project replaces); one line per path, with its repo in a comment
+
+# Planned, not written yet; remove the line when the file lands
+
+# Local, git-ignored output of the InstructionsLoaded hook (created on first use)
+.claude/logs*

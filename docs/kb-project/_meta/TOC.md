@@ -1,0 +1,60 @@
+# kb-project — Table of Contents
+
+Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
+`pwsh .claude/skills/kb-curator/scripts/Check-KnowledgeBase.ps1 -WriteToc`. Task routing: [00_INDEX](../00_INDEX.md).
+
+## 01 Overview
+
+- [Solution Structure](../01_OVERVIEW/solution-structure.md) — TEMPLATE: authoritative project tree of the solution, what each project is for, the feature-folder mirroring rule, and the commands that regenerate this file when it drifts.
+- [System Architecture](../01_OVERVIEW/system-architecture.md) — TEMPLATE: one specific sentence on how the project's deployable units, data stores and external systems fit together, and which architecture style it follows.
+- [Tech Stack](../01_OVERVIEW/tech-stack.md) — TEMPLATE: the runtime, libraries and tools the project runs on beyond the stack modules, the ones it deliberately does not use, and why.
+- [What is TEMPLATE](../01_OVERVIEW/what-is.md) — TEMPLATE: one specific sentence naming the product, the business it supports, and its two or three central domain concepts.
+
+## 02 Architecture
+
+- [Project Architecture Docs — How They Are Organised](../02_ARCHITECTURE/README.md) — What goes in the overlay 02_ARCHITECTURE folder: one file per project-specific subsystem (auth specifics, messaging topology, integrations inventory, caching and job inventory, personal data, ADRs), never a copy of the core patterns.
+
+## 03 Features
+
+- [Feature Docs — How They Are Organised](../03_FEATURES/README.md) — What goes in 03_FEATURES: one map per feature area with its code locations and the business rules that bite, the house style every feature doc follows, and the list of areas not documented yet.
+
+## 04 Standards
+
+- [Gotchas — Project](../04_STANDARDS/gotchas.md) — TEMPLATE: project-specific traps that cost real hours, grouped by area, each with symptom, cause and rule; extends the core gotchas file.
+- [Style Guide — UI](../04_STANDARDS/style-guide.md) — TEMPLATE: the project's visual design system — colour and spacing tokens, typography, layout grid, component usage rules and responsive breakpoints — for every UI change.
+
+## 05 Invariants
+
+- [Invariants — How They Work](../05_INVARIANTS/README.md) — What a project invariant is, how it is registered in project.yaml with id, rule, doc and scope, when an agent opens its doc, and the index of this project's invariants.
+- [Invariant: Owner-Only Writes](../05_INVARIANTS/owner-only-writes.md) — Only the owner may create, change or delete their data; shop profiles and product offers are public to read, while customer personal data and orders are visible only to that customer and the shop the order was placed with.
+
+## 06 Examples
+
+- [Code Examples — Worked from Real Files](../06_EXAMPLES/code-examples.md) — TEMPLATE: end-to-end worked examples copied from real files in this repository — query handler, command handler, endpoint, route handler, HTTP client, UI page and unit tests — each ending with its source path.
+
+## 07 Glossary
+
+- [Glossary](../07_GLOSSARY/terms.md) — TEMPLATE: one-line definitions of the project's domain terms, legacy names, abbreviations and external systems, answering 'what does X mean in this product?'.
+
+## 08 Operations
+
+- [Break-Glass Runbook](../08_OPERATIONS/break-glass-runbook.md) — TEMPLATE: what anyone in the company does when production is in trouble and the platform owner is unreachable — where the emergency credentials are, how to get access, symptom-by-symptom triage, what never to do, and how to hand back. Contains no secrets.
+- [Build and Run](../08_OPERATIONS/build-and-run.md) — TEMPLATE: the commands to restore, build, run and test the solution locally, what each needs (database, broker, secrets), and how to verify a change before calling it done.
+- [Configuration](../08_OPERATIONS/configuration.md) — TEMPLATE: where each host's configuration lives, the settings that change behaviour (with defaults and environment-variable names), and where secrets come from — never the secrets themselves.
+- [Deployment](../08_OPERATIONS/deployment.md) — TEMPLATE: how a release reaches each environment — CI workflows, artifacts, the deploy steps, database migrations, smoke test and rollback — matching project.yaml git.environments and release.
+
+## 09 Routines
+
+- [Project Routines](../09_ROUTINES/README.md) — TEMPLATE: the index of this project's scheduled agent routines — one contract file per entry in project.yaml routines, written from the core routine template — and how they are called.
+
+## 09 Tools
+
+- [Roslyn Navigator Calibration](../09_TOOLS/roslyn-calibration.md) — TODO: one sentence, e.g. Confirmed false positives and intentional carve-outs in {{project.name}} to exclude when evaluating Roslyn Navigator detect_antipatterns results.
+
+## 10 Reports
+
+- [Roadmap](../10_REPORTS/roadmap.md) — TEMPLATE: the single driver of priorities — dated milestones broken into goals with owner, target, a checkable 'done when' and evidence sources, plus open decisions and the index of detailed plans.
+
+## Root
+
+- [CLAUDE.md — Project Tail](../CLAUDE.tail.md) — Project-only additions to the generic CLAUDE.md: short, binding instructions that do not fit project.yaml, invariants or any KB file; read right after CLAUDE.md.

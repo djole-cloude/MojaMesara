@@ -1,0 +1,175 @@
+# project.yaml — the single source of project facts for the agent knowledge base.
+# Validated by project.schema.json. Run: pwsh .claude/skills/kb-curator/scripts/Check-KnowledgeBase.ps1
+
+schema_version: 1
+
+project:
+  name: "MojaMesara"
+  summary: "Web application that lets butcher shops sell fresh meat and processed meat products online."
+  in_production_since: null
+  users: "butcher shops and their customers (pre-production)"
+  owners:
+    architect: "chief architect"
+    release_owner: "CTO"
+  legacy_system: null
+
+agent:
+  reply_language: sr-Latn
+  reply_tone: casual
+  reply_tone_notes: "informal 'ti'; loose tone, exact content"
+  artifact_language: en
+
+kb:
+  core_dir: docs/kb-core
+  project_dir: docs/kb-project
+  claude_tail: docs/kb-project/CLAUDE.tail.md
+
+solution:
+  file: src/MojaMesara.slnx
+  src_root: src
+  root_namespace: MojaMesara
+  dotnet_version: net10.0
+  lang_version: latest
+  architecture: clean-ddd
+  projects:
+    domain: MojaMesara.Domain
+    application: MojaMesara.Application
+    contracts: MojaMesara.Contracts
+    api: MojaMesara.Api
+    infrastructure_persistence: MojaMesara.Infrastructure.Persistence
+    infrastructure_http_clients: MojaMesara.Infrastructure.HttpClients
+    infrastructure_messaging: ""
+    ui: MojaMesara.UI
+    ui_host: MojaMesara.UI.Host
+    tests_unit: MojaMesara.Tests.Unit
+    tests_architecture: MojaMesara.Tests.Architecture
+    tests_integration: MojaMesara.Tests.Integration
+    tests_blazor: MojaMesara.Tests.Blazor
+    tests_browser: ""
+  paths:
+    endpoints: "{{solution.projects.api}}/Endpoints/{Feature}/{Feature}Endpoints.cs"
+    route_handlers: "{{solution.projects.api}}/Endpoints/{Feature}/Handlers/{Verb}{Subject}RouteHandler.cs"
+    handler_registration: "{{solution.projects.application}}/Extensions/ServiceCollectionExtensions.{Feature}.cs"
+    application_features: "{{solution.projects.application}}/{Feature}/"
+    mappers: "{{solution.projects.application}}/Mappers/"
+    api_clients: "{{solution.projects.infrastructure_http_clients}}/ApiClients/{Area}/"
+    global_usings: "{{solution.projects.application}}/GlobalUsings.cs"
+    migrations: "src/MojaMesara.Infrastructure.Persistence/Migrations/"
+    central_packages: src/Directory.Packages.props
+    build_props: src/Directory.Build.props
+    editorconfig: .editorconfig
+
+stack:
+  cqrs: foreach-conduit
+  api: minimal-apis
+  orm: efcore
+  databases: [postgresql]
+  ui: blazor-wasm
+  ui_components: none
+  http_client: refit
+  messaging: none
+  realtime: none
+  mapping: hand-written
+  tests: xunit-nsubstitute-awesomeassertions
+  ui_tests: [bunit]
+  hosting: none
+  forbidden_packages: [MediatR, AutoMapper, Moq, FluentAssertions]
+  type_names:
+    db_context: MojaMesaraDbContext
+    repository: "IRepository<T>"
+    read_repository: "IReadOnlyRepository<T>"
+    unit_of_work: "IUnitOfWork"
+    result_type: "ValueResult<T>"
+    business_now: "TimeProvider.GetUtcNow()"
+    business_today: ""
+
+conventions:
+  handler_registration: explicit
+  min_scenarios_per_handler: 6
+  min_scenarios_per_component: 3
+  api_route_prefix: /v1
+  persistence_access: repository-only
+  ef_client_evaluation: forbidden
+  braces_always: true
+  member_ordering: advisory
+  forbidden_patterns:
+    - { regex: 'new HttpClient\(', message: "Use IHttpClientFactory or a typed client" }
+    - { regex: 'async void', message: "async void outside event handlers" }
+    - { regex: '\.Result\b|\.Wait\(\)', message: "Sync-over-async" }
+    - { regex: 'DateTime\.(Now|UtcNow)', message: "Use TimeProvider" }
+  forbidden_patterns_scope: ["src"]
+
+invariants:
+  - id: owner-only-writes
+    rule: "Only the owner may create, change or delete their data; shop profiles and product offers are public to read, while customer personal data and orders are visible only to that customer and the shop the order was placed with."
+    doc: docs/kb-project/05_INVARIANTS/owner-only-writes.md
+    scope: ["src/MojaMesara.Domain/**", "src/MojaMesara.Application/**", "src/MojaMesara.Api/**"]
+
+overrides: []
+
+git:
+  host: github
+  repo: djole-cloude/MojaMesara
+  integration_branch: dev
+  production_branch: main
+  branch_prefixes: [feat/, fix/, docs/, hotfix/]
+  merge_into_integration: squash
+  approvals_required: 1
+  agents_may_commit_on_feature_branches: true
+  agents_may_push_feature_branches: false
+  agent_memory_branch: agents/memory
+  agent_reports_branch: agents/reports
+  ci_workflow_names: []
+  environments: []
+
+release:
+  cadence: on-demand
+  release_day: null
+  freeze: null
+  hotfix_flow: "branch from production, PR to production, patch tag, deploy, merge production back into integration the same day"
+  versioning: semver
+  doc: null
+
+attribution:
+  ai_attribution_allowed: true
+  copyright_owner: ""
+  reason: ""
+
+pr_gate:
+  pr_body_section: "## Test results"
+  steps:
+    - { name: build, run: "dotnet build {{solution.file}} > build.log" }
+    - { name: unit, run: "dotnet test {{solution.src_root}}/{{solution.projects.tests_unit}}", note: "unfiltered" }
+    - { name: architecture, run: "dotnet test {{solution.src_root}}/{{solution.projects.tests_architecture}}" }
+    - { name: blazor, run: "dotnet test {{solution.src_root}}/{{solution.projects.tests_blazor}}", when_paths: ["src/MojaMesara.UI*/**", "**/*.razor"] }
+  build_log_rule: "Redirect build output to a file; never truncate a running build with head or Select-Object -First."
+
+commands:
+  restore: "dotnet restore {{solution.file}}"
+  build: "dotnet build {{solution.file}}"
+  test_unit: "dotnet test {{solution.src_root}}/{{solution.projects.tests_unit}}"
+  test_architecture: "dotnet test {{solution.src_root}}/{{solution.projects.tests_architecture}}"
+  test_integration: "dotnet test {{solution.src_root}}/{{solution.projects.tests_integration}}"
+  format_file: "dotnet format {{solution.file}} --include"
+  run_api: "dotnet run --project {{solution.src_root}}/{{solution.projects.api}}"
+  run_ui: "dotnet run --project {{solution.src_root}}/{{solution.projects.ui_host}}"
+
+models:
+  orchestrator: claude-opus-5-5
+  mid: claude-sonnet-5-5
+  mechanical: claude-haiku-5-5
+
+tools:
+  roslyn_navigator: false
+  mcp_servers: []
+
+routines: []
+
+harness:
+  hooks:
+    pre_bash_guard: true
+    pre_commit_antipattern: true
+    pre_push_gate: true
+    post_edit_format: true
+    instructions_loaded_log: false
+  hooks_platform: both

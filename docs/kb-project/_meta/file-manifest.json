@@ -1,0 +1,109 @@
+{
+  "files": [
+    {
+      "path": "00_INDEX.md",
+      "title": "Project Knowledge Base — Index",
+      "summary": "Project task router: routing rows that add to the core index, loaded right after kb-core/00_INDEX.md; rows here extend or replace core rows for the same task."
+    },
+    {
+      "path": "01_OVERVIEW/solution-structure.md",
+      "title": "Solution Structure",
+      "summary": "TEMPLATE: authoritative project tree of the solution, what each project is for, the feature-folder mirroring rule, and the commands that regenerate this file when it drifts."
+    },
+    {
+      "path": "01_OVERVIEW/system-architecture.md",
+      "title": "System Architecture",
+      "summary": "TEMPLATE: one specific sentence on how the project's deployable units, data stores and external systems fit together, and which architecture style it follows."
+    },
+    {
+      "path": "01_OVERVIEW/tech-stack.md",
+      "title": "Tech Stack",
+      "summary": "TEMPLATE: the runtime, libraries and tools the project runs on beyond the stack modules, the ones it deliberately does not use, and why."
+    },
+    {
+      "path": "01_OVERVIEW/what-is.md",
+      "title": "What is TEMPLATE",
+      "summary": "TEMPLATE: one specific sentence naming the product, the business it supports, and its two or three central domain concepts."
+    },
+    {
+      "path": "02_ARCHITECTURE/README.md",
+      "title": "Project Architecture Docs — How They Are Organised",
+      "summary": "What goes in the overlay 02_ARCHITECTURE folder: one file per project-specific subsystem (auth specifics, messaging topology, integrations inventory, caching and job inventory, personal data, ADRs), never a copy of the core patterns."
+    },
+    {
+      "path": "03_FEATURES/README.md",
+      "title": "Feature Docs — How They Are Organised",
+      "summary": "What goes in 03_FEATURES: one map per feature area with its code locations and the business rules that bite, the house style every feature doc follows, and the list of areas not documented yet."
+    },
+    {
+      "path": "04_STANDARDS/gotchas.md",
+      "title": "Gotchas — Project",
+      "summary": "TEMPLATE: project-specific traps that cost real hours, grouped by area, each with symptom, cause and rule; extends the core gotchas file."
+    },
+    {
+      "path": "04_STANDARDS/style-guide.md",
+      "title": "Style Guide — UI",
+      "summary": "TEMPLATE: the project's visual design system — colour and spacing tokens, typography, layout grid, component usage rules and responsive breakpoints — for every UI change."
+    },
+    {
+      "path": "05_INVARIANTS/README.md",
+      "title": "Invariants — How They Work",
+      "summary": "What a project invariant is, how it is registered in project.yaml with id, rule, doc and scope, when an agent opens its doc, and the index of this project's invariants."
+    },
+    {
+      "path": "05_INVARIANTS/owner-only-writes.md",
+      "title": "Invariant: Owner-Only Writes",
+      "summary": "Only the owner may create, change or delete their data; shop profiles and product offers are public to read, while customer personal data and orders are visible only to that customer and the shop the order was placed with."
+    },
+    {
+      "path": "06_EXAMPLES/code-examples.md",
+      "title": "Code Examples — Worked from Real Files",
+      "summary": "TEMPLATE: end-to-end worked examples copied from real files in this repository — query handler, command handler, endpoint, route handler, HTTP client, UI page and unit tests — each ending with its source path."
+    },
+    {
+      "path": "07_GLOSSARY/terms.md",
+      "title": "Glossary",
+      "summary": "TEMPLATE: one-line definitions of the project's domain terms, legacy names, abbreviations and external systems, answering 'what does X mean in this product?'."
+    },
+    {
+      "path": "08_OPERATIONS/break-glass-runbook.md",
+      "title": "Break-Glass Runbook",
+      "summary": "TEMPLATE: what anyone in the company does when production is in trouble and the platform owner is unreachable — where the emergency credentials are, how to get access, symptom-by-symptom triage, what never to do, and how to hand back. Contains no secrets."
+    },
+    {
+      "path": "08_OPERATIONS/build-and-run.md",
+      "title": "Build and Run",
+      "summary": "TEMPLATE: the commands to restore, build, run and test the solution locally, what each needs (database, broker, secrets), and how to verify a change before calling it done."
+    },
+    {
+      "path": "08_OPERATIONS/configuration.md",
+      "title": "Configuration",
+      "summary": "TEMPLATE: where each host's configuration lives, the settings that change behaviour (with defaults and environment-variable names), and where secrets come from — never the secrets themselves."
+    },
+    {
+      "path": "08_OPERATIONS/deployment.md",
+      "title": "Deployment",
+      "summary": "TEMPLATE: how a release reaches each environment — CI workflows, artifacts, the deploy steps, database migrations, smoke test and rollback — matching project.yaml git.environments and release."
+    },
+    {
+      "path": "09_ROUTINES/README.md",
+      "title": "Project Routines",
+      "summary": "TEMPLATE: the index of this project's scheduled agent routines — one contract file per entry in project.yaml routines, written from the core routine template — and how they are called."
+    },
+    {
+      "path": "09_TOOLS/roslyn-calibration.md",
+      "title": "Roslyn Navigator Calibration",
+      "summary": "TODO: one sentence, e.g. Confirmed false positives and intentional carve-outs in {{project.name}} to exclude when evaluating Roslyn Navigator detect_antipatterns results."
+    },
+    {
+      "path": "10_REPORTS/roadmap.md",
+      "title": "Roadmap",
+      "summary": "TEMPLATE: the single driver of priorities — dated milestones broken into goals with owner, target, a checkable 'done when' and evidence sources, plus open decisions and the index of detailed plans."
+    },
+    {
+      "path": "CLAUDE.tail.md",
+      "title": "CLAUDE.md — Project Tail",
+      "summary": "Project-only additions to the generic CLAUDE.md: short, binding instructions that do not fit project.yaml, invariants or any KB file; read right after CLAUDE.md."
+    }
+  ]
+}
