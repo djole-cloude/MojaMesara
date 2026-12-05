@@ -1,0 +1,63 @@
+@page "/my-shop/orders/{OrderId:guid}"
+@attribute [Authorize(Roles = AuthRoles.ShopOwner)]
+
+<PageTitle>Porudžbina - MojaMesara</PageTitle>
+
+<div class="container order-page">
+  <p class="breadcrumb"><a href="my-shop/orders" class="back">&larr; Porudžbine</a></p>
+  <header class="page-heading">
+    <span class="eyebrow">Upravljanje</span>
+    <h1>Porudžbina</h1>
+  </header>
+
+  @if (_error is not null)
+  {
+    <div class="alert alert-error load-error" role="alert">@_error</div>
+  }
+  else if (_order is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+  }
+  else
+  {
+    <OrderSummary Order="_order.Order">
+      <p class="customer"><strong>Kupac:</strong> <a href="@($"mailto:{_order.CustomerEmail}")" class="customer-email">@_order.CustomerEmail</a></p>
+
+      @if (_status is not null)
+      {
+        <p class="success status-changed" role="status">&#10003; @_status</p>
+      }
+      @if (_actionError is not null)
+      {
+        <div class="alert alert-error action-error" role="alert">@_actionError</div>
+      }
+
+      @if (_order.NextStatuses.Count > 0)
+      {
+        @if (_confirmCancel)
+        {
+          <div class="confirm-cancel" role="group" aria-label="Potvrda otkazivanja">
+            <span>Otkazati porudžbinu? Kupac će videti da je otkazana.</span>
+            <button type="button" class="btn btn-primary confirm" disabled="@_isBusy" @onclick="() => ChangeAsync(OrderStatus.Cancelled)">Da, otkaži</button>
+            <button type="button" class="btn btn-ghost keep" disabled="@_isBusy" @onclick="() => _confirmCancel = false">Ne</button>
+          </div>
+        }
+        else
+        {
+          <div class="status-actions">
+            @foreach (var next in _order.NextStatuses)
+            {
+              <button type="button" class="@ActionClass(next)" data-next="@next" disabled="@_isBusy" @onclick="() => ActAsync(next)">
+                @if (_isBusy && _busyStatus == next)
+                {
+                  <span class="spinner" aria-hidden="true"></span>
+                }
+                @OrderText.ActionName(next)
+              </button>
+            }
+          </div>
+        }
+      }
+    </OrderSummary>
+  }
+</div>

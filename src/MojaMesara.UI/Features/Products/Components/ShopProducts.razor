@@ -26,6 +26,16 @@
       }
     </div>
 
+    <AuthorizeView Roles="@AuthRoles.Customer" Context="auth">
+      @if (Basket is { Lines.Count: > 0 } basket)
+      {
+        <div class="basket-bar" role="status">
+          <span>U korpi: <strong>@OrderText.ProductCount(basket.Lines.Count)</strong> · @ProductText.Price(basket.EstimatedTotal)</span>
+          <a href="@CheckoutHref" class="btn btn-primary checkout-link">Poruči</a>
+        </div>
+      }
+    </AuthorizeView>
+
     <ul class="product-grid">
       @foreach (var product in Visible)
       {
@@ -42,6 +52,27 @@
             @if (!product.IsAvailable)
             {
               <span class="badge unavailable-badge">@ProductText.Unavailable</span>
+            }
+            else
+            {
+              <AuthorizeView Roles="@AuthRoles.Customer" Context="auth">
+                <Authorized>
+                  <div class="order-controls">
+                    <QuantityStepper Unit="product.Unit" Value="Chosen(product)" ValueChanged="quantity => Choose(product, quantity)" Label="@product.Name" />
+                    <button type="button" class="btn btn-primary add-to-basket" @onclick="() => AddToBasket(product)">@AddLabel(product)</button>
+                  </div>
+                  @if (Basket?.Lines.Find(l => l.ProductId == product.ProductId) is { } line)
+                  {
+                    <p class="in-basket">&#10003; U korpi: @OrderText.Quantity(line.Quantity, line.Unit)</p>
+                  }
+                </Authorized>
+                <NotAuthorized>
+                  @if (auth.User.Identity?.IsAuthenticated != true)
+                  {
+                    <a href="@SignInHref" class="btn btn-secondary sign-in-to-order">Dodaj u korpu</a>
+                  }
+                </NotAuthorized>
+              </AuthorizeView>
             }
           </div>
         </li>

@@ -1,0 +1,76 @@
+@page "/my-shop/orders"
+@attribute [Authorize(Roles = AuthRoles.ShopOwner)]
+
+<PageTitle>Porudžbine - MojaMesara</PageTitle>
+
+<div class="container order-page">
+  <header class="page-heading">
+    <span class="eyebrow">Upravljanje</span>
+    <h1>Porudžbine</h1>
+    <p class="lead">Porudžbine kupaca tvoje mesare, najnovije preuzimanje na vrhu.</p>
+  </header>
+
+  @if (_noShop)
+  {
+    <div class="card card-body empty-state no-shop">
+      <h2>Prvo otvori svoju mesaru</h2>
+      <p class="muted">Kupci poručuju sa stranice tvoje mesare, pa nju treba napraviti pre prve porudžbine.</p>
+      <a href="my-shop" class="btn btn-primary open-shop">Otvori mesaru</a>
+    </div>
+  }
+  else
+  {
+    <div class="status-filters" role="group" aria-label="Filtriraj po statusu">
+      <button type="button" class="chip" aria-pressed="@Pressed(null)" disabled="@_isLoading" @onclick="() => FilterAsync(null)">Sve</button>
+      @foreach (var status in OrderText.Statuses)
+      {
+        <button type="button" class="chip" data-status="@status" aria-pressed="@Pressed(status)" disabled="@_isLoading" @onclick="() => FilterAsync(status)">@OrderText.StatusFilterName(status)</button>
+      }
+    </div>
+
+    @if (_error is not null)
+    {
+      <div class="alert alert-error load-error" role="alert">@_error</div>
+    }
+    else if (_orders is null)
+    {
+      <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+    }
+    else if (_orders.Count == 0)
+    {
+      <div class="card card-body empty-state">
+        @if (_status is null)
+        {
+          <h2>Još nema porudžbina</h2>
+          <p class="muted">Kupci poručuju dostupne proizvode sa stranice tvoje mesare. Proveri da li je ponuda ažurna.</p>
+          <a href="my-shop/products" class="btn btn-primary to-products">Pogledaj svoje proizvode</a>
+        }
+        else
+        {
+          <h2>Nema porudžbina sa statusom „@OrderText.StatusName(_status.Value)“</h2>
+          <button type="button" class="btn btn-secondary show-all" @onclick="() => FilterAsync(null)">Prikaži sve</button>
+        }
+      </div>
+    }
+    else
+    {
+      <ul class="order-list">
+        @foreach (var order in _orders)
+        {
+          <li data-order="@order.OrderId">
+            <a href="@($"my-shop/orders/{order.OrderId}")" class="card card-body card-interactive order-row">
+              <span class="order-row-main">
+                <span class="order-row-title">@OrderText.Pickup(order.PickupAt)</span>
+                <span class="muted">@OrderText.ProductCount(order.LineCount)</span>
+              </span>
+              <span class="order-row-side">
+                <span class="@OrderText.StatusClass(order.Status)"><span aria-hidden="true">@OrderText.StatusIcon(order.Status)</span> @OrderText.StatusName(order.Status)</span>
+                <span class="order-row-total">@ProductText.Price(order.Total)</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

@@ -14,33 +14,6 @@
   gap: var(--space-2);
 }
 
-.chip {
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.chip:hover {
-  border-color: var(--color-brand);
-}
-
-.chip:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.chip[aria-pressed="true"] {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
-  color: var(--color-surface);
-}
-
 .product-grid {
   display: grid;
   gap: var(--space-3);
@@ -140,4 +113,36 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--color-text-muted);
+}
+
+.basket-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-soft);
+}
+
+.order-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.in-basket {
+  margin: 0;
+  color: var(--color-success);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sign-in-to-order {
+  justify-self: start;
+  margin-top: var(--space-2);
 }

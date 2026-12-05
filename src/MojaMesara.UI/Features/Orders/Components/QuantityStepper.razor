@@ -1,0 +1,5 @@
+<div class="stepper" role="group" aria-label="@($"Količina: {Label}")">
+  <button type="button" class="btn btn-secondary step-down" aria-label="@($"Manje: {Label}")" disabled="@(Disabled || !CanDecrease)" @onclick="DecreaseAsync">&minus;</button>
+  <output class="stepper-value" aria-live="polite">@OrderText.Quantity(Value, Unit)</output>
+  <button type="button" class="btn btn-secondary step-up" aria-label="@($"Više: {Label}")" disabled="@(Disabled || !CanIncrease)" @onclick="IncreaseAsync">+</button>
+</div>

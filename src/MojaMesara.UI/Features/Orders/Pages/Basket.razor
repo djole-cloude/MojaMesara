@@ -1,0 +1,39 @@
+@page "/basket"
+@attribute [Authorize(Roles = AuthRoles.Customer)]
+
+<PageTitle>Korpa - MojaMesara</PageTitle>
+
+<div class="container order-page">
+  <header class="page-heading">
+    <span class="eyebrow">Poručivanje</span>
+    <h1>Korpa</h1>
+    <p class="lead">Za svaku mesaru praviš posebnu porudžbinu i preuzimaš je u radnji.</p>
+  </header>
+
+  @if (BasketState.Baskets.Count == 0)
+  {
+    <div class="card card-body empty-state">
+      <h2>Korpa je prazna</h2>
+      <p class="muted">Otvori mesaru iz svog kraja i dodaj proizvode u korpu.</p>
+      <a href="shops" class="btn btn-primary find-shop">Pronađi mesaru</a>
+    </div>
+  }
+  else
+  {
+    <ul class="basket-list">
+      @foreach (var basket in BasketState.Baskets)
+      {
+        <li class="card card-body shop-basket" data-shop="@basket.ShopId">
+          <div class="shop-basket-text">
+            <h2>@basket.ShopName</h2>
+            <p class="muted">@OrderText.ProductCount(basket.Lines.Count) · @ProductText.Price(basket.EstimatedTotal)</p>
+          </div>
+          <div class="shop-basket-actions">
+            <a href="@($"checkout/{basket.ShopId}")" class="btn btn-primary order-shop">Nastavi na porudžbinu</a>
+            <button type="button" class="btn btn-ghost clear-shop" @onclick="() => BasketState.Clear(basket.ShopId)">Isprazni</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

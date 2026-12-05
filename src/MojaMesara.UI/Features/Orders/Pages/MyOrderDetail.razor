@@ -1,0 +1,55 @@
+@page "/my-orders/{OrderId:guid}"
+@attribute [Authorize(Roles = AuthRoles.Customer)]
+
+<PageTitle>Porudžbina - MojaMesara</PageTitle>
+
+<div class="container order-page">
+  <p class="breadcrumb"><a href="my-orders" class="back">&larr; Moje porudžbine</a></p>
+  <header class="page-heading">
+    <h1>@(Placed ? "Porudžbina je poslata" : "Porudžbina")</h1>
+    @if (Placed)
+    {
+      <p class="success placed-banner" role="status">&#10003; Mesara je primila tvoju porudžbinu. Status pratiš ovde, a plaćaš pri preuzimanju.</p>
+    }
+  </header>
+
+  @if (_error is not null)
+  {
+    <div class="alert alert-error load-error" role="alert">@_error</div>
+  }
+  else if (_order is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+  }
+  else
+  {
+    <OrderSummary Order="_order">
+      @if (_actionError is not null)
+      {
+        <div class="alert alert-error action-error" role="alert">@_actionError</div>
+      }
+      @if (_order.CanCancel)
+      {
+        @if (_confirmCancel)
+        {
+          <div class="confirm-cancel" role="group" aria-label="Potvrda otkazivanja">
+            <span>Otkazati porudžbinu?</span>
+            <button type="button" class="btn btn-primary confirm" disabled="@_isBusy" @onclick="CancelAsync">
+              @if (_isBusy)
+              {
+                <span class="spinner" aria-hidden="true"></span>
+              }
+              Da, otkaži
+            </button>
+            <button type="button" class="btn btn-ghost keep" disabled="@_isBusy" @onclick="() => _confirmCancel = false">Ne</button>
+          </div>
+        }
+        else
+        {
+          <button type="button" class="btn btn-secondary cancel-order" @onclick="() => _confirmCancel = true">Otkaži porudžbinu</button>
+        }
+      }
+    </OrderSummary>
+    <a href="@($"shops/{_order.ShopId}")" class="btn btn-ghost to-shop">Adresa i radno vreme mesare</a>
+  }
+</div>

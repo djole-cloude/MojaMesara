@@ -1,0 +1,43 @@
+<section class="card card-body order-summary" aria-labelledby="summary-title">
+  <div class="order-summary-head">
+    <h2 id="summary-title">@Order.ShopName</h2>
+    <span class="@OrderText.StatusClass(Order.Status)"><span aria-hidden="true">@OrderText.StatusIcon(Order.Status)</span> @OrderText.StatusName(Order.Status)</span>
+  </div>
+  <p class="order-pickup"><strong>Preuzimanje:</strong> @OrderText.Pickup(Order.PickupAt)</p>
+
+  <table class="order-table">
+    <caption class="visually-hidden">Stavke porudžbine</caption>
+    <thead>
+      <tr>
+        <th scope="col">Proizvod</th>
+        <th scope="col">Količina</th>
+        <th scope="col" class="amount">Iznos</th>
+      </tr>
+    </thead>
+    <tbody>
+      @foreach (var line in Order.Lines)
+      {
+        <tr class="summary-line" data-product="@line.ProductId">
+          <td>
+            <span class="order-line-name">@line.ProductName</span>
+            <span class="muted order-line-price">@ProductText.PricePerUnit(line.UnitPrice, line.Unit)</span>
+          </td>
+          <td class="quantity">@OrderText.Quantity(line.Quantity, line.Unit)</td>
+          <td class="amount">@ProductText.Price(line.LineTotal)</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="2">Ukupno</th>
+        <td class="amount order-total-value">@ProductText.Price(Order.Total)</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  @if (Order.Note is not null)
+  {
+    <p class="order-note"><strong>Napomena:</strong> @Order.Note</p>
+  }
+  @ChildContent
+</section>

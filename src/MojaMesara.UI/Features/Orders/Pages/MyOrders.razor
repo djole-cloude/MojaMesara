@@ -1,0 +1,49 @@
+@page "/my-orders"
+@attribute [Authorize(Roles = AuthRoles.Customer)]
+
+<PageTitle>Moje porudžbine - MojaMesara</PageTitle>
+
+<div class="container order-page">
+  <header class="page-heading">
+    <span class="eyebrow">Kupovina</span>
+    <h1>Moje porudžbine</h1>
+    <p class="lead">Najnovije preuzimanje je na vrhu. Porudžbinu možeš otkazati dok je mesar ne pripremi.</p>
+  </header>
+
+  @if (_error is not null)
+  {
+    <div class="alert alert-error load-error" role="alert">@_error</div>
+  }
+  else if (_orders is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+  }
+  else if (_orders.Count == 0)
+  {
+    <div class="card card-body empty-state">
+      <h2>Još nemaš porudžbina</h2>
+      <p class="muted">Izaberi mesaru, dodaj proizvode u korpu i zakaži preuzimanje.</p>
+      <a href="shops" class="btn btn-primary find-shop">Pronađi mesaru</a>
+    </div>
+  }
+  else
+  {
+    <ul class="order-list">
+      @foreach (var order in _orders)
+      {
+        <li data-order="@order.OrderId">
+          <a href="@($"my-orders/{order.OrderId}")" class="card card-body card-interactive order-row">
+            <span class="order-row-main">
+              <span class="order-row-title">@order.ShopName</span>
+              <span class="muted order-row-pickup">Preuzimanje: @OrderText.Pickup(order.PickupAt)</span>
+            </span>
+            <span class="order-row-side">
+              <span class="@OrderText.StatusClass(order.Status)"><span aria-hidden="true">@OrderText.StatusIcon(order.Status)</span> @OrderText.StatusName(order.Status)</span>
+              <span class="order-row-total">@ProductText.Price(order.Total)</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

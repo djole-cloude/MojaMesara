@@ -19,7 +19,18 @@
       <NavLink href="shops" class="nav-link nav-shops">Mesare</NavLink>
       <AuthorizeView Roles="@AuthRoles.ShopOwner">
         <NavLink href="my-shop" Match="NavLinkMatch.All" class="nav-link nav-my-shop">Moja mesara</NavLink>
-        <NavLink href="my-shop/products" class="nav-link nav-my-products">Moji proizvodi</NavLink>
+        <NavLink href="my-shop/products" class="nav-link nav-my-products">Ponuda</NavLink>
+        <NavLink href="my-shop/orders" class="nav-link nav-shop-orders">Porudžbine</NavLink>
+      </AuthorizeView>
+      <AuthorizeView Roles="@AuthRoles.Customer">
+        <NavLink href="my-orders" class="nav-link nav-my-orders">Moje porudžbine</NavLink>
+        <NavLink href="basket" class="nav-link nav-basket">
+          Korpa
+          @if (BasketState.LineCount > 0)
+          {
+            <span class="nav-badge">@BasketState.LineCount<span class="visually-hidden">@($" {BasketCountText}")</span></span>
+          }
+        </NavLink>
       </AuthorizeView>
       <AuthorizeView>
         <NotAuthorized>

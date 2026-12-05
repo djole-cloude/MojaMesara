@@ -1,0 +1,115 @@
+@page "/checkout/{ShopId:guid}"
+@attribute [Authorize(Roles = AuthRoles.Customer)]
+
+<PageTitle>Porudžbina - MojaMesara</PageTitle>
+
+<div class="container order-page">
+  <p class="breadcrumb"><a href="basket" class="back">&larr; Korpa</a></p>
+  <header class="page-heading">
+    <span class="eyebrow">Poručivanje</span>
+    <h1>@(_shop?.Name ?? "Porudžbina")</h1>
+    <p class="lead">Izaberi kada dolaziš po porudžbinu. Plaćaš u radnji pri preuzimanju.</p>
+  </header>
+
+  @if (_loadError is not null)
+  {
+    <div class="alert alert-error load-error" role="alert">@_loadError</div>
+  }
+  else if (Basket is null)
+  {
+    <div class="card card-body empty-state">
+      <h2>Korpa za ovu mesaru je prazna</h2>
+      <p class="muted">Dodaj proizvode sa stranice mesare, pa se vrati ovde.</p>
+      <a href="@($"shops/{ShopId}")" class="btn btn-primary to-shop">Nazad na mesaru</a>
+    </div>
+  }
+  else if (_shop is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+  }
+  else
+  {
+    <section class="card card-body" aria-labelledby="lines-title">
+      <h2 id="lines-title">Proizvodi</h2>
+      <ul class="order-lines">
+        @foreach (var line in Basket.Lines)
+        {
+          <li class="order-line" data-product="@line.ProductId">
+            <div class="order-line-text">
+              <span class="order-line-name">@line.Name</span>
+              <span class="muted">@ProductText.PricePerUnit(line.UnitPrice, line.Unit)</span>
+            </div>
+            <QuantityStepper Unit="line.Unit" Value="line.Quantity" ValueChanged="quantity => BasketState.SetQuantity(ShopId, line.ProductId, quantity)" Label="@line.Name" Disabled="_isSaving" />
+            <span class="order-line-total">@ProductText.Price(line.EstimatedTotal)</span>
+            <button type="button" class="btn btn-ghost remove-line" aria-label="@($"Ukloni {line.Name}")" disabled="@_isSaving" @onclick="() => BasketState.Remove(ShopId, line.ProductId)">Ukloni</button>
+          </li>
+        }
+      </ul>
+      <p class="order-total">Ukupno: <strong class="total">@ProductText.Price(Basket.EstimatedTotal)</strong></p>
+      <p class="form-hint">Konačan iznos potvrđuje server po važećim cenama mesare.</p>
+    </section>
+
+    <section class="card card-body" aria-labelledby="pickup-title">
+      <h2 id="pickup-title">Preuzimanje</h2>
+      @if (_days.Count == 0)
+      {
+        <div class="no-slots">
+          <p class="muted">Ova mesara u narednih @PickupPlanner.DaysAhead dana nema slobodan termin (radno vreme ili najmanje 2 sata unapred).</p>
+          <a href="@($"shops/{ShopId}")" class="btn btn-secondary">Pogledaj radno vreme</a>
+        </div>
+      }
+      else
+      {
+        <EditForm EditContext="_editContext" OnSubmit="PlaceAsync" class="form checkout-form">
+          <DataAnnotationsValidator />
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pickup-day">Dan</label>
+              <select id="pickup-day" value="@DayValue" @onchange="OnDayChanged" disabled="@_isSaving">
+                @foreach (var day in _days)
+                {
+                  <option value="@FormatDay(day.Date)">@OrderText.Day(day.Date)</option>
+                }
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pickup-time">Vreme</label>
+              <select id="pickup-time" value="@TimeValue" @onchange="OnTimeChanged" disabled="@_isSaving" aria-describedby="time-hint">
+                <option value="">Izaberi vreme</option>
+                @foreach (var slot in SelectedDay?.Slots ?? [])
+                {
+                  <option value="@FormatTime(slot.Time)">@FormatTime(slot.Time)</option>
+                }
+              </select>
+              <span class="form-hint" id="time-hint">Po beogradskom vremenu, najranije 2 sata od sada.</span>
+              @if (_slotError is not null)
+              {
+                <div class="validation-message slot-error">@_slotError</div>
+              }
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="order-note">Napomena za mesara</label>
+            <InputTextArea id="order-note" rows="3" placeholder="npr. iseći na šnicle, bez kostiju" @bind-Value="_form.Note" disabled="@_isSaving" />
+            <ValidationMessage For="() => _form.Note" />
+          </div>
+
+          @if (_error is not null)
+          {
+            <div class="alert alert-error place-error" role="alert">@_error</div>
+          }
+
+          <button type="submit" class="btn btn-primary btn-lg place-order" disabled="@_isSaving">
+            @if (_isSaving)
+            {
+              <span class="spinner" aria-hidden="true"></span>
+            }
+            Poruči
+          </button>
+        </EditForm>
+      }
+    </section>
+  }
+</div>
