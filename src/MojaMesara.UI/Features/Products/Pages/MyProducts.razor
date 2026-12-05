@@ -158,10 +158,10 @@
             else
             {
               <div class="row-actions">
-                <label class="check availability">
-                  <input type="checkbox" role="switch" class="toggle" checked="@item.Details.IsAvailable" disabled="@IsBusy(item)" @onchange="() => ToggleAsync(item)" aria-label="@($"{item.Details.Name}: na stanju")" />
-                  Na stanju
-                </label>
+                <button type="button" role="switch" class="btn btn-secondary toggle" aria-checked="@AriaChecked(item)" aria-label="@($"{item.Details.Name}: na stanju")" disabled="@IsBusy(item)" @onclick="() => ToggleAsync(item)">
+                  <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                  @(item.Details.IsAvailable ? "Na stanju" : "Nema na stanju")
+                </button>
                 <button type="button" class="btn btn-secondary edit" disabled="@IsBusy(item)" @onclick="() => StartEdit(item)">Izmeni</button>
                 <button type="button" class="btn btn-ghost delete" disabled="@IsBusy(item)" @onclick="() => AskDelete(item)">Obriši</button>
               </div>

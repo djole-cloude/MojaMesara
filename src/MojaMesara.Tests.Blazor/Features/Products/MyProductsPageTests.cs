@@ -31,8 +31,10 @@ public sealed class MyProductsPageTests : UiTestContext
 
         cut.FindAll(".my-product .product-name").Select(n => n.TextContent).Should().Equal("Biftek", "Vrat");
         Row(cut, BiftekId).QuerySelector(".product-meta")!.TextContent.Should().Be("Junetina · 2.490,00 RSD / kg");
-        Row(cut, BiftekId).QuerySelector("input.toggle")!.HasAttribute("checked").Should().BeTrue();
-        Row(cut, VratId).QuerySelector("input.toggle")!.HasAttribute("checked").Should().BeFalse();
+        Row(cut, BiftekId).QuerySelector("button.toggle")!.GetAttribute("aria-checked").Should().Be("true");
+        Row(cut, BiftekId).QuerySelector("button.toggle")!.TextContent.Trim().Should().Be("Na stanju");
+        Row(cut, VratId).QuerySelector("button.toggle")!.GetAttribute("aria-checked").Should().Be("false");
+        Row(cut, VratId).QuerySelector("button.toggle")!.TextContent.Trim().Should().Be("Nema na stanju");
         Row(cut, VratId).QuerySelector(".unavailable-badge")!.TextContent.Should().Be("Trenutno nema");
     }
 
@@ -201,11 +203,11 @@ public sealed class MyProductsPageTests : UiTestContext
             .Returns(Mine(VratId, "Vrat", 890m, isAvailable: true));
         var cut = Render<MyProducts>();
 
-        await cut.InvokeAsync(() => Row(cut, VratId).QuerySelector("input.toggle")!.Change(true));
+        await cut.InvokeAsync(() => Row(cut, VratId).QuerySelector("button.toggle")!.Click());
 
         await ProductsApi.Received(1).SetMyProductAvailabilityAsync(
             VratId, Arg.Is<SetProductAvailabilityRequest>(r => r.IsAvailable), Arg.Any<CancellationToken>());
-        Row(cut, VratId).QuerySelector("input.toggle")!.HasAttribute("checked").Should().BeTrue();
+        Row(cut, VratId).QuerySelector("button.toggle")!.GetAttribute("aria-checked").Should().Be("true");
         Row(cut, VratId).QuerySelector(".unavailable-badge").Should().BeNull();
     }
 
@@ -217,10 +219,11 @@ public sealed class MyProductsPageTests : UiTestContext
             .ThrowsAsync(new HttpRequestException("offline"));
         var cut = Render<MyProducts>();
 
-        await cut.InvokeAsync(() => Row(cut, VratId).QuerySelector("input.toggle")!.Change(true));
+        await cut.InvokeAsync(() => Row(cut, VratId).QuerySelector("button.toggle")!.Click());
 
         cut.Find(".row-error").TextContent.Should().Be(ApiErrorMessage.Unreachable);
-        Row(cut, VratId).QuerySelector("input.toggle")!.HasAttribute("disabled").Should().BeFalse();
+        Row(cut, VratId).QuerySelector("button.toggle")!.HasAttribute("disabled").Should().BeFalse();
+        Row(cut, VratId).QuerySelector("button.toggle")!.GetAttribute("aria-checked").Should().Be("false");
         Row(cut, VratId).QuerySelector(".unavailable-badge").Should().NotBeNull();
     }
 

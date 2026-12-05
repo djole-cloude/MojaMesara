@@ -64,6 +64,12 @@ public partial class MyProducts
 
     private bool IsBusy(MyProductDto item) => _busyId == item.ProductId;
 
+    /// <summary>
+    /// The switch is a button, not a checkbox: a checkbox flips itself in the browser, and after a failed call
+    /// Blazor would see no change to render and leave it showing the wrong state.
+    /// </summary>
+    private static string AriaChecked(MyProductDto item) => item.Details.IsAvailable ? "true" : "false";
+
     private void StartNew() => OpenForm(new SaveProductRequest(), editingId: null, priceText: string.Empty);
 
     private void StartEdit(MyProductDto item) =>
