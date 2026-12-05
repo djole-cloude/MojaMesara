@@ -2,27 +2,27 @@
 title: "Build and Run"
 category: "operations/build"
 tags: [operations, build, run, test, local-setup]
-summary: "TEMPLATE: the commands to restore, build, run and test the solution locally, what each needs (database, broker, secrets), and how to verify a change before calling it done."
+summary: "The commands to restore, build, run and test MojaMesara locally, the local ports, what each step needs (PostgreSQL for the API's data paths, a container runtime for database tests), and the gate to pass before calling a change done."
 ---
 
 # Build and Run
 
-> Delete this banner. The commands themselves live in `project.yaml → commands` and `pr_gate`, and the harness (`/checkpoint`, `/verify`, hooks) runs them from there. Quote them through placeholders, as below, so this file never drifts from the YAML; add only what the YAML cannot say: ports, prerequisites, local services, expected failures.
-
 ## Purpose
 
-The minimum set of commands a developer or agent needs to get `{{solution.file}}` building, running and tested locally.
+The minimum set of commands a developer or agent needs to get `{{solution.file}}` building, running and tested locally. The commands themselves live in `project.yaml` (`commands`, `pr_gate`); this file adds ports, prerequisites and expected failures.
 
 ## Core Concepts
 
 ### Prerequisites
 
-<!-- FILL: SDK version ({{solution.dotnet_version}}), container runtime for test databases, private-feed credentials (where they come from, never the values), local services (database, broker, cache) and how to start them, trusted dev certificates. -->
-
 | Need | Version / source | Needed for |
 |---|---|---|
-| .NET SDK | {{solution.dotnet_version}} | everything |
-| | | |
+| .NET SDK | 10.0.403 or a later 10.0 feature band (pinned in `global.json`) | everything |
+| PostgreSQL | local instance or container | running the API against data, applying migrations |
+| Container runtime (Docker Desktop) | any recent | integration tests that need a database (Testcontainers) |
+| `powershell-yaml` module or Python 3 with PyYAML | current | the knowledge base checker and the hooks that read `project.yaml` |
+
+The connection string is named `MojaMesara` (`ConnectionStrings:MojaMesara`). Keep it in user secrets or an environment variable (`ConnectionStrings__MojaMesara`), never in a committed `appsettings` file.
 
 ## How It Works
 
@@ -33,21 +33,30 @@ The minimum set of commands a developer or agent needs to get `{{solution.file}}
 {{commands.build}}
 ```
 
-<!-- FILL: Analyzer and warning policy (e.g. TreatWarningsAsErrors in {{solution.paths.build_props}}: a missing using or nullable warning fails the build before tests run). -->
+`TreatWarningsAsErrors` and `EnforceCodeStyleInBuild` are on in `{{solution.paths.build_props}}`: an analyzer warning, a nullable warning, an unused using or a brace-less `if` fails the build before any test runs.
 
 {{pr_gate.build_log_rule}}
 
 ### Run
 
 ```bash
-# API
+# API on http://localhost:5080 (OpenAPI document at /openapi/v1.json in Development, health at /health)
 {{commands.run_api}}
 
-# UI (if any)
+# UI on http://localhost:5090
 {{commands.run_ui}}
 ```
 
-<!-- FILL: Local URLs and ports of each host, the hot-reload command for UI work, and the order to start things in. -->
+The API starts without a connection string; the database context resolves it only when first used, so `/health` and OpenAPI work without PostgreSQL. Any data endpoint then fails with "Connection string 'MojaMesara' is not configured."
+
+### Migrations
+
+Migrations live in `{{solution.paths.migrations}}` and are applied only by the migrator:
+
+```bash
+dotnet ef migrations add <Name> --project src/MojaMesara.DbMigrator
+dotnet run --project src/MojaMesara.DbMigrator
+```
 
 ### Test
 
@@ -55,9 +64,10 @@ The minimum set of commands a developer or agent needs to get `{{solution.file}}
 {{commands.test_unit}}
 {{commands.test_architecture}}
 {{commands.test_integration}}
+dotnet test --project {{solution.src_root}}/{{solution.projects.tests_blazor}}
 ```
 
-<!-- FILL: Which suites need a database or broker and how they get one (Testcontainers, a local instance). Say explicitly which failures are expected without that infrastructure: an integration suite failing on a machine without a database is not a regression. Name any test filter that must NOT be used (e.g. a trait filter that silently skips nested classes). -->
+`dotnet test` runs on Microsoft.Testing.Platform (`global.json`), so it takes `--project <path>`; the old positional form fails on the .NET 10 SDK. Run the unit suite unfiltered: a trait filter silently skips nested classes without their own trait. Integration tests that need a database fail on a machine without a container runtime; that is an expected local failure, not a regression.
 
 ### Format
 
@@ -65,24 +75,32 @@ The minimum set of commands a developer or agent needs to get `{{solution.file}}
 {{commands.format_file}} <path>
 ```
 
-### Verify before calling it done (core Rule 12 — fail loud)
+### Verify before calling it done
 
 - The PR gate: every step in `pr_gate.steps` whose `when_paths` match the change, in order. Quote the counts under `{{pr_gate.pr_body_section}}` in the PR body.
-- If the UI changed: run the host and click through the changed path. Do not claim "works" without doing it.
-
-<!-- FILL: Any extra manual check the project needs (a smoke URL, a seed command, a migration dry run). -->
+- If the UI changed: run the UI host and click through the changed path. Do not claim "works" without doing it.
 
 ## Examples
 
-<!-- FILL: Two or three common sequences, e.g. "fresh clone to running app", "run one test class", "reset the local database". -->
-
 ```bash
-# TEMPLATE
+# Fresh clone to a running API and UI
+{{commands.restore}}
+{{commands.build}} > build.log
+{{commands.run_api}}            # terminal 1
+{{commands.run_ui}}             # terminal 2
+
+# Full local gate
+{{commands.build}} > build.log
+{{commands.test_unit}}
+{{commands.test_architecture}}
+dotnet test --project {{solution.src_root}}/{{solution.projects.tests_blazor}}
+{{commands.test_integration}}
 ```
 
 ## Trade-offs and Decisions
 
-<!-- FILL: Why the local setup is what it is (e.g. "integration tests use containers, never a shared database"). -->
+- **Lazy connection string.** Hosts that never touch the database (health probes, API tests without data) start without configuration, and a missing string fails loud on first use instead of at startup.
+- **Integration tests use real PostgreSQL through containers**, never the EF in-memory provider (an architecture test rejects it).
 
 ## Related Files
 
@@ -90,3 +108,4 @@ The minimum set of commands a developer or agent needs to get `{{solution.file}}
 - [[deployment]]
 - [[testing-strategy]]
 - [[testcontainers]]
+- [[solution-structure]]

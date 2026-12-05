@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\MojaMesara.Domain\MojaMesara.Domain.csproj" />
+    <ProjectReference Include="..\MojaMesara.Application\MojaMesara.Application.csproj" />
+    <ProjectReference Include="..\MojaMesara.Contracts\MojaMesara.Contracts.csproj" />
+    <ProjectReference Include="..\MojaMesara.Api\MojaMesara.Api.csproj" />
+    <ProjectReference Include="..\MojaMesara.Infrastructure.Persistence\MojaMesara.Infrastructure.Persistence.csproj" />
+    <ProjectReference Include="..\MojaMesara.Infrastructure.HttpClients\MojaMesara.Infrastructure.HttpClients.csproj" />
+    <ProjectReference Include="..\MojaMesara.UI\MojaMesara.UI.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="AwesomeAssertions" />
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+</Project>

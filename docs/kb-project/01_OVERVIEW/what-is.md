@@ -1,54 +1,61 @@
 ---
-title: "What is TEMPLATE"
+title: "What is MojaMesara"
 category: "overview/business-domain"
-tags: [overview, business, domain]
-summary: "TEMPLATE: one specific sentence naming the product, the business it supports, and its two or three central domain concepts."
+tags: [overview, business, domain, marketplace]
+summary: "MojaMesara is an online marketplace where butcher shops publish their fresh meat and processed meat products and customers order from them; its central concepts are Shop, Product, Customer and Order."
 ---
 
-# What is TEMPLATE
-
-<!-- FILL: Replace TEMPLATE with {{project.name}} in title, H1 and summary. This is the first overlay file an agent reads; write it first (adoption order: what-is → solution-structure → invariants → build-and-run → features). Aim for 50–120 lines. -->
+# What is MojaMesara
 
 ## Purpose
 
-<!-- FILL: One paragraph: what the product is, for which business, which work it supports end to end, and what it replaces (if `project.legacy_system` is set, name the legacy system and its relation: rewrite, migration target, shared database). Then one sentence on production status, consistent with `project.in_production_since` and `project.users`. -->
+{{project.name}}: {{project.summary}} Several independent butcher shops share one platform. Each shop keeps its own profile and product offer; customers browse every shop's offer and place orders with one shop at a time. There is no legacy system to stay compatible with.
+
+The product is pre-production: `project.in_production_since` is not set, so schema and data changes do not yet reach real users. Users: {{project.users}}.
 
 ## Core Concepts
 
-<!-- FILL: The ubiquitous language. One row per central domain concept: the canonical term (as it appears in `{{solution.projects.domain}}`), what it means to the business, and any former or legacy name that still appears in storage or old code. Mark which concepts are aggregate roots. Keep detailed definitions in 07_GLOSSARY/terms.md; this table is the top-level model only (5–12 rows). -->
+The domain model is still being designed. The table names the concepts the product is built around; exact type names follow once they exist in `{{solution.projects.domain}}`.
 
-| Term | Meaning | Former / legacy name |
+| Term | Meaning | Aggregate root |
 |---|---|---|
-| **TEMPLATE** | | — |
+| **Shop** | A butcher shop on the platform: name, address, opening hours, description. Owned by a shop account | yes |
+| **Product** | An item a shop sells: fresh meat or a processed meat product, with price, unit and availability. Belongs to one shop | yes |
+| **Customer** | A person who orders: name, contact details, delivery addresses. Owned by the customer account | yes |
+| **Order** | A customer's purchase from one shop, with one or more order lines | yes |
+| **Order line** | One product with quantity and price at the moment of ordering | no (part of Order) |
 
-<!-- FILL: One sentence on the relations between the concepts: "A Customer has many Orders; an Order has one or more Lines; ...". -->
+A Shop has many Products. A Customer places Orders; each Order is placed with exactly one Shop and holds one or more Order lines that refer to that Shop's Products.
 
 ## How It Works
 
-<!-- FILL: The main business flow as an ASCII diagram, from the first event to the last. Name the feature doc behind each step. Mention the external systems consulted along the way and link to the integrations doc rather than listing vendor details here. -->
+```
+Shop publishes products ─▶ Customer browses shops and products ─▶ Customer places an order with one shop
+                                                                              │
+                                                                              ▼
+                                                     Shop sees the order and the customer data it needs
+                                                                              │
+                                                                              ▼
+                                                                     Shop fulfils the order
+```
 
-```
-Event ─▶ Step ─▶ Step
-                  │
-                  ▼
-                Step ─▶ Done
-```
+Who may read and change which data is fixed by the invariant [[owner-only-writes]]: shops and products are public to read, customer data and orders are private to the customer and the shop the order was placed with, and only the owner changes anything.
 
 ### Users
 
-<!-- FILL: One bullet per user group: what they do in the product and on which device (desktop, tablet, phone, kiosk). Roles, not personal names. -->
-
-- **TEMPLATE group** — what they do.
+- **Shop owner or staff**: maintains the shop profile and products, handles incoming orders. Mostly desktop or tablet.
+- **Customer**: browses shops and products, places and follows orders. Mostly phone.
+- **Anonymous visitor**: browses shops and products without an account.
 
 ### Scale and context
 
-<!-- FILL: The numbers that shape design decisions: users, tenants or sites, records per year, peak load, business hours, time zone, languages. Keep it consistent with project.yaml. -->
+Pre-production; no load figures yet. Language and market: Serbia. The UI targets phone first, which makes the responsive rules of the UI module apply from the first screen.
 
 ## Trade-offs and Decisions
 
-<!-- FILL: The shaping decisions an agent must respect, each with its reason. Typical: one bounded context or several; how much of the domain is CRUD versus rich behaviour; what is tenant- or site-scoped; which legacy behaviour is the spec-by-example; which terms must not be reintroduced. -->
-
-- **TEMPLATE decision.** Reason.
+- **One marketplace, many shops.** All shops share one database; isolation between shops is an Application-layer rule ([[owner-only-writes]]), not a separate database per shop.
+- **An order belongs to exactly one shop.** A basket with products from several shops becomes several orders. This keeps fulfilment and visibility per shop simple.
+- **Customer personal data is private by design.** Shops reach customer details only through their own orders, which keeps the GDPR surface small.
 
 ## Related Files
 
@@ -56,4 +63,5 @@ Event ─▶ Step ─▶ Step
 - [[system-architecture]]
 - [[solution-structure]]
 - [[tech-stack]]
+- [[owner-only-writes]]
 - [[core-principles]]

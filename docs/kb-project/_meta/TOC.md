@@ -5,10 +5,10 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 
 ## 01 Overview
 
-- [Solution Structure](../01_OVERVIEW/solution-structure.md) — TEMPLATE: authoritative project tree of the solution, what each project is for, the feature-folder mirroring rule, and the commands that regenerate this file when it drifts.
+- [Solution Structure](../01_OVERVIEW/solution-structure.md) — Authoritative project tree of src/MojaMesara.slnx: what each of the thirteen projects is for, the root build files, the feature-folder mirroring rule, and the commands that regenerate this file when it drifts.
 - [System Architecture](../01_OVERVIEW/system-architecture.md) — TEMPLATE: one specific sentence on how the project's deployable units, data stores and external systems fit together, and which architecture style it follows.
 - [Tech Stack](../01_OVERVIEW/tech-stack.md) — TEMPLATE: the runtime, libraries and tools the project runs on beyond the stack modules, the ones it deliberately does not use, and why.
-- [What is TEMPLATE](../01_OVERVIEW/what-is.md) — TEMPLATE: one specific sentence naming the product, the business it supports, and its two or three central domain concepts.
+- [What is MojaMesara](../01_OVERVIEW/what-is.md) — MojaMesara is an online marketplace where butcher shops publish their fresh meat and processed meat products and customers order from them; its central concepts are Shop, Product, Customer and Order.
 
 ## 02 Architecture
 
@@ -20,7 +20,7 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 
 ## 04 Standards
 
-- [Gotchas — Project](../04_STANDARDS/gotchas.md) — TEMPLATE: project-specific traps that cost real hours, grouped by area, each with symptom, cause and rule; extends the core gotchas file.
+- [Gotchas — Project](../04_STANDARDS/gotchas.md) — MojaMesara-specific traps that cost real time, grouped by area, each with symptom, cause and rule; extends the core gotchas file.
 - [Style Guide — UI](../04_STANDARDS/style-guide.md) — TEMPLATE: the project's visual design system — colour and spacing tokens, typography, layout grid, component usage rules and responsive breakpoints — for every UI change.
 
 ## 05 Invariants
@@ -39,7 +39,7 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 ## 08 Operations
 
 - [Break-Glass Runbook](../08_OPERATIONS/break-glass-runbook.md) — TEMPLATE: what anyone in the company does when production is in trouble and the platform owner is unreachable — where the emergency credentials are, how to get access, symptom-by-symptom triage, what never to do, and how to hand back. Contains no secrets.
-- [Build and Run](../08_OPERATIONS/build-and-run.md) — TEMPLATE: the commands to restore, build, run and test the solution locally, what each needs (database, broker, secrets), and how to verify a change before calling it done.
+- [Build and Run](../08_OPERATIONS/build-and-run.md) — The commands to restore, build, run and test MojaMesara locally, the local ports, what each step needs (PostgreSQL for the API's data paths, a container runtime for database tests), and the gate to pass before calling a change done.
 - [Configuration](../08_OPERATIONS/configuration.md) — TEMPLATE: where each host's configuration lives, the settings that change behaviour (with defaults and environment-variable names), and where secrets come from — never the secrets themselves.
 - [Deployment](../08_OPERATIONS/deployment.md) — TEMPLATE: how a release reaches each environment — CI workflows, artifacts, the deploy steps, database migrations, smoke test and rollback — matching project.yaml git.environments and release.
 
