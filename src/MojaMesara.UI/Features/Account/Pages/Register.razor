@@ -1,18 +1,18 @@
 @page "/account/register"
 @attribute [AllowAnonymous]
 
-<PageTitle>Register - MojaMesara</PageTitle>
+<PageTitle>Registracija - MojaMesara</PageTitle>
 
-<h1>Register</h1>
+<h1>Registracija</h1>
 
 <EditForm EditContext="_editContext" OnValidSubmit="RegisterAsync" class="account-form">
   <DataAnnotationsValidator />
 
   <fieldset>
-    <legend>I am a</legend>
+    <legend>Ja sam</legend>
     <InputRadioGroup @bind-Value="_request.Role">
-      <label><InputRadio Value="AuthRoles.Customer" /> Customer</label>
-      <label><InputRadio Value="AuthRoles.ShopOwner" /> Butcher shop</label>
+      <label><InputRadio Value="AuthRoles.Customer" /> Kupac</label>
+      <label><InputRadio Value="AuthRoles.ShopOwner" /> Mesara</label>
     </InputRadioGroup>
   </fieldset>
 
@@ -20,7 +20,7 @@
   <InputText id="email" type="email" autocomplete="username" @bind-Value="_request.Email" />
   <ValidationMessage For="() => _request.Email" />
 
-  <label for="password">Password (at least 8 characters)</label>
+  <label for="password">Lozinka (najmanje 8 znakova)</label>
   <InputText id="password" type="password" autocomplete="new-password" @bind-Value="_request.Password" />
   <ValidationMessage For="() => _request.Password" />
 
@@ -29,7 +29,7 @@
     <p class="error" role="alert">@_error</p>
   }
 
-  <button type="submit" disabled="@_isBusy">Create account</button>
+  <button type="submit" disabled="@_isBusy">Napravi nalog</button>
 </EditForm>
 
-<p>Already registered? <a href="account/login">Sign in</a></p>
+<p>Već imate nalog? <a href="account/login">Prijavite se</a></p>

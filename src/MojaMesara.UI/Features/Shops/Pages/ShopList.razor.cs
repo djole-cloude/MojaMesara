@@ -38,11 +38,11 @@ public partial class ShopList
         }
         catch (ApiException ex)
         {
-            _error = ApiErrorMessage.From(ex, ShopText.Fallback);
+            _error = ApiErrorMessage.From(ex);
         }
         catch (HttpRequestException)
         {
-            _error = ShopText.Unreachable;
+            _error = ApiErrorMessage.Unreachable;
         }
     }
 

@@ -37,11 +37,11 @@ public partial class MyShop
         }
         catch (ApiException ex)
         {
-            _loadError = ApiErrorMessage.From(ex, ShopText.Fallback);
+            _loadError = ApiErrorMessage.From(ex);
         }
         catch (HttpRequestException)
         {
-            _loadError = ShopText.Unreachable;
+            _loadError = ApiErrorMessage.Unreachable;
         }
     }
 
@@ -60,11 +60,11 @@ public partial class MyShop
         }
         catch (ApiException ex)
         {
-            _error = ApiErrorMessage.From(ex, ShopText.Fallback);
+            _error = ApiErrorMessage.From(ex);
         }
         catch (HttpRequestException)
         {
-            _error = ShopText.Unreachable;
+            _error = ApiErrorMessage.Unreachable;
         }
         finally
         {

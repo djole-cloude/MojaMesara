@@ -5,8 +5,6 @@ namespace MojaMesara.UI.Features.Shops;
 /// <summary>Serbian (Latin) display text and presentation helpers shared by the shop pages.</summary>
 internal static class ShopText
 {
-    internal const string Unreachable = "Server nije dostupan. Proverite vezu i pokušajte ponovo.";
-    internal const string Fallback = "Došlo je do greške. Pokušajte ponovo.";
     internal const string Closed = "Zatvoreno";
 
     private static readonly DayOfWeek[] WeekFromMonday =

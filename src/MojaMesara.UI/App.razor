@@ -2,14 +2,21 @@
   <Found Context="routeData">
     <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)">
       <NotAuthorized>
-        <p role="alert">You need to <a href="account/login">sign in</a> to see this page.</p>
+        @if (context.User.Identity?.IsAuthenticated == true)
+        {
+          <p role="alert">Nemate pristup ovoj stranici.</p>
+        }
+        else
+        {
+          <p role="alert">Za ovu stranicu morate se <a href="account/login">prijaviti</a>.</p>
+        }
       </NotAuthorized>
     </AuthorizeRouteView>
     <FocusOnNavigate RouteData="routeData" Selector="h1" />
   </Found>
   <NotFound>
     <LayoutView Layout="typeof(MainLayout)">
-      <p role="alert">Page not found.</p>
+      <p role="alert">Stranica nije pronađena.</p>
     </LayoutView>
   </NotFound>
 </Router>

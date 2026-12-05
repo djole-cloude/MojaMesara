@@ -6,18 +6,16 @@ namespace MojaMesara.UI.Authentication;
 /// <summary>Turns an API Problem Details response into one line a user can read.</summary>
 internal static class ApiErrorMessage
 {
-    internal const string Unreachable = "Cannot reach the server. Check your connection and try again.";
+    // UI text is Serbian (Latin script); the server's own Problem Details messages are shown as they come.
+    internal const string Unreachable = "Server nije dostupan. Proverite vezu i pokušajte ponovo.";
 
-    private const string Fallback = "Something went wrong. Please try again.";
+    internal const string Fallback = "Došlo je do greške. Pokušajte ponovo.";
 
-    internal static string From(ApiException exception) => From(exception, Fallback);
-
-    /// <summary>As <see cref="From(ApiException)"/>, with the caller's text when the response carries no message.</summary>
-    internal static string From(ApiException exception, string fallback)
+    internal static string From(ApiException exception)
     {
         if (string.IsNullOrWhiteSpace(exception.Content))
         {
-            return fallback;
+            return Fallback;
         }
 
         try
@@ -48,6 +46,6 @@ internal static class ApiErrorMessage
             // Not Problem Details (a proxy error page, for example): fall through to the generic message.
         }
 
-        return fallback;
+        return Fallback;
     }
 }

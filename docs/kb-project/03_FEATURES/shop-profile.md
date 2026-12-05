@@ -88,6 +88,12 @@ Negative facts: there is no shop id in any write route, no `DeleteShop` use case
 - **UI text is Serbian (Latin script)**; API Problem Details messages stay English for now and are shown as they come.
 - **CSS-only responsiveness.** The project has no viewport service yet, so pages use a grid that collapses to one column and no compact-tier branching; visual styling is left to the design system.
 
+### Not verified
+
+- `_UNVERIFIED_`: two concurrent creates for the same owner end in a 500 from the unique index. Inferred from the design; no test races two requests.
+- `_UNVERIFIED_`: replacing an owned opening-hours row with a new instance under the same key fails in EF tracking. The code avoids the pattern (rows are changed in place) instead of reproducing the failure.
+- `_UNVERIFIED_`: the pages work in a real browser. They are covered by bUnit tests only; nobody has clicked through the running app (WebAssembly time inputs, the narrow-screen layout, the header links after sign-in).
+
 ## Related Files
 
 - [[owner-only-writes]]
