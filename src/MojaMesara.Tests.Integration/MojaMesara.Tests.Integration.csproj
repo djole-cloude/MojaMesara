@@ -1,10 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="..\MojaMesara.Api\MojaMesara.Api.csproj" />
+    <!-- Aliased: only its migrations are needed, and its Program type would clash with the API's. -->
+    <ProjectReference Include="..\MojaMesara.DbMigrator\MojaMesara.DbMigrator.csproj" Aliases="migrator" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="AwesomeAssertions" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
   </ItemGroup>
 </Project>

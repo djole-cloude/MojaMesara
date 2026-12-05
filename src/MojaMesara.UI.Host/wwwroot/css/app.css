@@ -19,3 +19,33 @@ html, body {
   position: absolute;
   right: 0.75rem;
 }
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.account-form input[type="email"],
+.account-form input[type="password"] {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.account-form fieldset {
+  display: flex;
+  gap: 1rem;
+  border: 1px solid #e5e5e5;
+}
+
+.account-form button {
+  padding: 0.6rem;
+  font-size: 1rem;
+}
+
+.account-form .error,
+.validation-message {
+  color: #b00020;
+}

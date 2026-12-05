@@ -13,6 +13,7 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 ## 02 Architecture
 
 - [Project Architecture Docs — How They Are Organised](../02_ARCHITECTURE/README.md) — What goes in the overlay 02_ARCHITECTURE folder: one file per project-specific subsystem (auth specifics, messaging topology, integrations inventory, caching and job inventory, personal data, ADRs), never a copy of the core patterns.
+- [Authentication and Roles](../02_ARCHITECTURE/authentication.md) — How MojaMesara signs users in: ASP.NET Core Identity stores in PostgreSQL, an httpOnly SameSite=Strict session cookie issued by the API, which also serves the WebAssembly client from the same origin, two self-service roles, and protected-by-default endpoints.
 
 ## 03 Features
 

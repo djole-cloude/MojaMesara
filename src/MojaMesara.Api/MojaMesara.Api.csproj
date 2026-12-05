@@ -4,9 +4,12 @@
     <ProjectReference Include="..\MojaMesara.Contracts\MojaMesara.Contracts.csproj" />
     <!-- Composition root only: Infrastructure is referenced for DI wiring, never called from endpoints. -->
     <ProjectReference Include="..\MojaMesara.Infrastructure.Persistence\MojaMesara.Infrastructure.Persistence.csproj" />
+    <!-- Static hosting only: the API serves the WebAssembly client from the same origin. -->
+    <ProjectReference Include="..\MojaMesara.UI.Host\MojaMesara.UI.Host.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="MojaMesara.Tests.Integration" />

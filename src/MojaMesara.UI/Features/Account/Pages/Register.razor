@@ -1,0 +1,35 @@
+@page "/account/register"
+@attribute [AllowAnonymous]
+
+<PageTitle>Register - MojaMesara</PageTitle>
+
+<h1>Register</h1>
+
+<EditForm EditContext="_editContext" OnValidSubmit="RegisterAsync" class="account-form">
+  <DataAnnotationsValidator />
+
+  <fieldset>
+    <legend>I am a</legend>
+    <InputRadioGroup @bind-Value="_request.Role">
+      <label><InputRadio Value="AuthRoles.Customer" /> Customer</label>
+      <label><InputRadio Value="AuthRoles.ShopOwner" /> Butcher shop</label>
+    </InputRadioGroup>
+  </fieldset>
+
+  <label for="email">Email</label>
+  <InputText id="email" type="email" autocomplete="username" @bind-Value="_request.Email" />
+  <ValidationMessage For="() => _request.Email" />
+
+  <label for="password">Password (at least 8 characters)</label>
+  <InputText id="password" type="password" autocomplete="new-password" @bind-Value="_request.Password" />
+  <ValidationMessage For="() => _request.Password" />
+
+  @if (_error is not null)
+  {
+    <p class="error" role="alert">@_error</p>
+  }
+
+  <button type="submit" disabled="@_isBusy">Create account</button>
+</EditForm>
+
+<p>Already registered? <a href="account/login">Sign in</a></p>

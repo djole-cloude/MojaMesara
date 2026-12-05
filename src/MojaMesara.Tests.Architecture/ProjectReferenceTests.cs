@@ -27,7 +27,8 @@ public sealed class ProjectReferenceTests
         { Application, [Domain, Contracts] },
         { Persistence, [Application, Domain] },
         { HttpClients, [Contracts] },
-        { Api, [Application, Contracts, Persistence] },
+        // UI.Host only so the API can serve the WebAssembly client from the same origin.
+        { Api, [Application, Contracts, Persistence, UiHost] },
         { DbMigrator, [Persistence] },
         { Ui, [HttpClients, Contracts] },
         { UiHost, [Ui, HttpClients, Contracts] },

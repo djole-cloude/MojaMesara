@@ -31,8 +31,10 @@ MojaMesara.Infrastructure.Persistence  MojaMesaraDbContext (EF Core, PostgreSQL)
 **Hosts**
 
 ```
-MojaMesara.Api                         Minimal API host: endpoints, Problem Details, OpenAPI, /health.
-                                       References Application, Contracts, and Persistence for DI wiring only.
+MojaMesara.Api                         Minimal API host: endpoints, cookie authentication, Problem Details,
+                                       OpenAPI, /health; also serves the WebAssembly client (same origin).
+                                       References Application, Contracts, Persistence for DI wiring only,
+                                       and UI.Host for static hosting only (overrides: in project.yaml).
 MojaMesara.DbMigrator                  Console app that owns the EF migrations and applies them.
                                        The only place migrations run; references Persistence.
 MojaMesara.UI                          Razor class library: router (App.razor), layout, feature pages.
@@ -81,15 +83,19 @@ UI areas follow what the user sees (for example a shop page shows products), so 
 
 ### Feature folders (Application)
 
-None yet (0). The first features are expected around Shop, Product, Customer and Order (see [[what-is]]).
+None yet (0). Account work is an auth-transport exception and lives behind `IAccountService` (Application `Abstractions/`), not in a feature folder. The first features are expected around Shop, Product, Customer and Order (see [[what-is]]).
+
+### API endpoint groups
+
+One (1): `Account` (`/v1/account`, see [[authentication]]).
 
 ### UI areas
 
-One (1): `Home`.
+Two (2): `Account`, `Home`.
 
 ### HTTP client areas
 
-None yet (0).
+One (1): `Account`. Every request and response type is also listed in `ApiJsonContext`.
 
 ## Regenerating this file
 

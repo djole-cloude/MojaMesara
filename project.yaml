@@ -109,7 +109,11 @@ invariants:
     doc: docs/kb-project/05_INVARIANTS/business-time.md
     scope: ["src/**"]
 
-overrides: []
+overrides:
+  - core_file: 02_ARCHITECTURE/layer-boundaries.md
+    section: "Dependency direction"
+    reason: "The API references the WebAssembly host project to serve the client from the same origin (SameSite=Strict cookie, no CORS); static hosting only, no UI types used in API code."
+    doc: docs/kb-project/02_ARCHITECTURE/authentication.md
 
 git:
   host: github
@@ -118,7 +122,7 @@ git:
   production_branch: main
   branch_prefixes: [feat/, fix/, docs/, hotfix/]
   merge_into_integration: squash
-  approvals_required: 1
+  approvals_required: 0                 # solo developer; raise to 1 once a second reviewer joins
   agents_may_commit_on_feature_branches: true
   agents_may_push_feature_branches: false
   agent_memory_branch: agents/memory
@@ -157,7 +161,7 @@ commands:
   test_integration: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_integration}}"
   format_file: "dotnet format {{solution.file}} --include"
   run_api: "dotnet run --project {{solution.src_root}}/{{solution.projects.api}}"
-  run_ui: "dotnet run --project {{solution.src_root}}/{{solution.projects.ui_host}}"
+  run_ui: ""                            # the API serves the WebAssembly client (same origin); run_api starts both
 
 models:
   orchestrator: claude-opus-5-5

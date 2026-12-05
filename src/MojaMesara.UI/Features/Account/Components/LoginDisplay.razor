@@ -1,0 +1,16 @@
+<div class="account">
+  <AuthorizeView>
+    <Authorized>
+      <span class="user">@context.User.Identity?.Name</span>
+      <button type="button" class="logout" @onclick="LogoutAsync" disabled="@_isBusy">Sign out</button>
+    </Authorized>
+    <NotAuthorized>
+      <a href="account/login" class="login">Sign in</a>
+      <a href="account/register" class="register">Register</a>
+    </NotAuthorized>
+  </AuthorizeView>
+  @if (_error is not null)
+  {
+    <span class="error" role="alert">@_error</span>
+  }
+</div>

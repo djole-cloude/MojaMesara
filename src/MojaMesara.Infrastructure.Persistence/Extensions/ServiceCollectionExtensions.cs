@@ -1,6 +1,9 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MojaMesara.Application.Abstractions;
+using MojaMesara.Infrastructure.Persistence.Identity;
 
 namespace MojaMesara.Infrastructure.Persistence.Extensions;
 
@@ -26,6 +29,26 @@ public static class ServiceCollectionExtensions
             });
         });
 
+        return services;
+    }
+
+    /// <summary>Identity user store, password rules and lockout, plus the account service behind the auth endpoints.</summary>
+    public static IServiceCollection AddIdentityStores(this IServiceCollection services)
+    {
+        services
+            .AddIdentityCore<ApplicationUser>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.Password.RequiredLength = 8;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+                options.Lockout.AllowedForNewUsers = true;
+            })
+            .AddRoles<IdentityRole<Guid>>()
+            .AddEntityFrameworkStores<MojaMesaraDbContext>();
+
+        services.AddScoped<IAccountService, AccountService>();
         return services;
     }
 }

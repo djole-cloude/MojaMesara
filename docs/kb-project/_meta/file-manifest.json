@@ -31,6 +31,11 @@
       "summary": "What goes in the overlay 02_ARCHITECTURE folder: one file per project-specific subsystem (auth specifics, messaging topology, integrations inventory, caching and job inventory, personal data, ADRs), never a copy of the core patterns."
     },
     {
+      "path": "02_ARCHITECTURE/authentication.md",
+      "title": "Authentication and Roles",
+      "summary": "How MojaMesara signs users in: ASP.NET Core Identity stores in PostgreSQL, an httpOnly SameSite=Strict session cookie issued by the API, which also serves the WebAssembly client from the same origin, two self-service roles, and protected-by-default endpoints."
+    },
+    {
       "path": "03_FEATURES/README.md",
       "title": "Feature Docs — How They Are Organised",
       "summary": "What goes in 03_FEATURES: one map per feature area with its code locations and the business rules that bite, the house style every feature doc follows, and the list of areas not documented yet."

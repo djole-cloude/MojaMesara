@@ -40,24 +40,29 @@ The connection string is named `MojaMesara`. Set it as the environment variable 
 ### Run
 
 ```bash
-# API on http://localhost:5080 (OpenAPI document at /openapi/v1.json in Development, health at /health)
+# API and UI together on http://localhost:5080
+# (OpenAPI document at /openapi/v1.json in Development, health at /health)
 {{commands.run_api}}
-
-# UI on http://localhost:5090
-{{commands.run_ui}}
 ```
 
-The API starts without a connection string; the database context resolves it only when first used, so `/health` and OpenAPI work without PostgreSQL. Any data endpoint then fails with "Connection string 'MojaMesara' is not configured."
+The API serves the WebAssembly client from the same origin, so one process runs both; the session cookie needs that ([[authentication]]). Running `MojaMesara.UI.Host` on its own still starts the client on port 5090, but it cannot sign in there.
+
+The API starts without a connection string; the database context resolves it only when first used, so `/health`, OpenAPI, the UI shell and `GET /v1/account/me` work without PostgreSQL. Registration and sign-in then fail with "Connection string 'MojaMesara' is not configured." (the UI shows a generic error).
 
 ### Migrations
 
 Migrations live in `{{solution.paths.migrations}}` and are applied only by the migrator:
 
 ```bash
+# Apply all migrations (needs ConnectionStrings__MojaMesara)
 dotnet run --project src/MojaMesara.DbMigrator
+
+# Add a migration (dotnet-ef is a local tool: dotnet-tools.json at the repo root)
+dotnet tool restore
+dotnet ef migrations add <Name> --project src/MojaMesara.DbMigrator --output-dir Migrations
 ```
 
-There are no migrations yet, and the `dotnet-ef` tool is not part of the repository. The command for adding a migration (tool manifest, `--project` and `--startup-project`) is written here together with the first migration, once it has actually been run.
+`migrations add` needs no database: `DesignTimeDbContextFactory` in the migrator supplies the model. The first migration, `InitialIdentity`, creates the Identity tables and seeds the two roles.
 
 ### Test
 
