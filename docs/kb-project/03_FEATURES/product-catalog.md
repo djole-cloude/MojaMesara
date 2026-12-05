@@ -96,7 +96,7 @@ Links: header "Moji proizvodi" for shop owners (`MainLayout`), and a card on `My
 - **Public list unpaged.** A butcher shop's range is small (dozens of rows); paging would add UI without a real need. Revisit if a shop passes a few hundred products.
 - **Unknown shop is 404 on the list**, not an empty list, so a wrong link is visible as such; it costs one indexed existence query.
 - **Category filter in the browser.** The API filter exists for other clients and links; the shop page loads once and filters locally, which also lets it hide chips for categories the shop does not offer.
-- **Hard delete.** No order refers to a product yet. Once orders exist, deleting an ordered product needs a decision (soft delete or keeping the price on the order line); the foreign key from products to shops is `Restrict`.
+- **Hard delete.** Order lines copy name, unit and price and keep the product id as a plain column without a foreign key ([[orders]]), so deleting an ordered product is still allowed and its orders keep their lines. The foreign key from products to shops is `Restrict`.
 - **Enums as names on the wire** (unlike `DayOfWeek` in the shop contracts, which travels as a number): readable, and the query string `?category=Beef` and the JSON body use the same spelling.
 - **Inline form panel instead of a dialog:** no focus trap or overlay to build without a component library, and it works the same at 360px.
 
@@ -114,3 +114,4 @@ Links: header "Moji proizvodi" for shop owners (`MainLayout`), and a card on `My
 - [[style-guide]]
 - [[solution-structure]]
 - [[terms]]
+- [[orders]]

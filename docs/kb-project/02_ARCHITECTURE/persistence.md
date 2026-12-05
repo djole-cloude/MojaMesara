@@ -50,7 +50,7 @@ Pass an `Expression<Func<T, TDto>>` built from member assignments (see `ShopMapp
 
 ## Trade-offs and Decisions
 
-- **Generic repository, no per-aggregate classes.** A query the generic surface cannot express goes into a query class under the persistence project's `Queries/{Feature}/`, as the ORM module prescribes; none exists yet.
+- **Generic repository, no per-aggregate classes.** A query the generic surface cannot express goes into a query class under the persistence project's `Queries/{Feature}/`, behind a port in Application `Abstractions/`, as the ORM module prescribes. One exists: `ShopOrderCustomerReader` (order joined to the identity user, see [[orders]]); it is registered in `AddPersistenceLayer` and guarded by a `ToQueryString()` test.
 - **Owned child tables are changed in place.** Replacing an owned row with a new instance under the same key trips EF's identity tracking; roots keep their child rows and copy new values into them (`Shop.ChangeProfile`).
 
 ## Related Files
@@ -60,3 +60,4 @@ Pass an `Expression<Func<T, TDto>>` built from member assignments (see `ShopMapp
 - [[shop-profile]]
 - [[solution-structure]]
 - [[gotchas]]
+- [[orders]]

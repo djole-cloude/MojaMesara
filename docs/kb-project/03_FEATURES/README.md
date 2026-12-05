@@ -40,6 +40,7 @@ Every feature doc is created from core `_templates/feature.md` and has this shap
 |---|---|---|
 | [[shop-profile]] | Shop profile: public list and details, the owner's create and edit | Application `Shops/`, UI `Features/Shops/` |
 | [[product-catalog]] | Product catalog: a shop's public products, the owner's add, edit, delete and availability | Application `Products/`, UI `Features/Products/` (shown on the shop page too) |
+| [[orders]] | Orders: basket per shop, checkout with a pickup slot, the customer's and the shop's order lists and status flow | Application `Orders/`, UI `Features/Orders/` (basket controls on the shop page too) |
 
 ### Not documented yet
 
@@ -55,3 +56,4 @@ Sign-in and registration are documented as a subsystem in [[authentication]], no
 - [[solution-structure]]
 - [[feature-implementation]]
 - [[terms]]
+- [[orders]]

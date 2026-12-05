@@ -29,7 +29,7 @@ The project specifics that core [[authorization-layers]] and [[security-auth]] l
 ```
 Browser (WASM, same origin) ──cookie──▶ API
   [0] fallback policy RequireAuthenticatedUser ....... no session → 401 (never a redirect)
-  [1] route policies ................................. per feature with RequireAuthorization (role ShopOwner on /v1/shops/mine and /v1/shops/mine/products) → 403
+  [1] route policies ................................. per feature with RequireAuthorization (role ShopOwner on /v1/shops/mine, /v1/shops/mine/products and /v1/shops/mine/orders; role Customer on /v1/orders/mine) → 403
   [4] handler checks through ICurrentUser ............ ownership (invariant owner-only-writes)
 UI: AuthorizeView / AuthorizeRouteView ............... cosmetic only
 ```
@@ -47,7 +47,7 @@ These handlers call the account service directly instead of dispatching a comman
 
 ### Protected by default
 
-Every endpoint needs a signed-in user unless it carries `AllowAnonymous`. `EndpointProtectionTests` in `{{solution.projects.tests_integration}}` holds the allowlist of anonymous routes; a new anonymous endpoint fails it until it is added on purpose. The public shop and product reads (`GET /v1/shops`, `GET /v1/shops/{shopId:guid}`, `GET /v1/shops/{shopId:guid}/products`, `GET /v1/products/{productId:guid}`) are on that list; a role-restricted route uses `RequireAuthorization(new AuthorizeAttribute { Roles = ... })` on the route, and the handler still checks the role through `ICurrentUser` where the rule is business-relevant (see [[shop-profile]]).
+Every endpoint needs a signed-in user unless it carries `AllowAnonymous`. `EndpointProtectionTests` in `{{solution.projects.tests_integration}}` holds the allowlist of anonymous routes; a new anonymous endpoint fails it until it is added on purpose. The public shop and product reads (`GET /v1/shops`, `GET /v1/shops/{shopId:guid}`, `GET /v1/shops/{shopId:guid}/products`, `GET /v1/products/{productId:guid}`) are on that list. No order route is anonymous: the customer's routes under `/v1/orders/mine` require the Customer role and the shop's routes under `/v1/shops/mine/orders` the ShopOwner role (see [[orders]]); `EndpointProtectionTests` checks every one for 401 without a session. A role-restricted route uses `RequireAuthorization(new AuthorizeAttribute { Roles = ... })` on the route, and the handler still checks the role through `ICurrentUser` where the rule is business-relevant (see [[shop-profile]]).
 
 ### Same-origin hosting
 
@@ -68,5 +68,6 @@ The API serves the WebAssembly client (`UseBlazorFrameworkFiles`, static files, 
 - [[owner-only-writes]]
 - [[shop-profile]]
 - [[product-catalog]]
+- [[orders]]
 - [[solution-structure]]
 - [[build-and-run]]

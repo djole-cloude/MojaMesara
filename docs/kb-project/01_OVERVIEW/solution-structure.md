@@ -25,7 +25,8 @@ MojaMesara.Contracts                   DTOs shared by the API and the UI. Refere
 MojaMesara.Application                 Conduit handlers, repository and unit-of-work abstractions, mappers.
                                        References Domain and Contracts.
 MojaMesara.Infrastructure.Persistence  MojaMesaraDbContext (EF Core, PostgreSQL), entity configurations,
-                                       repository implementations. References Application and Domain.
+                                       repository implementations, query classes. References Application
+                                       and Domain.
 ```
 
 **Hosts**
@@ -83,25 +84,25 @@ UI areas follow what the user sees (for example a shop page shows products), so 
 
 ### Feature folders (Application)
 
-Two (2): `Shops` (`Commands/`, `Queries/`; see [[shop-profile]]) and `Products` (`Commands/`, `Queries/`, plus `OwnerShopLookup`; see [[product-catalog]]). Account work is an auth-transport exception and lives behind `IAccountService` (Application `Abstractions/`), not in a feature folder. The next features are expected around Customer and Order (see [[what-is]]).
+Three (3): `Shops` (`Commands/`, `Queries/`; see [[shop-profile]]), `Products` (`Commands/`, `Queries/`, plus `OwnerShopLookup`, which `Orders` reuses; see [[product-catalog]]) and `Orders` (`Commands/`, `Queries/`; see [[orders]]). Account work is an auth-transport exception and lives behind `IAccountService` (Application `Abstractions/`), not in a feature folder. A customer profile is the next expected area (see [[what-is]]).
 
-Shared Application folders: `Abstractions/` (ports: `ICurrentUser`, `IAccountService`, the repositories and the unit of work, see the project [[persistence]] overlay), `Mappers/`, `Extensions/`.
+Shared Application folders: `Abstractions/` (ports: `ICurrentUser`, `IAccountService`, `IShopOrderCustomerReader`, the repositories and the unit of work, see the project [[persistence]] overlay), `Mappers/`, `Extensions/`.
 
 ### Domain areas
 
-Two (2): `Aggregates/Shops/`, `Aggregates/Products/`. Base class `AggregateRoot<TId>` lives in `Common/`.
+Three (3): `Aggregates/Shops/`, `Aggregates/Products/`, `Aggregates/Orders/`. `Common/` holds the base class `AggregateRoot<TId>` and `BusinessTimeZone` (Europe/Belgrade).
 
 ### API endpoint groups
 
-Three (3): `Account` (`/v1/account`, see [[authentication]]), `Shops` (`/v1/shops`), `Products` (`/v1/shops/{shopId}/products`, `/v1/products/{productId}` and `/v1/shops/mine/products`; mapped with full patterns because they span two path roots).
+Four (4): `Account` (`/v1/account`, see [[authentication]]), `Shops` (`/v1/shops`), `Products` (`/v1/shops/{shopId}/products`, `/v1/products/{productId}` and `/v1/shops/mine/products`) and `Orders` (`/v1/orders/mine` and `/v1/shops/mine/orders`); the last two are mapped with full patterns because they span two path roots.
 
 ### UI areas
 
-Four (4): `Account`, `Home`, `Products`, `Shops`. The shop page (`Shops`) embeds the `Products` component `ShopProducts`.
+Five (5): `Account`, `Home`, `Orders`, `Products`, `Shops`. The shop page (`Shops`) embeds the `Products` component `ShopProducts`, which holds the basket controls of `Orders`.
 
 ### HTTP client areas
 
-Three (3): `Account`, `Products`, `Shops`. Every request and response type is also listed in `ApiJsonContext`.
+Four (4): `Account`, `Orders`, `Products`, `Shops`. Every request and response type is also listed in `ApiJsonContext`.
 
 ## Regenerating this file
 
