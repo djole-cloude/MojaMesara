@@ -22,7 +22,7 @@ The minimum set of commands a developer or agent needs to get `{{solution.file}}
 | Container runtime (Docker Desktop) | any recent | integration tests that need a database (Testcontainers) |
 | `powershell-yaml` module or Python 3 with PyYAML | current | the knowledge base checker and the hooks that read `project.yaml` |
 
-The connection string is named `MojaMesara` (`ConnectionStrings:MojaMesara`). Keep it in user secrets or an environment variable (`ConnectionStrings__MojaMesara`), never in a committed `appsettings` file.
+The connection string is named `MojaMesara`. Set it as the environment variable `ConnectionStrings__MojaMesara`, never in a committed `appsettings` file. User secrets are not set up yet: no project has a `UserSecretsId`.
 
 ## How It Works
 
@@ -54,9 +54,10 @@ The API starts without a connection string; the database context resolves it onl
 Migrations live in `{{solution.paths.migrations}}` and are applied only by the migrator:
 
 ```bash
-dotnet ef migrations add <Name> --project src/MojaMesara.DbMigrator
 dotnet run --project src/MojaMesara.DbMigrator
 ```
+
+There are no migrations yet, and the `dotnet-ef` tool is not part of the repository. The command for adding a migration (tool manifest, `--project` and `--startup-project`) is written here together with the first migration, once it has actually been run.
 
 ### Test
 

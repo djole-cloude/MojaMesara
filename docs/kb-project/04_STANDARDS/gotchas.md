@@ -35,8 +35,7 @@ Durable lessons that are not derivable from the code and that have each burned a
 
 | Symptom | Cause | Rule |
 |---|---|---|
-| `Connection string 'MojaMesara' is not configured.` on the first data request | The context resolves the connection string lazily; none is set locally | Set `ConnectionStrings:MojaMesara` in user secrets or `ConnectionStrings__MojaMesara` in the environment ([[build-and-run]]) |
-| `dotnet ef migrations add` puts the migration in the wrong project or cannot find the context | Migrations belong to `MojaMesara.DbMigrator`, not to Persistence | Always pass `--project src/MojaMesara.DbMigrator`; the migrator registers the context with that migrations assembly |
+| `Connection string 'MojaMesara' is not configured.` on the first data request | The context resolves the connection string lazily; none is set locally | Set the environment variable `ConnectionStrings__MojaMesara` ([[build-and-run]]) |
 
 ## Trade-offs and Decisions
 

@@ -104,6 +104,10 @@ invariants:
     rule: "Only the owner may create, change or delete their data; shop profiles and product offers are public to read, while customer personal data and orders are visible only to that customer and the shop the order was placed with."
     doc: docs/kb-project/05_INVARIANTS/owner-only-writes.md
     scope: ["src/MojaMesara.Domain/**", "src/MojaMesara.Application/**", "src/MojaMesara.Api/**"]
+  - id: business-time
+    rule: "Every stored date and time is a UTC instant taken from TimeProvider; the UI converts it to Europe/Belgrade for display and converts user input back to UTC."
+    doc: docs/kb-project/05_INVARIANTS/business-time.md
+    scope: ["src/**"]
 
 overrides: []
 

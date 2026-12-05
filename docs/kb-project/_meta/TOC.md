@@ -26,6 +26,7 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 ## 05 Invariants
 
 - [Invariants — How They Work](../05_INVARIANTS/README.md) — What a project invariant is, how it is registered in project.yaml with id, rule, doc and scope, when an agent opens its doc, and the index of this project's invariants.
+- [Invariant: Business Time](../05_INVARIANTS/business-time.md) — Every stored date and time is a UTC instant taken from TimeProvider; the UI converts it to Europe/Belgrade for display and converts user input back to UTC.
 - [Invariant: Owner-Only Writes](../05_INVARIANTS/owner-only-writes.md) — Only the owner may create, change or delete their data; shop profiles and product offers are public to read, while customer personal data and orders are visible only to that customer and the shop the order was placed with.
 
 ## 06 Examples
