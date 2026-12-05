@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="MojaMesara.Domain/MojaMesara.Domain.csproj" />
+    <Project Path="MojaMesara.Contracts/MojaMesara.Contracts.csproj" />
+    <Project Path="MojaMesara.Application/MojaMesara.Application.csproj" />
+    <Project Path="MojaMesara.Infrastructure.Persistence/MojaMesara.Infrastructure.Persistence.csproj" />
+    <Project Path="MojaMesara.Infrastructure.HttpClients/MojaMesara.Infrastructure.HttpClients.csproj" />
+    <Project Path="MojaMesara.Api/MojaMesara.Api.csproj" />
+    <Project Path="MojaMesara.DbMigrator/MojaMesara.DbMigrator.csproj" />
+    <Project Path="MojaMesara.UI/MojaMesara.UI.csproj" />
+    <Project Path="MojaMesara.UI.Host/MojaMesara.UI.Host.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="MojaMesara.Tests.Unit/MojaMesara.Tests.Unit.csproj" />
+    <Project Path="MojaMesara.Tests.Architecture/MojaMesara.Tests.Architecture.csproj" />
+    <Project Path="MojaMesara.Tests.Integration/MojaMesara.Tests.Integration.csproj" />
+    <Project Path="MojaMesara.Tests.Blazor/MojaMesara.Tests.Blazor.csproj" />
+  </Folder>
+  <Folder Name="/build/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="../.editorconfig" />
+  </Folder>
+</Solution>

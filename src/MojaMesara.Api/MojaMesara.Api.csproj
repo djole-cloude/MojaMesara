@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\MojaMesara.Application\MojaMesara.Application.csproj" />
+    <ProjectReference Include="..\MojaMesara.Contracts\MojaMesara.Contracts.csproj" />
+    <!-- Composition root only: Infrastructure is referenced for DI wiring, never called from endpoints. -->
+    <ProjectReference Include="..\MojaMesara.Infrastructure.Persistence\MojaMesara.Infrastructure.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MojaMesara.Tests.Integration" />
+  </ItemGroup>
+</Project>

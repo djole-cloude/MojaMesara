@@ -8,7 +8,7 @@
     {
       "path": "01_OVERVIEW/solution-structure.md",
       "title": "Solution Structure",
-      "summary": "TEMPLATE: authoritative project tree of the solution, what each project is for, the feature-folder mirroring rule, and the commands that regenerate this file when it drifts."
+      "summary": "Authoritative project tree of src/MojaMesara.slnx: what each of the thirteen projects is for, the root build files, the feature-folder mirroring rule, and the commands that regenerate this file when it drifts."
     },
     {
       "path": "01_OVERVIEW/system-architecture.md",
@@ -22,8 +22,8 @@
     },
     {
       "path": "01_OVERVIEW/what-is.md",
-      "title": "What is TEMPLATE",
-      "summary": "TEMPLATE: one specific sentence naming the product, the business it supports, and its two or three central domain concepts."
+      "title": "What is MojaMesara",
+      "summary": "MojaMesara is an online marketplace where butcher shops publish their fresh meat and processed meat products and customers order from them; its central concepts are Shop, Product, Customer and Order."
     },
     {
       "path": "02_ARCHITECTURE/README.md",
@@ -38,7 +38,7 @@
     {
       "path": "04_STANDARDS/gotchas.md",
       "title": "Gotchas — Project",
-      "summary": "TEMPLATE: project-specific traps that cost real hours, grouped by area, each with symptom, cause and rule; extends the core gotchas file."
+      "summary": "MojaMesara-specific traps that cost real time, grouped by area, each with symptom, cause and rule; extends the core gotchas file."
     },
     {
       "path": "04_STANDARDS/style-guide.md",
@@ -49,6 +49,11 @@
       "path": "05_INVARIANTS/README.md",
       "title": "Invariants — How They Work",
       "summary": "What a project invariant is, how it is registered in project.yaml with id, rule, doc and scope, when an agent opens its doc, and the index of this project's invariants."
+    },
+    {
+      "path": "05_INVARIANTS/business-time.md",
+      "title": "Invariant: Business Time",
+      "summary": "Every stored date and time is a UTC instant taken from TimeProvider; the UI converts it to Europe/Belgrade for display and converts user input back to UTC."
     },
     {
       "path": "05_INVARIANTS/owner-only-writes.md",
@@ -73,7 +78,7 @@
     {
       "path": "08_OPERATIONS/build-and-run.md",
       "title": "Build and Run",
-      "summary": "TEMPLATE: the commands to restore, build, run and test the solution locally, what each needs (database, broker, secrets), and how to verify a change before calling it done."
+      "summary": "The commands to restore, build, run and test MojaMesara locally, the local ports, what each step needs (PostgreSQL for the API's data paths, a container runtime for database tests), and the gate to pass before calling a change done."
     },
     {
       "path": "08_OPERATIONS/configuration.md",

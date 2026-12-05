@@ -54,7 +54,7 @@ solution:
     mappers: "{{solution.projects.application}}/Mappers/"
     api_clients: "{{solution.projects.infrastructure_http_clients}}/ApiClients/{Area}/"
     global_usings: "{{solution.projects.application}}/GlobalUsings.cs"
-    migrations: "src/MojaMesara.Infrastructure.Persistence/Migrations/"
+    migrations: "src/MojaMesara.DbMigrator/Migrations/"
     central_packages: src/Directory.Packages.props
     build_props: src/Directory.Build.props
     editorconfig: .editorconfig
@@ -104,6 +104,10 @@ invariants:
     rule: "Only the owner may create, change or delete their data; shop profiles and product offers are public to read, while customer personal data and orders are visible only to that customer and the shop the order was placed with."
     doc: docs/kb-project/05_INVARIANTS/owner-only-writes.md
     scope: ["src/MojaMesara.Domain/**", "src/MojaMesara.Application/**", "src/MojaMesara.Api/**"]
+  - id: business-time
+    rule: "Every stored date and time is a UTC instant taken from TimeProvider; the UI converts it to Europe/Belgrade for display and converts user input back to UTC."
+    doc: docs/kb-project/05_INVARIANTS/business-time.md
+    scope: ["src/**"]
 
 overrides: []
 
@@ -139,17 +143,18 @@ pr_gate:
   pr_body_section: "## Test results"
   steps:
     - { name: build, run: "dotnet build {{solution.file}} > build.log" }
-    - { name: unit, run: "dotnet test {{solution.src_root}}/{{solution.projects.tests_unit}}", note: "unfiltered" }
-    - { name: architecture, run: "dotnet test {{solution.src_root}}/{{solution.projects.tests_architecture}}" }
-    - { name: blazor, run: "dotnet test {{solution.src_root}}/{{solution.projects.tests_blazor}}", when_paths: ["src/MojaMesara.UI*/**", "**/*.razor"] }
+    - { name: unit, run: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_unit}}", note: "unfiltered" }
+    - { name: architecture, run: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_architecture}}" }
+    - { name: blazor, run: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_blazor}}", when_paths: ["src/MojaMesara.UI*/**", "**/*.razor"] }
+    - { name: integration, run: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_integration}}" }
   build_log_rule: "Redirect build output to a file; never truncate a running build with head or Select-Object -First."
 
 commands:
   restore: "dotnet restore {{solution.file}}"
   build: "dotnet build {{solution.file}}"
-  test_unit: "dotnet test {{solution.src_root}}/{{solution.projects.tests_unit}}"
-  test_architecture: "dotnet test {{solution.src_root}}/{{solution.projects.tests_architecture}}"
-  test_integration: "dotnet test {{solution.src_root}}/{{solution.projects.tests_integration}}"
+  test_unit: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_unit}}"
+  test_architecture: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_architecture}}"
+  test_integration: "dotnet test --project {{solution.src_root}}/{{solution.projects.tests_integration}}"
   format_file: "dotnet format {{solution.file}} --include"
   run_api: "dotnet run --project {{solution.src_root}}/{{solution.projects.api}}"
   run_ui: "dotnet run --project {{solution.src_root}}/{{solution.projects.ui_host}}"

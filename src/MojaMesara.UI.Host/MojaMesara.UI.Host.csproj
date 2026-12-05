@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <ItemGroup>
+    <ProjectReference Include="..\MojaMesara.UI\MojaMesara.UI.csproj" />
+    <ProjectReference Include="..\MojaMesara.Infrastructure.HttpClients\MojaMesara.Infrastructure.HttpClients.csproj" />
+    <ProjectReference Include="..\MojaMesara.Contracts\MojaMesara.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
