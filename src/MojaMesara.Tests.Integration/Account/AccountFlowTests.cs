@@ -86,7 +86,7 @@ public sealed class AccountFlowTests(PostgresFixture database) : IAsyncDisposabl
         using var response = await LoginAsync(client, UniqueEmail(), Password);
 
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
-        (await response.Content.ReadAsStringAsync(Ct)).Should().Contain("Invalid email or password.");
+        (await response.Content.ReadAsStringAsync(Ct)).Should().Contain("Pogrešna email adresa ili lozinka.");
     }
 
     [Fact]

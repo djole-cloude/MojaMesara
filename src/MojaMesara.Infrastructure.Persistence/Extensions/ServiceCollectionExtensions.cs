@@ -46,6 +46,7 @@ public static class ServiceCollectionExtensions
                 options.Lockout.AllowedForNewUsers = true;
             })
             .AddRoles<IdentityRole<Guid>>()
+            .AddErrorDescriber<SerbianIdentityErrorDescriber>()
             .AddEntityFrameworkStores<MojaMesaraDbContext>();
 
         services.AddScoped<IAccountService, AccountService>();

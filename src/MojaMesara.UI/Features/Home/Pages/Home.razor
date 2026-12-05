@@ -1,6 +1,114 @@
 @page "/"
+@attribute [AllowAnonymous]
 
-<PageTitle>MojaMesara</PageTitle>
+<PageTitle>MojaMesara - sveže meso iz tvoje mesare</PageTitle>
 
-<h1>MojaMesara</h1>
-<p>Fresh meat and processed meat products from your local butcher shop.</p>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Lokalne mesare, online</span>
+      <h1>Sveže meso iz tvoje omiljene mesare</h1>
+      <p class="lead">Izaberi mesaru iz svog kraja, naruči junetinu, svinjetinu, piletinu ili domaće suhomesnato i preuzmi kad tebi odgovara. Bez gužve i čekanja u redu.</p>
+      <div class="hero-actions">
+        <a href="shops" class="btn btn-primary btn-lg">Pronađi mesaru</a>
+        <a href="account/register?role=ShopOwner" class="btn btn-secondary btn-lg">Otvori svoju mesaru</a>
+      </div>
+      <ul class="hero-points" aria-label="Prednosti">
+        <li>Direktno od mesara</li>
+        <li>Rezerviši termin preuzimanja</li>
+        <li>Bez provizije za kupce</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <img src="_content/MojaMesara.UI/images/hero.svg" alt="Ilustracija vitrine mesare sa svežim mesom" width="560" height="440" />
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="kategorije-naslov">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Ponuda</span>
+      <h2 id="kategorije-naslov">Šta danas spremaš?</h2>
+      <p class="lead">Od nedeljnog ručka do roštilja sa prijateljima: mesare iz tvog kraja imaju sve na jednom mestu.</p>
+    </div>
+    <ul class="grid grid-4 category-list">
+      @foreach (var category in Categories)
+      {
+        <li class="card card-interactive category-card">
+          <img src="@category.Image" alt="" width="88" height="88" />
+          <div>
+            <h3>@category.Name</h3>
+            <p class="muted">@category.Description</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="kako-radi" class="section section-alt" aria-labelledby="kako-radi-naslov">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Kako radi</span>
+      <h2 id="kako-radi-naslov">Tri koraka do punog frižidera</h2>
+    </div>
+    <ol class="grid grid-3 steps">
+      @foreach (var step in Steps)
+      {
+        <li class="step">
+          <span class="step-number" aria-hidden="true">@step.Number</span>
+          <h3>@step.Title</h3>
+          <p class="muted">@step.Text</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="izdvojene-naslov">
+  <div class="container">
+    <div class="section-header section-header-row">
+      <div>
+        <span class="eyebrow">Izdvojeno</span>
+        <h2 id="izdvojene-naslov">Mesare koje kupci vole</h2>
+      </div>
+      <span class="badge" title="Ovi podaci služe samo za prikaz dok se ne prijave prve mesare">Primer prikaza</span>
+    </div>
+    <ul class="grid grid-3 shop-list">
+      @foreach (var shop in FeaturedShops)
+      {
+        <li class="card card-interactive shop-card">
+          <img src="@shop.Image" alt="" width="400" height="240" class="shop-image" />
+          <div class="card-body">
+            <div class="shop-meta">
+              <span class="badge badge-brand">@shop.City</span>
+              <span class="rating" aria-label="Ocena @shop.Rating od 5">&#9733; @shop.Rating</span>
+            </div>
+            <h3>@shop.Name</h3>
+            <p class="muted">@shop.Specialty</p>
+            <p class="shop-hours">@shop.Hours</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="za-mesare" class="section" aria-labelledby="za-mesare-naslov">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <span class="eyebrow eyebrow-light">Za mesare</span>
+        <h2 id="za-mesare-naslov">Tvoja mesara, otvorena 24 sata</h2>
+        <p>Postavi ponudu za nekoliko minuta, primaj porudžbine unapred i pripremi ih kad tebi odgovara. Kupci iz kraja te pronalaze i kad je radnja zatvorena.</p>
+        <ul class="cta-points">
+          <li>Besplatno postavljanje profila i ponude</li>
+          <li>Porudžbine sa terminom preuzimanja</li>
+          <li>Ti određuješ cene i dostupnost</li>
+        </ul>
+      </div>
+      <a href="account/register?role=ShopOwner" class="btn btn-lg cta-button">Otvori svoju mesaru</a>
+    </div>
+  </div>
+</section>

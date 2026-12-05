@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Suhomesnato i prerađevine">
+  <rect width="120" height="120" rx="28" fill="#f6e7e9"/>
+  <rect x="26" y="40" width="68" height="20" rx="10" fill="#7a1a29"/>
+  <rect x="30" y="66" width="60" height="18" rx="9" fill="#9b2335"/>
+  <g fill="#f6e7e9"><circle cx="40" cy="50" r="3"/><circle cx="56" cy="48" r="2.5"/><circle cx="72" cy="52" r="3"/><circle cx="84" cy="47" r="2"/><circle cx="44" cy="75" r="2.5"/><circle cx="62" cy="73" r="3"/><circle cx="78" cy="76" r="2.5"/></g>
+  <path d="M94 50h8M90 75h8" stroke="#c8963e" stroke-width="4" stroke-linecap="round"/>
+</svg>

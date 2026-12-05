@@ -12,13 +12,33 @@ public partial class Register
     private readonly RegisterRequest _request = new();
     private EditContext _editContext = null!;
     private bool _isBusy;
+    private bool _passwordShown;
     private string? _error;
 
     [Inject] private IAccountApiClient AccountApi { get; set; } = null!;
     [Inject] private ApiAuthenticationStateProvider AuthenticationState { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
 
-    protected override void OnInitialized() => _editContext = new EditContext(_request);
+    /// <summary>Links such as "Otvori svoju mesaru" preselect the role; anything unknown is ignored.</summary>
+    [SupplyParameterFromQuery(Name = "role")] private string? PreselectedRole { get; set; }
+
+    private string PasswordInputType => _passwordShown ? "text" : "password";
+
+    private string PasswordShownState => _passwordShown ? "true" : "false";
+
+    private string PasswordToggleLabel => _passwordShown ? "Sakrij" : "Prikaži";
+
+    protected override void OnInitialized()
+    {
+        if (PreselectedRole is not null && AuthRoles.SelfService.Contains(PreselectedRole, StringComparer.Ordinal))
+        {
+            _request.Role = PreselectedRole;
+        }
+
+        _editContext = new EditContext(_request);
+    }
+
+    private void TogglePassword() => _passwordShown = !_passwordShown;
 
     private async Task RegisterAsync()
     {

@@ -51,7 +51,7 @@ public sealed class AuthenticationHelpersTests
             new HttpResponseMessage(HttpStatusCode.BadGateway) { Content = new StringContent("<html>Bad gateway</html>") },
             new Refit.RefitSettings());
 
-        ApiErrorMessage.From(exception).Should().Be("Something went wrong. Please try again.");
+        ApiErrorMessage.From(exception).Should().Be("Nešto nije u redu. Pokušaj ponovo za trenutak.");
     }
 
     [Fact]

@@ -1,11 +1,67 @@
 @inherits LayoutComponentBase
 
-<div class="page">
-  <header class="top-bar">
-    <a href="./" class="brand">MojaMesara</a>
-    <LoginDisplay />
-  </header>
-  <main class="content">
-    @Body
-  </main>
-</div>
+<a class="skip-link" href="#main">Preskoči na sadržaj</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="./" class="brand" aria-label="MojaMesara, početna">
+      <img src="_content/MojaMesara.UI/images/logo.svg" alt="" width="36" height="36" />
+      <span class="brand-name">Moja<span>Mesara</span></span>
+    </a>
+
+    <button type="button" class="menu-toggle" aria-expanded="@MenuExpanded" aria-controls="site-nav" @onclick="ToggleMenu">
+      <span class="visually-hidden">@MenuLabel</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="@NavClass" aria-label="Glavna navigacija">
+      <NavLink href="./" Match="NavLinkMatch.All" class="nav-link">Početna</NavLink>
+      <NavLink href="shops" class="nav-link">Mesare</NavLink>
+      <a href="./#kako-radi" class="nav-link">Kako radi</a>
+      <a href="./#za-mesare" class="nav-link">Za mesare</a>
+      <LoginDisplay />
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="site-main">
+  @Body
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="./" class="brand">
+        <img src="_content/MojaMesara.UI/images/logo.svg" alt="" width="32" height="32" />
+        <span class="brand-name">Moja<span>Mesara</span></span>
+      </a>
+      <p>Sveže meso i prerađevine direktno od mesara iz tvog kraja.</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Kupci</h2>
+      <ul class="footer-links">
+        <li><a href="shops">Pronađi mesaru</a></li>
+        <li><a href="./#kako-radi">Kako radi</a></li>
+        <li><a href="account/register">Napravi nalog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Mesare</h2>
+      <ul class="footer-links">
+        <li><a href="account/register?role=ShopOwner">Otvori svoju mesaru</a></li>
+        <li><a href="./#za-mesare">Zašto MojaMesara</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Kontakt</h2>
+      <ul class="footer-links">
+        <li>podrska@mojamesara.rs</li>
+        <li>Beograd, Srbija</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; @Year MojaMesara</span>
+    <span class="footer-note">Napravljeno sa pažnjom za lokalne mesare</span>
+  </div>
+</footer>

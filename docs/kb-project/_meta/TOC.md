@@ -22,7 +22,7 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 ## 04 Standards
 
 - [Gotchas — Project](../04_STANDARDS/gotchas.md) — MojaMesara-specific traps that cost real time, grouped by area, each with symptom, cause and rule; extends the core gotchas file.
-- [Style Guide — UI](../04_STANDARDS/style-guide.md) — TEMPLATE: the project's visual design system — colour and spacing tokens, typography, layout grid, component usage rules and responsive breakpoints — for every UI change.
+- [UI Style Guide](../04_STANDARDS/style-guide.md) — MojaMesara's visual and UX rules: Serbian Latin UI copy, design tokens and components in app.css, page patterns, illustrations as hand-made SVG, and the accessibility and responsiveness checks every screen passes.
 
 ## 05 Invariants
 

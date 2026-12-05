@@ -3,17 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MojaMesara</title>
+  <title>MojaMesara - sveže meso iz tvoje mesare</title>
+  <meta name="description" content="Naruči sveže meso i prerađevine direktno iz mesara u svom kraju." />
+  <meta name="theme-color" content="#9b2335" />
   <base href="/" />
+  <link rel="icon" type="image/svg+xml" href="_content/MojaMesara.UI/images/logo.svg" />
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="MojaMesara.UI.Host.styles.css" />
 </head>
 <body>
-  <div id="app">Loading...</div>
-  <div id="blazor-error-ui">
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">x</span>
+  <div id="app">
+    <div class="app-loading" role="status">
+      <img src="_content/MojaMesara.UI/images/logo.svg" alt="" />
+      <span>Učitavanje...</span>
+    </div>
+  </div>
+  <div id="blazor-error-ui" role="alert">
+    Došlo je do neočekivane greške.
+    <a href="." class="reload">Osveži stranicu</a>
+    <span class="dismiss" aria-label="Zatvori">&times;</span>
   </div>
   <script src="_framework/blazor.webassembly.js"></script>
 </body>

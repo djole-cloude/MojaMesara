@@ -62,6 +62,40 @@ public sealed class RegisterPageTests : UiTestContext
         await AccountApi.DidNotReceive().RegisterAsync(Arg.Any<RegisterRequest>(), Arg.Any<CancellationToken>());
     }
 
+    [Fact]
+    public async Task ShopOwnerLinkPreselectsTheShopOwnerRole()
+    {
+        Services.GetRequiredService<NavigationManager>().NavigateTo("account/register?role=ShopOwner");
+        var cut = Render<Register>();
+
+        await FillAndSubmitAsync(cut, "mesara@example.test", "Correct-horse-1");
+
+        await AccountApi.Received(1).RegisterAsync(Arg.Is<RegisterRequest>(r => r.Role == AuthRoles.ShopOwner), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task UnknownRoleInTheLinkFallsBackToCustomer()
+    {
+        Services.GetRequiredService<NavigationManager>().NavigateTo("account/register?role=Administrator");
+        var cut = Render<Register>();
+
+        await FillAndSubmitAsync(cut, "kupac@example.test", "Correct-horse-1");
+
+        await AccountApi.Received(1).RegisterAsync(Arg.Is<RegisterRequest>(r => r.Role == AuthRoles.Customer), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task PasswordCanBeShownAndHiddenAgain()
+    {
+        var cut = Render<Register>();
+
+        await cut.InvokeAsync(() => cut.Find("button.password-toggle").Click());
+        cut.Find("#password").GetAttribute("type").Should().Be("text");
+
+        await cut.InvokeAsync(() => cut.Find("button.password-toggle").Click());
+        cut.Find("#password").GetAttribute("type").Should().Be("password");
+    }
+
     private static async Task FillAndSubmitAsync(IRenderedComponent<Register> cut, string email, string password)
     {
         await cut.InvokeAsync(() => cut.Find("#email").Change(email));

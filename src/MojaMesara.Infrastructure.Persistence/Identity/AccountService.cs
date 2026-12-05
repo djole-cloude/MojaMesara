@@ -10,7 +10,7 @@ internal sealed class AccountService(
     UserManager<ApplicationUser> userManager,
     IUserClaimsPrincipalFactory<ApplicationUser> principalFactory) : IAccountService
 {
-    private const string InvalidCredentials = "Invalid email or password.";
+    private const string InvalidCredentials = "Pogrešna email adresa ili lozinka.";
 
     public async Task<ValueResult<Guid>> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken = default)
     {
@@ -18,12 +18,12 @@ internal sealed class AccountService(
 
         if (!AuthRoles.SelfService.Contains(request.Role, StringComparer.Ordinal))
         {
-            return ValueResult<Guid>.Failure(Error.Validation($"Role must be one of: {string.Join(", ", AuthRoles.SelfService)}."));
+            return ValueResult<Guid>.Failure(Error.Validation("Izabrana uloga nije dozvoljena."));
         }
 
         if (await userManager.FindByEmailAsync(request.Email).ConfigureAwait(false) is not null)
         {
-            return ValueResult<Guid>.Failure(Error.Conflict("An account with this email already exists."));
+            return ValueResult<Guid>.Failure(Error.Conflict("Nalog sa ovom email adresom već postoji."));
         }
 
         var user = new ApplicationUser { UserName = request.Email, Email = request.Email };

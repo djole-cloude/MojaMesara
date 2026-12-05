@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Svinjetina">
+  <rect width="120" height="120" rx="28" fill="#f6e7e9"/>
+  <ellipse cx="60" cy="64" rx="34" ry="24" fill="#d1606a"/>
+  <path d="M30 60c18-6 42-6 60 0" stroke="#fbe3e5" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M34 72c16-4 36-4 52 0" stroke="#fbe3e5" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="80" y="40" width="10" height="20" rx="5" fill="#faf7f2" transform="rotate(30 85 50)"/>
+</svg>

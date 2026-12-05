@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-label="Daska za sečenje sa mesom i začinima">
+  <circle cx="180" cy="150" r="140" fill="#ffffff" opacity=".08"/>
+  <rect x="50" y="110" width="250" height="120" rx="24" fill="#c8963e"/>
+  <rect x="290" y="150" width="50" height="40" rx="20" fill="#c8963e"/>
+  <circle cx="322" cy="170" r="8" fill="#7a1a29"/>
+  <path d="M70 122h210" stroke="#e2b770" stroke-width="3" opacity=".6"/>
+  <path d="M96 168c0-20 22-34 48-34 24 0 40 14 40 30 0 22-22 34-50 34-22 0-38-12-38-30z" fill="#9b2335"/>
+  <path d="M112 160c10-8 30-10 44-4M116 178c12-4 28-4 38 2" stroke="#f6e7e9" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M220 150c16-10 34-4 40 10-16 10-34 4-40-10z" fill="#2f7d4f"/>
+  <path d="M226 182c14-4 28 4 30 16-14 4-28-4-30-16z" fill="#2f7d4f"/>
+  <g fill="#faf7f2"><circle cx="206" cy="196" r="3"/><circle cx="214" cy="204" r="2.5"/><circle cx="198" cy="206" r="2"/></g>
+  <path d="M60 70l60 30" stroke="#faf7f2" stroke-width="10" stroke-linecap="round"/>
+  <path d="M110 95l46 23" stroke="#e6ddd2" stroke-width="18" stroke-linecap="round"/>
+</svg>

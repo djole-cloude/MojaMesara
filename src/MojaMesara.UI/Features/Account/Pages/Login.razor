@@ -1,27 +1,53 @@
 @page "/account/login"
 @attribute [AllowAnonymous]
 
-<PageTitle>Sign in - MojaMesara</PageTitle>
+<PageTitle>Prijava - MojaMesara</PageTitle>
 
-<h1>Sign in</h1>
+<div class="container auth-page">
+  <div class="auth-card card">
+    <div class="auth-form">
+      <h1>Dobro došli nazad</h1>
+      <p class="muted">Prijavi se da nastaviš sa porudžbinom ili upravljaš svojom mesarom.</p>
 
-<EditForm EditContext="_editContext" OnValidSubmit="LoginAsync" class="account-form">
-  <DataAnnotationsValidator />
+      <EditForm EditContext="_editContext" OnValidSubmit="LoginAsync" class="form" novalidate>
+        <DataAnnotationsValidator />
 
-  <label for="email">Email</label>
-  <InputText id="email" type="email" autocomplete="username" @bind-Value="_request.Email" />
-  <ValidationMessage For="() => _request.Email" />
+        <div class="form-field">
+          <label for="email">Email adresa</label>
+          <InputText id="email" type="email" autocomplete="username" placeholder="ime@primer.rs" @bind-Value="_request.Email" />
+          <ValidationMessage For="() => _request.Email" />
+        </div>
 
-  <label for="password">Password</label>
-  <InputText id="password" type="password" autocomplete="current-password" @bind-Value="_request.Password" />
-  <ValidationMessage For="() => _request.Password" />
+        <div class="form-field">
+          <label for="password">Lozinka</label>
+          <div class="password-field">
+            <InputText id="password" type="@PasswordInputType" autocomplete="current-password" @bind-Value="_request.Password" />
+            <button type="button" class="password-toggle" @onclick="TogglePassword" aria-pressed="@PasswordShownState">@PasswordToggleLabel</button>
+          </div>
+          <ValidationMessage For="() => _request.Password" />
+        </div>
 
-  @if (_error is not null)
-  {
-    <p class="error" role="alert">@_error</p>
-  }
+        @if (_error is not null)
+        {
+          <div class="alert alert-error error" role="alert">@_error</div>
+        }
 
-  <button type="submit" disabled="@_isBusy">Sign in</button>
-</EditForm>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" disabled="@_isBusy">
+          @if (_isBusy)
+          {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          Prijavi se
+        </button>
+      </EditForm>
 
-<p>No account yet? <a href="account/register">Register</a></p>
+      <p class="auth-switch">Nemaš nalog? <a href="account/register">Registruj se besplatno</a></p>
+    </div>
+
+    <aside class="auth-aside" aria-hidden="true">
+      <img src="_content/MojaMesara.UI/images/auth.svg" alt="" width="360" height="300" />
+      <h2>Sveže, lokalno, na vreme</h2>
+      <p>Naruči unapred i preuzmi bez čekanja u redu.</p>
+    </aside>
+  </div>
+</div>

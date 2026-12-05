@@ -47,8 +47,8 @@
     },
     {
       "path": "04_STANDARDS/style-guide.md",
-      "title": "Style Guide — UI",
-      "summary": "TEMPLATE: the project's visual design system — colour and spacing tokens, typography, layout grid, component usage rules and responsive breakpoints — for every UI change."
+      "title": "UI Style Guide",
+      "summary": "MojaMesara's visual and UX rules: Serbian Latin UI copy, design tokens and components in app.css, page patterns, illustrations as hand-made SVG, and the accessibility and responsiveness checks every screen passes."
     },
     {
       "path": "05_INVARIANTS/README.md",

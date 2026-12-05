@@ -34,7 +34,8 @@ public sealed class LoginDisplayTests : UiTestContext
 
         var cut = Render<LoginDisplay>();
 
-        cut.Find(".user").TextContent.Should().Be("ana@example.test");
+        cut.Find(".user-name").TextContent.Should().Be("ana@example.test");
+        cut.Find(".avatar").TextContent.Should().Be("a");
     }
 
     [Fact]

@@ -2,14 +2,26 @@
   <Found Context="routeData">
     <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)">
       <NotAuthorized>
-        <p role="alert">You need to <a href="account/login">sign in</a> to see this page.</p>
+        <div class="container state-page" role="alert">
+          <h1>Potrebna je prijava</h1>
+          <p class="lead">Ova stranica je dostupna samo prijavljenim korisnicima sa odgovarajućom ulogom.</p>
+          <a href="account/login" class="btn btn-primary">Prijavi se</a>
+        </div>
       </NotAuthorized>
+      <Authorizing>
+        <div class="container state-page" role="status"><span class="spinner" aria-hidden="true"></span> Provera pristupa...</div>
+      </Authorizing>
     </AuthorizeRouteView>
     <FocusOnNavigate RouteData="routeData" Selector="h1" />
   </Found>
   <NotFound>
+    <PageTitle>Stranica nije pronađena - MojaMesara</PageTitle>
     <LayoutView Layout="typeof(MainLayout)">
-      <p role="alert">Page not found.</p>
+      <div class="container state-page" role="alert">
+        <h1>Stranica nije pronađena</h1>
+        <p class="lead">Možda je link zastareo, ili ova funkcija još stiže.</p>
+        <a href="./" class="btn btn-primary">Nazad na početnu</a>
+      </div>
     </LayoutView>
   </NotFound>
 </Router>

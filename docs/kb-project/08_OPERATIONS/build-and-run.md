@@ -24,6 +24,15 @@ The minimum set of commands a developer or agent needs to get `{{solution.file}}
 
 The connection string is named `MojaMesara`. Set it as the environment variable `ConnectionStrings__MojaMesara`, never in a committed `appsettings` file. User secrets are not set up yet: no project has a `UserSecretsId`.
 
+Local development database (throwaway values, local machine only). Port 55432, because a native PostgreSQL may already listen on 5432 and would answer instead:
+
+```powershell
+docker run -d --name mojamesara-db -e POSTGRES_USER=mojamesara -e POSTGRES_PASSWORD=mojamesara-dev -e POSTGRES_DB=mojamesara -p 55432:5432 postgres:17-alpine
+$env:ConnectionStrings__MojaMesara = 'Host=localhost;Port=55432;Database=mojamesara;Username=mojamesara;Password=mojamesara-dev'
+dotnet run --project src/MojaMesara.DbMigrator
+dotnet run --project src/MojaMesara.Api
+```
+
 ## How It Works
 
 ### Restore and build

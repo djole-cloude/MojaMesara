@@ -6,9 +6,9 @@ namespace MojaMesara.UI.Authentication;
 /// <summary>Turns an API Problem Details response into one line a user can read.</summary>
 internal static class ApiErrorMessage
 {
-    internal const string Unreachable = "Cannot reach the server. Check your connection and try again.";
+    internal const string Unreachable = "Server trenutno nije dostupan. Proveri internet vezu i pokušaj ponovo.";
 
-    private const string Fallback = "Something went wrong. Please try again.";
+    private const string Fallback = "Nešto nije u redu. Pokušaj ponovo za trenutak.";
 
     internal static string From(ApiException exception)
     {

@@ -14,6 +14,8 @@ public partial class LoginDisplay
     [Inject] private ApiAuthenticationStateProvider AuthenticationState { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
 
+    private static string Initial(string? name) => string.IsNullOrWhiteSpace(name) ? "?" : name[..1];
+
     private async Task LogoutAsync()
     {
         _isBusy = true;

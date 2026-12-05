@@ -12,6 +12,7 @@ public partial class Login
     private readonly LoginRequest _request = new();
     private EditContext _editContext = null!;
     private bool _isBusy;
+    private bool _passwordShown;
     private string? _error;
 
     [Inject] private IAccountApiClient AccountApi { get; set; } = null!;
@@ -20,7 +21,15 @@ public partial class Login
 
     [SupplyParameterFromQuery(Name = "returnUrl")] private string? ReturnUrl { get; set; }
 
+    private string PasswordInputType => _passwordShown ? "text" : "password";
+
+    private string PasswordShownState => _passwordShown ? "true" : "false";
+
+    private string PasswordToggleLabel => _passwordShown ? "Sakrij" : "Prikaži";
+
     protected override void OnInitialized() => _editContext = new EditContext(_request);
+
+    private void TogglePassword() => _passwordShown = !_passwordShown;
 
     private async Task LoginAsync()
     {

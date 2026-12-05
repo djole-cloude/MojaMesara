@@ -1,35 +1,72 @@
 @page "/account/register"
 @attribute [AllowAnonymous]
 
-<PageTitle>Register - MojaMesara</PageTitle>
+<PageTitle>Registracija - MojaMesara</PageTitle>
 
-<h1>Register</h1>
+<div class="container auth-page">
+  <div class="auth-card card">
+    <div class="auth-form">
+      <h1>Napravi nalog</h1>
+      <p class="muted">Besplatno je i traje manje od minuta.</p>
 
-<EditForm EditContext="_editContext" OnValidSubmit="RegisterAsync" class="account-form">
-  <DataAnnotationsValidator />
+      <EditForm EditContext="_editContext" OnValidSubmit="RegisterAsync" class="form" novalidate>
+        <DataAnnotationsValidator />
 
-  <fieldset>
-    <legend>I am a</legend>
-    <InputRadioGroup @bind-Value="_request.Role">
-      <label><InputRadio Value="AuthRoles.Customer" /> Customer</label>
-      <label><InputRadio Value="AuthRoles.ShopOwner" /> Butcher shop</label>
-    </InputRadioGroup>
-  </fieldset>
+        <fieldset class="form-field">
+          <legend class="form-label">Ja sam</legend>
+          <InputRadioGroup @bind-Value="_request.Role">
+            <div class="choice-group">
+              <label class="choice">
+                <InputRadio Value="AuthRoles.Customer" />
+                <span class="choice-title">Kupac</span>
+                <span class="choice-text">Naručujem meso iz mesara u svom kraju.</span>
+              </label>
+              <label class="choice">
+                <InputRadio Value="AuthRoles.ShopOwner" />
+                <span class="choice-title">Mesar</span>
+                <span class="choice-text">Prodajem svoju ponudu preko MojeMesare.</span>
+              </label>
+            </div>
+          </InputRadioGroup>
+        </fieldset>
 
-  <label for="email">Email</label>
-  <InputText id="email" type="email" autocomplete="username" @bind-Value="_request.Email" />
-  <ValidationMessage For="() => _request.Email" />
+        <div class="form-field">
+          <label for="email">Email adresa</label>
+          <InputText id="email" type="email" autocomplete="username" placeholder="ime@primer.rs" @bind-Value="_request.Email" />
+          <ValidationMessage For="() => _request.Email" />
+        </div>
 
-  <label for="password">Password (at least 8 characters)</label>
-  <InputText id="password" type="password" autocomplete="new-password" @bind-Value="_request.Password" />
-  <ValidationMessage For="() => _request.Password" />
+        <div class="form-field">
+          <label for="password">Lozinka</label>
+          <div class="password-field">
+            <InputText id="password" type="@PasswordInputType" autocomplete="new-password" aria-describedby="password-hint" @bind-Value="_request.Password" />
+            <button type="button" class="password-toggle" @onclick="TogglePassword" aria-pressed="@PasswordShownState">@PasswordToggleLabel</button>
+          </div>
+          <span id="password-hint" class="form-hint">Najmanje 8 karaktera, sa velikim i malim slovom i brojem.</span>
+          <ValidationMessage For="() => _request.Password" />
+        </div>
 
-  @if (_error is not null)
-  {
-    <p class="error" role="alert">@_error</p>
-  }
+        @if (_error is not null)
+        {
+          <div class="alert alert-error error" role="alert">@_error</div>
+        }
 
-  <button type="submit" disabled="@_isBusy">Create account</button>
-</EditForm>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" disabled="@_isBusy">
+          @if (_isBusy)
+          {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          Napravi nalog
+        </button>
+      </EditForm>
 
-<p>Already registered? <a href="account/login">Sign in</a></p>
+      <p class="auth-switch">Već imaš nalog? <a href="account/login">Prijavi se</a></p>
+    </div>
+
+    <aside class="auth-aside" aria-hidden="true">
+      <img src="_content/MojaMesara.UI/images/auth.svg" alt="" width="360" height="300" />
+      <h2>Pridruži se lokalnoj zajednici</h2>
+      <p>Kupci pronalaze najbolje mesare u kraju, a mesari nove kupce.</p>
+    </aside>
+  </div>
+</div>

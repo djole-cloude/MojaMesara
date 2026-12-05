@@ -1,80 +1,86 @@
 ---
-title: "Style Guide — UI"
+title: "UI Style Guide"
 category: "standards/style-guide"
-tags: [standards, ui, css, design-system, overlay]
-summary: "TEMPLATE: the project's visual design system — colour and spacing tokens, typography, layout grid, component usage rules and responsive breakpoints — for every UI change."
+tags: [ui, design, css, ux, accessibility, copy, serbian]
+summary: "MojaMesara's visual and UX rules: Serbian Latin UI copy, design tokens and components in app.css, page patterns, illustrations as hand-made SVG, and the accessibility and responsiveness checks every screen passes."
 ---
 
-# Style Guide — UI
-
-> Delete this banner. The generic UI rules (component structure, responsive patterns, accessibility basics) live in the active UI and UI-components modules (`stack.ui` = `{{stack.ui}}`, `stack.ui_components` = `{{stack.ui_components}}`). This file is the **project's design system**: what this product looks like. If `stack.ui` is `none`, delete this file and its row in `00_INDEX.md`.
+# UI Style Guide
 
 ## Purpose
 
-<!-- FILL: One paragraph: who designs the UI, where the source of truth lives (design file, CSS variables, theme file), and the rule for agents ("never introduce a colour or spacing value that is not a token"). -->
+How every screen of {{project.name}} looks, reads and behaves, so new features match the existing ones without inventing a style. The Blazor module ([[blazor-wasm]]) sets the component rules; this file sets the look, the copy and the UX bar.
 
 ## Core Concepts
 
-### Tokens
+### Language of the UI
 
-<!-- FILL: The design tokens as they are named in code (CSS custom properties, theme variables). Only tokens; no raw values elsewhere. -->
+- **All user-facing text is Serbian in Latin script**: page titles, headings, labels, buttons, hints, validation and error messages, empty states. Informal "ti" ("Pronađi mesaru", "Prijavi se").
+- Code, identifiers, comments, commits and this knowledge base stay English (`agent.artifact_language`).
+- Server messages a user can see (account errors, Identity password rules via `SerbianIdentityErrorDescriber`, DTO validation `ErrorMessage`) are Serbian too.
 
-| Token | Value | Use |
+### Design tokens
+
+All colors, fonts, radii, shadows and spacing are CSS custom properties on `:root` in `{{solution.projects.ui_host}}/wwwroot/css/app.css`. Never hard-code a color or size that a token covers.
+
+| Token group | Values | Use |
 |---|---|---|
-| `--color-primary` | | primary actions |
-| `--space-2` | | default gap |
+| Brand | `--color-brand` #9b2335, `--color-brand-strong`, `--color-brand-soft` | primary actions, links, active nav, accents |
+| Accent | `--color-accent` #c8963e (brass), `--color-accent-soft` | badges, highlights, ratings |
+| Neutrals | `--color-bg` cream, `--color-surface`, `--color-surface-alt`, `--color-text`, `--color-text-muted`, `--color-border` | page, cards, text |
+| State | `--color-success`, `--color-danger`, `--color-danger-soft`, `--color-focus` | feedback, focus rings |
+| Type | `--font-display` (serif, headings), `--font-body` (system UI) | no web fonts: nothing loads from a third party |
+| Space | `--space-1` … `--space-8` | margins, gaps, padding |
+| Shape | `--radius-sm/md/lg`, `--shadow-sm/md/lg` | cards, inputs, buttons |
 
-### Typography
+### Components (classes in app.css)
 
-<!-- FILL: Font families, the type scale, heading levels and where each is used. -->
+| Class | What it is |
+|---|---|
+| `container`, `section`, `section-alt`, `section-header`, `eyebrow`, `lead`, `muted` | page structure and typography |
+| `grid grid-2/3/4` | responsive card grids (1 column on phones) |
+| `btn` + `btn-primary` / `btn-secondary` / `btn-ghost`, `btn-lg`, `btn-block` | every button and button-like link |
+| `card`, `card-body`, `card-interactive` | content cards; interactive ones lift on hover |
+| `badge`, `badge-brand` | small labels (city, status, "Primer prikaza") |
+| `form`, `form-field`, `form-label`, `form-hint`, `choice-group` + `choice` | forms; radio choices as selectable cards |
+| `alert alert-error` | inline error with `role="alert"` |
+| `spinner` | busy state inside a button |
+| `auth-page`, `auth-card`, `auth-form`, `auth-aside` | sign-in and registration layout |
+| `state-page` | not found, not authorized, empty states |
 
-| Level | Size / weight | Use |
-|---|---|---|
-| | | |
-
-### Where styles live
-
-<!-- FILL: Global stylesheet, theme file, scoped CSS conventions (`*.razor.css`), the order in which they load, and what may never be overridden. -->
+Feature-specific layout goes in the component's `.razor.css`; anything a second feature would reuse moves to `app.css`.
 
 ## How It Works
 
-### Layout
+### Page patterns
 
-<!-- FILL: Page shell, navigation, grid, standard page anatomy (header, filters, grid, detail panel), and the components every page reuses. -->
+- **Header**: logo, primary nav, account area; collapses into a menu button below 56rem, the menu closes on navigation.
+- **Every page** has one `h1` (focused on navigation), a `PageTitle` of the form "<Stranica> - MojaMesara", and base-relative links only.
+- **Forms**: label above input, hint under it, validation message under the hint; the submit button shows a spinner and is disabled while busy; errors appear in an `alert` above the button; failed saves stay on the page.
+- **Demo content** (sample shops on the home page) carries a visible "Primer prikaza" badge until real data replaces it.
 
-### Component usage rules
+### Illustrations
 
-<!-- FILL: For each component-library control the project uses heavily (grid, form, dialog, notification): the standard configuration, what is forbidden, and the wrapper component if one exists. -->
+All images are hand-made SVG in `{{solution.projects.ui}}/wwwroot/images/` (served as `_content/MojaMesara.UI/images/...`), drawn in the brand palette. No stock photos, no images copied from the web. Decorative images use `alt=""`; meaningful ones get a Serbian `alt`.
 
-| Control | Standard usage | Do not |
-|---|---|---|
-| | | |
+### UX checklist for every new screen
 
-### Responsive breakpoints
-
-<!-- FILL: Breakpoints and the device classes they map to; which screens must work on phone or tablet (link the users in what-is.md). -->
-
-| Breakpoint | Width | Target |
-|---|---|---|
-| | | |
-
-### States and feedback
-
-<!-- FILL: Loading, empty, error, success and conflict states: what each looks like and which component shows it. -->
-
-### Accessibility
-
-<!-- FILL: Contrast target, focus handling, keyboard support, labels. -->
-
-## Examples
-
-<!-- FILL: Two or three real pages that follow the guide well, as paths. -->
+- Works at 360px width without horizontal scroll; tap targets at least 44px high.
+- Keyboard: every action reachable by Tab, visible focus ring, skip link to content.
+- Every async action has a busy state, a success path and a readable Serbian error.
+- Empty states say what to do next, with a button.
+- Color is never the only signal (icons or text next to it); text contrast at least 4.5:1.
+- `prefers-reduced-motion` is respected (app.css disables animations).
 
 ## Trade-offs and Decisions
 
-<!-- FILL: Design decisions with reasons (e.g. "dense grids over cards because planners compare many rows"). -->
+- **No component library** (`stack.ui_components: none`): a small own design system keeps the bundle light and the look specific to the product.
+- **System fonts** over web fonts: no third-party request, fast first paint; the serif display stack gives the artisan feel.
+- **Cream background, deep red brand**: reads as a butcher shop without looking like a supermarket chain.
 
 ## Related Files
 
+- [[blazor-wasm]]
 - [[what-is]]
-- [[gotchas]]
+- [[authentication]]
+- [[build-and-run]]
