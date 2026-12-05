@@ -131,7 +131,7 @@ git:
   agents_may_push_feature_branches: true   # owner allowed agents to push feature branches; never dev/main
   agent_memory_branch: agents/memory
   agent_reports_branch: agents/reports
-  ci_workflow_names: []
+  ci_workflow_names: ["CI"]               # .github/workflows/ci.yml; watched by routines A1 and A2
   environments: []
 
 release:
@@ -176,7 +176,10 @@ tools:
   roslyn_navigator: false
   mcp_servers: []
 
-routines: []
+routines:
+  - { id: A000001, short: A1, name: "CI watchman", doc: docs/kb-project/09_ROUTINES/A000001.md }
+  - { id: A000002, short: A2, name: "CI triage", doc: docs/kb-project/09_ROUTINES/A000002.md }
+  - { id: A000003, short: A3, name: "KB audit", doc: docs/kb-project/09_ROUTINES/A000003.md }
 
 harness:
   hooks:

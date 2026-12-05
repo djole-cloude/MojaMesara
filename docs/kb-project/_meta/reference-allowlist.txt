@@ -15,3 +15,4 @@ I{Name}ApiClient.cs
 
 # Local, git-ignored output of the InstructionsLoaded hook (created on first use)
 .claude/logs*
+docs/agents/

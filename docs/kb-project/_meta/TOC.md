@@ -50,7 +50,10 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 
 ## 09 Routines
 
-- [Project Routines](../09_ROUTINES/README.md) — TEMPLATE: the index of this project's scheduled agent routines — one contract file per entry in project.yaml routines, written from the core routine template — and how they are called.
+- [A000001 (A1) — CI watchman](../09_ROUTINES/A000001.md) — Operating contract of A000001 (A1), the mechanical-tier routine that checks the GitHub Actions workflow CI on dev and main for red runs since its last check and hands them to A2; it writes nothing on GitHub. Load only when A000001 (short A1) is called.
+- [A000002 (A2) — CI triage](../09_ROUTINES/A000002.md) — Operating contract of A000002 (A2), the mid-tier routine that analyses a red CI run, classifies every failure, files one issue and, when every failure is a test out of date or a mechanical break, opens a narrow fix PR to dev that a human merges. Load only when A000002 (short A2) is called.
+- [A000003 (A3) — KB audit](../09_ROUTINES/A000003.md) — Operating contract of A000003 (A3), the mid-tier routine that runs the kb-audit workflow against origin/dev, checks the knowledge base, project.yaml and .claude/ against the code, and commits one report to agents/reports with a standing PR; it changes no code or KB file. Load only when A000003 (short A3) is called.
+- [Project Routines](../09_ROUTINES/README.md) — The index of MojaMesara's routines: CI watchman (A1), CI triage (A2) and KB audit (A3), run on demand from a session for now, watching the GitHub Actions workflow CI; how they are called and what they may write.
 
 ## 09 Tools
 

@@ -111,9 +111,24 @@
       "summary": "TEMPLATE: how a release reaches each environment — CI workflows, artifacts, the deploy steps, database migrations, smoke test and rollback — matching project.yaml git.environments and release."
     },
     {
+      "path": "09_ROUTINES/A000001.md",
+      "title": "A000001 (A1) — CI watchman",
+      "summary": "Operating contract of A000001 (A1), the mechanical-tier routine that checks the GitHub Actions workflow CI on dev and main for red runs since its last check and hands them to A2; it writes nothing on GitHub. Load only when A000001 (short A1) is called."
+    },
+    {
+      "path": "09_ROUTINES/A000002.md",
+      "title": "A000002 (A2) — CI triage",
+      "summary": "Operating contract of A000002 (A2), the mid-tier routine that analyses a red CI run, classifies every failure, files one issue and, when every failure is a test out of date or a mechanical break, opens a narrow fix PR to dev that a human merges. Load only when A000002 (short A2) is called."
+    },
+    {
+      "path": "09_ROUTINES/A000003.md",
+      "title": "A000003 (A3) — KB audit",
+      "summary": "Operating contract of A000003 (A3), the mid-tier routine that runs the kb-audit workflow against origin/dev, checks the knowledge base, project.yaml and .claude/ against the code, and commits one report to agents/reports with a standing PR; it changes no code or KB file. Load only when A000003 (short A3) is called."
+    },
+    {
       "path": "09_ROUTINES/README.md",
       "title": "Project Routines",
-      "summary": "TEMPLATE: the index of this project's scheduled agent routines — one contract file per entry in project.yaml routines, written from the core routine template — and how they are called."
+      "summary": "The index of MojaMesara's routines: CI watchman (A1), CI triage (A2) and KB audit (A3), run on demand from a session for now, watching the GitHub Actions workflow CI; how they are called and what they may write."
     },
     {
       "path": "09_TOOLS/roslyn-calibration.md",

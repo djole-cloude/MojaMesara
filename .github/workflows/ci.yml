@@ -1,0 +1,73 @@
+# The PR gate from project.yaml (pr_gate.steps), run on GitHub: build with analyzers as errors,
+# formatting, unit, architecture, bUnit and integration tests (PostgreSQL through Testcontainers).
+# The routines in docs/kb-project/09_ROUTINES watch this workflow by its name, "CI".
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: PR gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET (version from global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore src/MojaMesara.slnx
+
+      # Build output goes to a file (pr_gate.build_log_rule); on failure the errors are printed and the
+      # whole log is uploaded as an artifact.
+      - name: Build
+        run: |
+          set -o pipefail
+          if ! dotnet build src/MojaMesara.slnx --no-restore > build.log 2>&1; then
+            grep -E ': (error|warning) ' build.log | sort -u | head -50
+            exit 1
+          fi
+          grep -E 'Warning\(s\)|Error\(s\)' build.log
+
+      - name: Format
+        run: dotnet format src/MojaMesara.slnx --verify-no-changes --no-restore
+
+      - name: Unit tests
+        run: dotnet test --project src/MojaMesara.Tests.Unit --no-build
+
+      - name: Architecture tests
+        run: dotnet test --project src/MojaMesara.Tests.Architecture --no-build
+
+      - name: Blazor tests
+        run: dotnet test --project src/MojaMesara.Tests.Blazor --no-build
+
+      - name: Integration tests (PostgreSQL via Testcontainers)
+        run: dotnet test --project src/MojaMesara.Tests.Integration --no-build
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 14
