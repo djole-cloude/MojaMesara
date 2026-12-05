@@ -1,7 +1,11 @@
 using AwesomeAssertions;
+using ForEach.Conduit.DependencyInjection;
 using ForEach.Conduit.Dispatching;
 using Microsoft.Extensions.DependencyInjection;
+using MojaMesara.Application.Abstractions;
 using MojaMesara.Application.Extensions;
+using MojaMesara.Domain.Aggregates.Shops;
+using NSubstitute;
 
 namespace MojaMesara.Tests.Unit.Application;
 
@@ -14,6 +18,22 @@ public sealed class ApplicationLayerRegistrationTests
         using var provider = new ServiceCollection().AddApplicationLayer().BuildServiceProvider();
 
         provider.GetService<IQueryDispatcher>().Should().NotBeNull();
+    }
+
+    [Fact]
+    public void EveryQueryAndCommandInApplicationHasARegisteredHandler()
+    {
+        var services = new ServiceCollection().AddApplicationLayer();
+        services.AddSingleton(Substitute.For<IReadOnlyRepository<Shop>>());
+        services.AddSingleton(Substitute.For<IRepository<Shop>>());
+        services.AddSingleton(Substitute.For<IUnitOfWork>());
+        services.AddSingleton(Substitute.For<ICurrentUser>());
+        services.AddSingleton(TimeProvider.System);
+        using var provider = services.BuildServiceProvider();
+
+        var act = () => provider.ValidateConduitHandlers(typeof(MojaMesara.Application.Extensions.ServiceCollectionExtensions).Assembly);
+
+        act.Should().NotThrow();
     }
 
     [Fact]

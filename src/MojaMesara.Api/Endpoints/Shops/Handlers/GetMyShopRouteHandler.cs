@@ -8,7 +8,7 @@ namespace MojaMesara.Api.Endpoints.Shops.Handlers;
 
 internal static class GetMyShopRouteHandler
 {
-    [ProducesResponseType<ShopDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<MyShopDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

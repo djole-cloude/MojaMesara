@@ -6,26 +6,26 @@ using MojaMesara.Domain.Aggregates.Shops;
 namespace MojaMesara.Application.Shops.Queries;
 
 /// <summary>The signed-in owner's shop. NotFound until the owner has created one.</summary>
-public sealed record GetMyShopQuery : IQuery<ShopDto>;
+public sealed record GetMyShopQuery : IQuery<MyShopDto>;
 
 internal sealed class GetMyShopQueryHandler(
     IReadOnlyRepository<Shop> shopRepository,
-    ICurrentUser currentUser) : IQueryHandler<GetMyShopQuery, ShopDto>
+    ICurrentUser currentUser) : IQueryHandler<GetMyShopQuery, MyShopDto>
 {
-    public async ValueTask<ValueResult<ShopDto>> Handle(GetMyShopQuery query, CancellationToken cancellationToken = default)
+    public async ValueTask<ValueResult<MyShopDto>> Handle(GetMyShopQuery query, CancellationToken cancellationToken = default)
     {
         if (currentUser.UserId is not { } ownerUserId)
         {
-            return ValueResult<ShopDto>.Failure(Error.Unauthorized("Sign in to see your shop."));
+            return ValueResult<MyShopDto>.Failure(Error.Unauthorized("Sign in to see your shop."));
         }
 
         var dto = await shopRepository.SingleOrDefaultAsync(
             shop => shop.OwnerUserId == ownerUserId,
-            ShopMapper.ToDtoProjection,
+            ShopMapper.ToMyShopProjection,
             cancellationToken).ConfigureAwait(false);
 
         return dto is null
-            ? ValueResult<ShopDto>.Failure(Error.NotFound("You have no shop yet."))
-            : ValueResult<ShopDto>.Success(dto);
+            ? ValueResult<MyShopDto>.Failure(Error.NotFound("You have no shop yet."))
+            : ValueResult<MyShopDto>.Success(dto);
     }
 }

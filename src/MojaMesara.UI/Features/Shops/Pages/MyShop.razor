@@ -1,0 +1,75 @@
+@page "/my-shop"
+@attribute [Authorize(Roles = AuthRoles.ShopOwner)]
+
+<PageTitle>Moja mesara - MojaMesara</PageTitle>
+
+<h1>Moja mesara</h1>
+
+@if (_loadError is not null)
+{
+  <p class="error" role="alert">@_loadError</p>
+}
+else if (_editContext is null)
+{
+  <p class="loading">Učitavanje…</p>
+}
+else
+{
+  @if (_isNew)
+  {
+    <p class="intro">Još nemate mesaru. Popunite podatke i sačuvajte da biste je otvorili.</p>
+  }
+
+  <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" class="shop-form">
+    <DataAnnotationsValidator />
+
+    <div class="form-field">
+      <label for="name">Naziv</label>
+      <InputText id="name" @bind-Value="_request.Name" />
+      <ValidationMessage For="() => _request.Name" />
+    </div>
+
+    <div class="form-field">
+      <label for="street">Ulica i broj</label>
+      <InputText id="street" autocomplete="street-address" @bind-Value="_request.Street" />
+      <ValidationMessage For="() => _request.Street" />
+    </div>
+
+    <div class="form-field">
+      <label for="city">Grad</label>
+      <InputText id="city" autocomplete="address-level2" @bind-Value="_request.City" />
+      <ValidationMessage For="() => _request.City" />
+    </div>
+
+    <div class="form-field">
+      <label for="postal-code">Poštanski broj</label>
+      <InputText id="postal-code" autocomplete="postal-code" @bind-Value="_request.PostalCode" />
+      <ValidationMessage For="() => _request.PostalCode" />
+    </div>
+
+    <div class="form-field">
+      <label for="phone">Telefon</label>
+      <InputText id="phone" type="tel" autocomplete="tel" @bind-Value="_request.Phone" />
+      <ValidationMessage For="() => _request.Phone" />
+    </div>
+
+    <div class="form-field">
+      <label for="description">Opis</label>
+      <InputTextArea id="description" rows="4" @bind-Value="_request.Description" />
+      <ValidationMessage For="() => _request.Description" />
+    </div>
+
+    <OpeningHoursEditor Hours="_request.OpeningHours" />
+
+    @if (_error is not null)
+    {
+      <p class="error" role="alert">@_error</p>
+    }
+    @if (_saved)
+    {
+      <p class="success" role="status">Sačuvano.</p>
+    }
+
+    <button type="submit" class="save" disabled="@_isSaving">Sačuvaj</button>
+  </EditForm>
+}

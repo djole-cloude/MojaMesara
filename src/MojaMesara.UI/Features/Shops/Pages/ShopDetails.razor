@@ -1,0 +1,57 @@
+@page "/shops/{ShopId:guid}"
+@attribute [AllowAnonymous]
+
+<PageTitle>@(_shop?.Name ?? "Mesara") - MojaMesara</PageTitle>
+
+<p><a href="shops" class="back">Sve mesare</a></p>
+
+@if (_error is not null)
+{
+  <p class="error" role="alert">@_error</p>
+}
+else if (_shop is null)
+{
+  <p class="loading">Učitavanje…</p>
+}
+else
+{
+  <article class="shop-details">
+    <h1>@_shop.Name</h1>
+
+    <section class="shop-contact">
+      <h2>Adresa</h2>
+      <address>
+        @_shop.Street<br />
+        @_shop.PostalCode @_shop.City
+        @if (_shop.Phone is not null)
+        {
+          <br />
+          <a href="@($"tel:{_shop.Phone}")" class="shop-phone">@_shop.Phone</a>
+        }
+      </address>
+    </section>
+
+    @if (_shop.Description is not null)
+    {
+      <section class="shop-description">
+        <h2>O nama</h2>
+        <p>@_shop.Description</p>
+      </section>
+    }
+
+    <section class="shop-hours">
+      <h2>Radno vreme</h2>
+      <table class="opening-hours">
+        <tbody>
+          @foreach (var day in ShopText.MondayFirst(_shop.OpeningHours))
+          {
+            <tr data-day="@day.Day">
+              <th scope="row">@ShopText.DayName(day.Day)</th>
+              <td>@ShopText.Hours(day)</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </article>
+}

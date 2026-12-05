@@ -10,11 +10,14 @@ internal static class ApiErrorMessage
 
     private const string Fallback = "Something went wrong. Please try again.";
 
-    internal static string From(ApiException exception)
+    internal static string From(ApiException exception) => From(exception, Fallback);
+
+    /// <summary>As <see cref="From(ApiException)"/>, with the caller's text when the response carries no message.</summary>
+    internal static string From(ApiException exception, string fallback)
     {
         if (string.IsNullOrWhiteSpace(exception.Content))
         {
-            return Fallback;
+            return fallback;
         }
 
         try
@@ -45,6 +48,6 @@ internal static class ApiErrorMessage
             // Not Problem Details (a proxy error page, for example): fall through to the generic message.
         }
 
-        return Fallback;
+        return fallback;
     }
 }

@@ -13,9 +13,9 @@ public static partial class ServiceCollectionExtensions
     {
         services.AddQueryHandler<ListShopsQuery, PagedResult<ShopSummaryDto>, ListShopsQueryHandler>();
         services.AddQueryHandler<GetShopByIdQuery, ShopDto, GetShopByIdQueryHandler>();
-        services.AddQueryHandler<GetMyShopQuery, ShopDto, GetMyShopQueryHandler>();
-        services.AddCommandHandler<CreateMyShopCommand, ShopDto, CreateMyShopCommandHandler>();
-        services.AddCommandHandler<UpdateMyShopCommand, ShopDto, UpdateMyShopCommandHandler>();
+        services.AddQueryHandler<GetMyShopQuery, MyShopDto, GetMyShopQueryHandler>();
+        services.AddCommandHandler<CreateMyShopCommand, MyShopDto, CreateMyShopCommandHandler>();
+        services.AddCommandHandler<UpdateMyShopCommand, MyShopDto, UpdateMyShopCommandHandler>();
         return services;
     }
 }

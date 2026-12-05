@@ -9,6 +9,8 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="MojaMesara.Tests.Unit" />
+    <!-- The SQL translation tests compile the mapper projections against the real EF model. -->
+    <InternalsVisibleTo Include="MojaMesara.Tests.Integration" />
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 </Project>

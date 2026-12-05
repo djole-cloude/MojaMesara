@@ -1,0 +1,49 @@
+@page "/shops"
+@attribute [AllowAnonymous]
+
+<PageTitle>Mesare - MojaMesara</PageTitle>
+
+<section class="shops">
+  <h1>Mesare</h1>
+
+  <form class="shop-filter" @onsubmit="Search">
+    <label for="city">Grad</label>
+    <input id="city" type="search" @bind="_cityInput" />
+    <button type="submit">Pretraži</button>
+  </form>
+
+  @if (_error is not null)
+  {
+    <p class="error" role="alert">@_error</p>
+  }
+  else if (_page is null)
+  {
+    <p class="loading">Učitavanje…</p>
+  }
+  else if (_page.Items.Count == 0)
+  {
+    <p class="empty">Nema mesara za zadati kriterijum.</p>
+  }
+  else
+  {
+    <ul class="shop-list">
+      @foreach (var shop in _page.Items)
+      {
+        <li class="shop-card">
+          <h2><a href="@($"shops/{shop.ShopId}")">@shop.Name</a></h2>
+          <p class="shop-address">@shop.Street, @shop.City</p>
+          @if (shop.Phone is not null)
+          {
+            <p class="shop-phone">@shop.Phone</p>
+          }
+        </li>
+      }
+    </ul>
+
+    <nav class="pager" aria-label="Stranice">
+      <button type="button" class="previous" disabled="@(!HasPrevious)" @onclick="PreviousPage">Prethodna</button>
+      <span class="page-number">Strana @_page.Page</span>
+      <button type="button" class="next" disabled="@(!HasNext)" @onclick="NextPage">Sledeća</button>
+    </nav>
+  }
+</section>

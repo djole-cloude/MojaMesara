@@ -3,6 +3,12 @@
 <div class="page">
   <header class="top-bar">
     <a href="./" class="brand">MojaMesara</a>
+    <nav class="main-nav" aria-label="Glavni meni">
+      <a href="shops" class="nav-shops">Mesare</a>
+      <AuthorizeView Roles="@AuthRoles.ShopOwner">
+        <a href="my-shop" class="nav-my-shop">Moja mesara</a>
+      </AuthorizeView>
+    </nav>
     <LoginDisplay />
   </header>
   <main class="content">

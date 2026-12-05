@@ -9,33 +9,33 @@ namespace MojaMesara.Application.Shops.Commands;
 /// Replaces the signed-in owner's shop profile. The shop is found by the current user only, so another
 /// owner's shop can never be addressed (invariant owner-only-writes); without a shop the answer is NotFound.
 /// </summary>
-public sealed record UpdateMyShopCommand(SaveShopRequest Request) : ICommand<ShopDto>;
+public sealed record UpdateMyShopCommand(SaveShopRequest Request) : ICommand<MyShopDto>;
 
 internal sealed class UpdateMyShopCommandHandler(
     IRepository<Shop> shopRepository,
     IUnitOfWork unitOfWork,
     ICurrentUser currentUser,
-    TimeProvider timeProvider) : ICommandHandler<UpdateMyShopCommand, ShopDto>
+    TimeProvider timeProvider) : ICommandHandler<UpdateMyShopCommand, MyShopDto>
 {
-    public async ValueTask<ValueResult<ShopDto>> Handle(UpdateMyShopCommand command, CancellationToken cancellationToken = default)
+    public async ValueTask<ValueResult<MyShopDto>> Handle(UpdateMyShopCommand command, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(command);
 
         if (currentUser.UserId is not { } ownerUserId)
         {
-            return ValueResult<ShopDto>.Failure(Error.Unauthorized("Sign in to change your shop."));
+            return ValueResult<MyShopDto>.Failure(Error.Unauthorized("Sign in to change your shop."));
         }
 
         if (command.Request is not { } request)
         {
-            return ValueResult<ShopDto>.Failure(Error.Validation("The shop profile is required."));
+            return ValueResult<MyShopDto>.Failure(Error.Validation("The shop profile is required."));
         }
 
         // Tracked read through the write repository: only the changed columns are written.
         var shop = await shopRepository.SingleOrDefaultAsync(s => s.OwnerUserId == ownerUserId, cancellationToken).ConfigureAwait(false);
         if (shop is null)
         {
-            return ValueResult<ShopDto>.Failure(Error.NotFound("You have no shop yet."));
+            return ValueResult<MyShopDto>.Failure(Error.NotFound("You have no shop yet."));
         }
 
         try
@@ -50,11 +50,11 @@ internal sealed class UpdateMyShopCommandHandler(
         }
         catch (ArgumentException ex)
         {
-            return ValueResult<ShopDto>.Failure(Error.Validation(ex.Message));
+            return ValueResult<MyShopDto>.Failure(Error.Validation(ex.Message));
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
-        return ValueResult<ShopDto>.Success(shop.MapToDto());
+        return ValueResult<MyShopDto>.Success(shop.MapToMyShopDto());
     }
 }

@@ -46,11 +46,37 @@ internal static class ShopMapper
         Phone = shop.Phone,
     };
 
-    // Declared after ToDtoProjection on purpose: static initializers run in textual order.
-    private static Func<Shop, ShopDto> CompiledToDto { get; } = ToDtoProjection.Compile();
+    /// <summary>Translatable projection to the owner's editable view, for repository reads.</summary>
+    internal static Expression<Func<Shop, MyShopDto>> ToMyShopProjection { get; } = shop => new MyShopDto
+    {
+        ShopId = shop.Id.Value,
+        Profile = new SaveShopRequest
+        {
+            Name = shop.Name,
+            Street = shop.Address.Street,
+            City = shop.Address.City,
+            PostalCode = shop.Address.PostalCode,
+            Phone = shop.Phone,
+            Description = shop.Description,
+            OpeningHours = shop.OpeningHours
+                .Select(hours => new OpeningHoursDto
+                {
+                    Day = hours.Day,
+                    IsClosed = hours.Opens == null,
+                    Opens = hours.Opens,
+                    Closes = hours.Closes,
+                })
+                .ToList(),
+        },
+        CreatedAt = shop.CreatedAt,
+        ChangedAt = shop.ChangedAt,
+    };
 
-    /// <summary>In-memory mapping of a loaded shop, the same shape as <see cref="ToDtoProjection"/>.</summary>
-    internal static ShopDto MapToDto(this Shop shop) => CompiledToDto(shop);
+    // Declared after the projections on purpose: static initializers run in textual order.
+    private static Func<Shop, MyShopDto> CompiledToMyShopDto { get; } = ToMyShopProjection.Compile();
+
+    /// <summary>In-memory mapping of a loaded shop, the same shape as <see cref="ToMyShopProjection"/>.</summary>
+    internal static MyShopDto MapToMyShopDto(this Shop shop) => CompiledToMyShopDto(shop);
 
     /// <summary>The address in the request. Throws <see cref="ArgumentException"/> for a missing part.</summary>
     internal static Address MapToAddress(this SaveShopRequest request) =>

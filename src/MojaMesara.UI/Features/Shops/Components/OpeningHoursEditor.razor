@@ -1,0 +1,30 @@
+<fieldset class="opening-hours-editor">
+  <legend>Radno vreme</legend>
+  <table class="opening-hours">
+    <thead>
+      <tr>
+        <th scope="col">Dan</th>
+        <th scope="col">@ShopText.Closed</th>
+        <th scope="col">Otvara</th>
+        <th scope="col">Zatvara</th>
+      </tr>
+    </thead>
+    <tbody>
+      @foreach (var day in ShopText.MondayFirst(Hours))
+      {
+        <tr data-day="@day.Day">
+          <th scope="row">@ShopText.DayName(day.Day)</th>
+          <td>
+            <input type="checkbox" class="closed" id="closed-@day.Day" aria-label="@($"{ShopText.DayName(day.Day)}: {ShopText.Closed}")" @bind="day.IsClosed" />
+          </td>
+          <td>
+            <input type="time" class="opens" aria-label="@($"{ShopText.DayName(day.Day)}: otvara")" @bind="day.Opens" @bind:format="HH:mm" disabled="@day.IsClosed" />
+          </td>
+          <td>
+            <input type="time" class="closes" aria-label="@($"{ShopText.DayName(day.Day)}: zatvara")" @bind="day.Closes" @bind:format="HH:mm" disabled="@day.IsClosed" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</fieldset>

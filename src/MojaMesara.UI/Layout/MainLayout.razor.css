@@ -13,6 +13,13 @@
   border-bottom: 1px solid #e5e5e5;
 }
 
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-right: auto;
+}
+
 .brand {
   font-weight: 600;
   text-decoration: none;
