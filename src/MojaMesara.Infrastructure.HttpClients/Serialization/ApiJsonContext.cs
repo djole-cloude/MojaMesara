@@ -1,6 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using MojaMesara.Contracts.Account;
+using MojaMesara.Contracts.Common;
+using MojaMesara.Contracts.Shops;
 
 namespace MojaMesara.Infrastructure.HttpClients.Serialization;
 
@@ -13,6 +15,12 @@ namespace MojaMesara.Infrastructure.HttpClients.Serialization;
 [JsonSerializable(typeof(LoginRequest))]
 [JsonSerializable(typeof(CurrentUserDto))]
 [JsonSerializable(typeof(Guid))]
+[JsonSerializable(typeof(PagedResult<ShopSummaryDto>))]
+[JsonSerializable(typeof(ShopSummaryDto))]
+[JsonSerializable(typeof(ShopDto))]
+[JsonSerializable(typeof(MyShopDto))]
+[JsonSerializable(typeof(OpeningHoursDto))]
+[JsonSerializable(typeof(SaveShopRequest))]
 public sealed partial class ApiJsonContext : JsonSerializerContext
 {
 }

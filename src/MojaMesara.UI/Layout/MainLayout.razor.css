@@ -31,6 +31,13 @@
   min-height: var(--header-height);
 }
 
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-right: auto;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;

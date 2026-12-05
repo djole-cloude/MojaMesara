@@ -14,10 +14,12 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 
 - [Project Architecture Docs — How They Are Organised](../02_ARCHITECTURE/README.md) — What goes in the overlay 02_ARCHITECTURE folder: one file per project-specific subsystem (auth specifics, messaging topology, integrations inventory, caching and job inventory, personal data, ADRs), never a copy of the core patterns.
 - [Authentication and Roles](../02_ARCHITECTURE/authentication.md) — How MojaMesara signs users in: ASP.NET Core Identity stores in PostgreSQL, an httpOnly SameSite=Strict session cookie issued by the API, which also serves the WebAssembly client from the same origin, two self-service roles, and protected-by-default endpoints.
+- [Persistence — Project Surface](../02_ARCHITECTURE/persistence.md) — The real repository and unit-of-work surface of MojaMesara (where the generic interfaces live, how their signatures differ from the core reference table, how Save decides insert versus update) and the known gaps.
 
 ## 03 Features
 
 - [Feature Docs — How They Are Organised](../03_FEATURES/README.md) — What goes in 03_FEATURES: one map per feature area with its code locations and the business rules that bite, the house style every feature doc follows, and the list of areas not documented yet.
+- [Shop Profile](../03_FEATURES/shop-profile.md) — A shop owner creates and edits the one public profile of their butcher shop (name, address, phone, description, weekly opening hours) and anyone can list and read profiles; the owner always comes from the current user, never from a route or body value.
 
 ## 04 Standards
 
@@ -36,7 +38,7 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 
 ## 07 Glossary
 
-- [Glossary](../07_GLOSSARY/terms.md) — TEMPLATE: one-line definitions of the project's domain terms, legacy names, abbreviations and external systems, answering 'what does X mean in this product?'.
+- [Glossary](../07_GLOSSARY/terms.md) — One-line definitions of MojaMesara's domain terms and the Serbian words that appear in the UI, answering 'what does X mean in this product?'.
 
 ## 08 Operations
 

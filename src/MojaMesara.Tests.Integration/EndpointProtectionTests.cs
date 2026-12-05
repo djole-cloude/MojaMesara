@@ -21,6 +21,8 @@ public sealed class EndpointProtectionTests(WebApplicationFactory<Program> facto
         "/v1/account/login",
         "/v1/account/me",
         "/v1/account/register",
+        "/v1/shops/",
+        "/v1/shops/{shopId:guid}",
         "{*path:nonfile}",
     ];
 
@@ -43,6 +45,24 @@ public sealed class EndpointProtectionTests(WebApplicationFactory<Program> facto
         using var client = factory.CreateClient();
 
         using var response = await client.PostAsync(new Uri("/v1/account/logout", UriKind.Relative), null, TestContext.Current.CancellationToken);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
+    [Theory]
+    [InlineData("GET")]
+    [InlineData("POST")]
+    [InlineData("PUT")]
+    public async Task MyShopWithoutSessionReturnsUnauthorized(string method)
+    {
+        using var client = factory.CreateClient();
+        using var request = new HttpRequestMessage(new HttpMethod(method), new Uri("/v1/shops/mine", UriKind.Relative));
+        if (method != "GET")
+        {
+            request.Content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+        }
+
+        using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
     }

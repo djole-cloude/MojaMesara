@@ -36,19 +36,13 @@ Every feature doc is created from core `_templates/feature.md` and has this shap
 
 ### Index of feature docs
 
-<!-- FILL: One row per feature doc. "Areas in code" names the Application feature folder(s) and the UI area(s), which often differ. -->
-
 | Doc | Feature | Areas in code |
 |---|---|---|
-| | | |
+| [[shop-profile]] | Shop profile: public list and details, the owner's create and edit | Application `Shops/`, UI `Features/Shops/` |
 
 ### Not documented yet
 
-<!-- FILL: Feature areas that exist in the code but have no doc. This list stops agents from mistaking "no doc" for "the feature does not exist". Write a doc for an area the first time a task touches it. -->
-
-| Area | Code location |
-|---|---|
-| | |
+Sign-in and registration are documented as a subsystem in [[authentication]], not as a feature. No other feature area exists in the code yet.
 
 ## Trade-offs and Decisions
 

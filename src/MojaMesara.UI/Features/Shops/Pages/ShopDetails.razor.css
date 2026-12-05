@@ -1,0 +1,102 @@
+.shop-page {
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.breadcrumb {
+  margin-bottom: var(--space-4);
+}
+
+.back {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shop-hero {
+  display: grid;
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .shop-hero {
+    grid-template-columns: minmax(16rem, 2fr) 3fr;
+    align-items: center;
+  }
+}
+
+.shop-hero-image {
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  object-fit: cover;
+}
+
+.shop-hero-text {
+  padding: var(--space-5);
+}
+
+.shop-hero-text h1 {
+  margin-top: var(--space-2);
+}
+
+.shop-hero-address {
+  margin: 0;
+}
+
+.shop-columns {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 56rem) {
+  .shop-columns {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.shop-main,
+.shop-side {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.shop-contact address {
+  margin-bottom: var(--space-4);
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.opening-hours {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.opening-hours th,
+.opening-hours td {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.opening-hours tr:last-child th,
+.opening-hours tr:last-child td {
+  border-bottom: 0;
+}
+
+.opening-hours td {
+  color: var(--color-text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.shop-main h2,
+.shop-side h2 {
+  font-size: 1.3rem;
+}

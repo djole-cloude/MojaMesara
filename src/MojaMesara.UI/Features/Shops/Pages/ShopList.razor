@@ -1,0 +1,83 @@
+@page "/shops"
+@attribute [AllowAnonymous]
+
+<PageTitle>Mesare - MojaMesara</PageTitle>
+
+<section class="page-band">
+  <div class="container">
+    <span class="eyebrow">Pronađi mesaru</span>
+    <h1>Mesare u tvom kraju</h1>
+    <p class="lead">Pogledaj ponudu, radno vreme i kontakt lokalnih mesara.</p>
+
+    <form class="shop-filter card" role="search" @onsubmit="Search">
+      <div class="form-field filter-field">
+        <label for="city">Grad</label>
+        <input id="city" type="search" placeholder="npr. Beograd" autocomplete="address-level2" @bind="_cityInput" />
+      </div>
+      <button type="submit" class="btn btn-primary">Pretraži</button>
+    </form>
+  </div>
+</section>
+
+<section class="section shops" aria-live="polite">
+  <div class="container">
+    @if (_error is not null)
+    {
+      <div class="alert alert-error error" role="alert">@_error</div>
+    }
+    else if (_page is null)
+    {
+      <p class="loading visually-hidden">Učitavanje...</p>
+      <ul class="grid grid-3 skeleton-list" aria-hidden="true">
+        @for (var i = 0; i < 3; i++)
+        {
+          <li class="card skeleton-card">
+            <div class="skeleton skeleton-image"></div>
+            <div class="card-body">
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line short"></div>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+    else if (_page.Items.Count == 0)
+    {
+      <div class="empty-state">
+        <img src="_content/MojaMesara.UI/images/shop-1.svg" alt="" width="240" height="144" />
+        <p class="empty">Nema mesara za zadati kriterijum.</p>
+        <p class="muted">Probaj drugi grad, ili ostavi polje prazno da vidiš sve mesare.</p>
+      </div>
+    }
+    else
+    {
+      <ul class="grid grid-3 shop-list">
+        @foreach (var (shop, index) in _page.Items.Select((s, i) => (s, i)))
+        {
+          <li class="card card-interactive shop-card">
+            <img src="@ShopImage(index)" alt="" width="400" height="240" class="shop-image" />
+            <div class="card-body">
+              <span class="badge badge-brand">@shop.City</span>
+              <h2 class="shop-name"><a href="@($"shops/{shop.ShopId}")" class="stretched-link">@shop.Name</a></h2>
+              <p class="shop-address muted">@shop.Street, @shop.City</p>
+              @if (shop.Phone is not null)
+              {
+                <p class="shop-phone">@shop.Phone</p>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+
+      <nav class="pager" aria-label="Stranice">
+        <button type="button" class="btn btn-secondary previous" disabled="@(!HasPrevious)" @onclick="PreviousPage">Prethodna</button>
+        <span class="page-number">Strana @_page.Page</span>
+        <button type="button" class="btn btn-secondary next" disabled="@(!HasNext)" @onclick="NextPage">Sledeća</button>
+      </nav>
+    }
+  </div>
+</section>
+
+@code {
+    private static string ShopImage(int index) => $"_content/MojaMesara.UI/images/shop-{(index % 3) + 1}.svg";
+}

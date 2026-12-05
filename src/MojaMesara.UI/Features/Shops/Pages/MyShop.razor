@@ -1,0 +1,97 @@
+@page "/my-shop"
+@attribute [Authorize(Roles = AuthRoles.ShopOwner)]
+
+<PageTitle>Moja mesara - MojaMesara</PageTitle>
+
+<div class="container my-shop-page">
+  <header class="page-heading">
+    <span class="eyebrow">Upravljanje</span>
+    <h1>Moja mesara</h1>
+    <p class="lead">Ovi podaci se prikazuju kupcima na stranici tvoje mesare.</p>
+  </header>
+
+  @if (_loadError is not null)
+  {
+    <div class="alert alert-error error" role="alert">@_loadError</div>
+  }
+  else if (_editContext is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+  }
+  else
+  {
+    @if (_isNew)
+    {
+      <div class="card card-body intro-card">
+        <p class="intro">Još nemaš mesaru na MojojMesari. Popuni podatke i sačuvaj da bi je otvorio, a kupci će je odmah videti.</p>
+      </div>
+    }
+
+    <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" class="form shop-form">
+      <DataAnnotationsValidator />
+
+      <section class="card card-body form-section">
+        <h2>Osnovni podaci</h2>
+        <div class="form-field">
+          <label for="name">Naziv mesare</label>
+          <InputText id="name" placeholder="npr. Mesara Kod Mileta" @bind-Value="_request.Name" />
+          <ValidationMessage For="() => _request.Name" />
+        </div>
+        <div class="form-field">
+          <label for="description">Opis</label>
+          <InputTextArea id="description" rows="4" placeholder="Po čemu je tvoja mesara posebna?" @bind-Value="_request.Description" />
+          <span class="form-hint">Kratko i konkretno: specijaliteti, poreklo mesa, priprema po želji.</span>
+          <ValidationMessage For="() => _request.Description" />
+        </div>
+      </section>
+
+      <section class="card card-body form-section">
+        <h2>Adresa i kontakt</h2>
+        <div class="form-field">
+          <label for="street">Ulica i broj</label>
+          <InputText id="street" autocomplete="street-address" @bind-Value="_request.Street" />
+          <ValidationMessage For="() => _request.Street" />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="city">Grad</label>
+            <InputText id="city" autocomplete="address-level2" @bind-Value="_request.City" />
+            <ValidationMessage For="() => _request.City" />
+          </div>
+          <div class="form-field">
+            <label for="postal-code">Poštanski broj</label>
+            <InputText id="postal-code" autocomplete="postal-code" inputmode="numeric" @bind-Value="_request.PostalCode" />
+            <ValidationMessage For="() => _request.PostalCode" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="phone">Telefon</label>
+          <InputText id="phone" type="tel" autocomplete="tel" placeholder="npr. 011 123 4567" @bind-Value="_request.Phone" />
+          <ValidationMessage For="() => _request.Phone" />
+        </div>
+      </section>
+
+      <section class="card card-body form-section">
+        <OpeningHoursEditor Hours="_request.OpeningHours" />
+      </section>
+
+      <div class="form-actions">
+        @if (_error is not null)
+        {
+          <div class="alert alert-error error" role="alert">@_error</div>
+        }
+        @if (_saved)
+        {
+          <p class="success" role="status">&#10003; Sačuvano. Kupci vide nove podatke.</p>
+        }
+        <button type="submit" class="btn btn-primary btn-lg save" disabled="@_isSaving">
+          @if (_isSaving)
+          {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          Sačuvaj
+        </button>
+      </div>
+    </EditForm>
+  }
+</div>

@@ -1,0 +1,58 @@
+.my-shop-page {
+  max-width: 48rem;
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.page-heading {
+  margin-bottom: var(--space-5);
+}
+
+.intro-card {
+  margin-bottom: var(--space-5);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.intro {
+  margin: 0;
+}
+
+.form-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form-section h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 36rem) {
+  .form-row {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.form-actions {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.success {
+  margin: 0;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}

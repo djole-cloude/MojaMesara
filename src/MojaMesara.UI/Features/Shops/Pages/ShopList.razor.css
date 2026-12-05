@@ -1,0 +1,91 @@
+.shop-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  max-width: 36rem;
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+}
+
+.filter-field {
+  flex: 1 1 14rem;
+}
+
+.shop-list,
+.skeleton-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shop-card {
+  position: relative;
+}
+
+.shop-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+
+.shop-name {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: 1.25rem;
+}
+
+.shop-name a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* The whole card is clickable through the heading link. */
+.stretched-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.shop-card:hover .shop-name a {
+  color: var(--color-brand);
+}
+
+.shop-address,
+.shop-phone {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.page-number {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.empty-state {
+  max-width: 28rem;
+  margin-inline: auto;
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.empty-state img {
+  margin: 0 auto var(--space-4);
+  border-radius: var(--radius-md);
+  opacity: 0.85;
+}
+
+.empty {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}

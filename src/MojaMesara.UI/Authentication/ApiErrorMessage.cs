@@ -8,7 +8,7 @@ internal static class ApiErrorMessage
 {
     internal const string Unreachable = "Server trenutno nije dostupan. Proveri internet vezu i pokušaj ponovo.";
 
-    private const string Fallback = "Nešto nije u redu. Pokušaj ponovo za trenutak.";
+    internal const string Fallback = "Nešto nije u redu. Pokušaj ponovo za trenutak.";
 
     internal static string From(ApiException exception)
     {

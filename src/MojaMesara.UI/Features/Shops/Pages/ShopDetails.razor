@@ -1,0 +1,76 @@
+@page "/shops/{ShopId:guid}"
+@attribute [AllowAnonymous]
+
+<PageTitle>@(_shop?.Name ?? "Mesara") - MojaMesara</PageTitle>
+
+<div class="container shop-page">
+  <p class="breadcrumb"><a href="shops" class="back">&larr; Sve mesare</a></p>
+
+  @if (_error is not null)
+  {
+    <div class="alert alert-error error" role="alert">@_error</div>
+  }
+  else if (_shop is null)
+  {
+    <p class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Učitavanje...</p>
+  }
+  else
+  {
+    <article class="shop-details">
+      <header class="shop-hero card">
+        <img src="_content/MojaMesara.UI/images/shop-1.svg" alt="" width="400" height="240" class="shop-hero-image" />
+        <div class="shop-hero-text">
+          <span class="badge badge-brand">@_shop.City</span>
+          <h1>@_shop.Name</h1>
+          <p class="muted shop-hero-address">@_shop.Street, @_shop.City</p>
+        </div>
+      </header>
+
+      <div class="shop-columns">
+        <div class="shop-main">
+          @if (_shop.Description is not null)
+          {
+            <section class="card card-body shop-description">
+              <h2>O nama</h2>
+              <p>@_shop.Description</p>
+            </section>
+          }
+
+          <section class="card card-body products-soon">
+            <h2>Ponuda</h2>
+            <p class="muted">Ponuda ove mesare uskoro stiže na MojuMesaru. Do tada je pozovi ili svrati u radnju.</p>
+          </section>
+        </div>
+
+        <aside class="shop-side">
+          <section class="card card-body shop-contact">
+            <h2>Adresa i kontakt</h2>
+            <address>
+              @_shop.Street<br />
+              @_shop.PostalCode @_shop.City
+            </address>
+            @if (_shop.Phone is not null)
+            {
+              <a href="@($"tel:{_shop.Phone}")" class="btn btn-primary btn-block shop-phone">Pozovi @_shop.Phone</a>
+            }
+          </section>
+
+          <section class="card card-body shop-hours">
+            <h2>Radno vreme</h2>
+            <table class="opening-hours">
+              <tbody>
+                @foreach (var day in ShopText.MondayFirst(_shop.OpeningHours))
+                {
+                  <tr data-day="@day.Day">
+                    <th scope="row">@ShopText.DayName(day.Day)</th>
+                    <td>@ShopText.Hours(day)</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        </aside>
+      </div>
+    </article>
+  }
+</div>

@@ -2,58 +2,45 @@
 title: "Glossary"
 category: "glossary"
 tags: [glossary, terms, definitions, domain]
-summary: "TEMPLATE: one-line definitions of the project's domain terms, legacy names, abbreviations and external systems, answering 'what does X mean in this product?'."
+summary: "One-line definitions of MojaMesara's domain terms and the Serbian words that appear in the UI, answering 'what does X mean in this product?'."
 ---
 
 # Glossary
 
-> Delete this banner. Domain terms only. Stack terms (the CQRS library's types, the HTTP-client library, the result type, the component library) are defined in the `## Glossary` section of their module; general .NET concepts are not defined at all.
-
 ## Purpose
 
-Definitions for terms that appear repeatedly in code, issues and conversations. Optimised for "what does X mean in {{project.name}}?", not for general software vocabulary.
+Definitions for terms that appear repeatedly in code, issues and conversations. Optimised for "what does X mean in {{project.name}}?", not for general software vocabulary. Stack terms (the CQRS library's types, the HTTP-client library, the result type) are defined in the `## Glossary` section of their module; general .NET concepts are not defined at all.
 
 ## Core Concepts
 
 ### Domain terms
 
-<!-- FILL: The canonical term as it appears in `{{solution.projects.domain}}`, alphabetical, one line each. Say which concepts are aggregate roots. When a term collides with a .NET type (Task, Action, Thread, Order in LINQ), say so and say how the code disambiguates it. -->
-
 | Term | Meaning |
 |---|---|
-| **TEMPLATE** | |
+| **Customer** | A user with the self-service role `Customer`; buys from shops. No customer aggregate exists yet |
+| **Daily opening hours** | `DailyOpeningHours`: a shop's opening and closing wall-clock time on one weekday, or closed. Child of `Shop` |
+| **My shop** | The signed-in shop owner's own shop, addressed as `/v1/shops/mine`; never by id on the write path |
+| **Normalized city** | `Shop.NormalizedCity`: the trimmed, upper-cased city used by the city filter |
+| **Owner** | The authenticated user an aggregate belongs to; for a shop, `Shop.OwnerUserId` (see [[owner-only-writes]]) |
+| **Shop** | Aggregate root `Shop`: one butcher shop's public profile. One per shop-owner account in v1 |
+| **Shop owner** | A user with the self-service role `ShopOwner`; may create and change exactly one shop |
+| **Shop profile** | The public data of a shop: name, address, phone, description, opening hours (see [[shop-profile]]) |
 
-### Statuses and lifecycles
+### UI vocabulary (Serbian, Latin script)
 
-<!-- FILL: The status values of the main aggregates and what each means to the business. A state diagram belongs in the feature doc; here, one line per value. -->
+The UI speaks Serbian; code, comments and the knowledge base stay English.
 
-| Status | Of | Meaning |
-|---|---|---|
-| | | |
-
-### Legacy and former names
-
-<!-- FILL: Names that still appear in storage, old code or user conversations but are no longer the spoken model. Mark them as "do not reintroduce". Delete the section when there is no legacy. -->
-
-| Former name | Current term | Where it still appears |
-|---|---|---|
-| | | |
-
-### Abbreviations
-
-| Abbreviation | Meaning |
+| UI word | Meaning |
 |---|---|
-| | |
-
-### External systems
-
-<!-- FILL: One line per external system as it is referred to in code and conversation; details in 02_ARCHITECTURE. -->
-
-| Name | What it is |
-|---|---|
-| | |
+| **Mesara / Mesare** | Butcher shop / shops (the shop list page) |
+| **Moja mesara** | My shop (the owner's page) |
+| **Radno vreme** | Opening hours |
+| **Zatvoreno** | Closed (a day without hours) |
+| **Grad** | City |
+| **Sačuvaj** | Save |
 
 ## Related Files
 
 - [[what-is]]
 - [[domain-conventions]]
+- [[shop-profile]]

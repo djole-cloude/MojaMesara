@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MojaMesara.Application.Abstractions;
 using MojaMesara.Infrastructure.Persistence.Identity;
+using MojaMesara.Infrastructure.Persistence.Repositories;
 
 namespace MojaMesara.Infrastructure.Persistence.Extensions;
 
@@ -28,6 +29,11 @@ public static class ServiceCollectionExtensions
                 }
             });
         });
+
+        // The only door to data for Application code (persistence_access: repository-only).
+        services.AddScoped(typeof(IReadOnlyRepository<>), typeof(ReadOnlyRepository<>));
+        services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;
     }

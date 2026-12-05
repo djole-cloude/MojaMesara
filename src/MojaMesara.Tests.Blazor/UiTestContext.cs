@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 using MojaMesara.Contracts.Account;
 using MojaMesara.Infrastructure.HttpClients.ApiClients.Account;
+using MojaMesara.Infrastructure.HttpClients.ApiClients.Shops;
 using MojaMesara.UI.Authentication;
 using NSubstitute;
 
@@ -20,12 +21,15 @@ public abstract class UiTestContext : BunitContext
         AccountApi.GetCurrentUserAsync(Arg.Any<CancellationToken>()).Returns(CurrentUserDto.Anonymous);
 
         Services.AddSingleton(AccountApi);
+        Services.AddSingleton(ShopsApi);
         Services.AddSingleton(new ApiAuthenticationStateProvider(AccountApi));
         Services.AddSingleton<TimeProvider>(Time);
         Authorization = AddAuthorization();
     }
 
     protected IAccountApiClient AccountApi { get; } = Substitute.For<IAccountApiClient>();
+
+    protected IShopsApiClient ShopsApi { get; } = Substitute.For<IShopsApiClient>();
 
     protected FakeTimeProvider Time { get; } = new();
 
