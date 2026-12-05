@@ -113,7 +113,7 @@
     {
       "path": "CLAUDE.tail.md",
       "title": "CLAUDE.md — Project Tail",
-      "summary": "Project-only additions to the generic CLAUDE.md: short, binding instructions that do not fit project.yaml, invariants or any KB file; read right after CLAUDE.md."
+      "summary": "Project-only additions to the generic CLAUDE.md for MojaMesara: agents may squash-merge a green pull request into dev, never into main."
     }
   ]
 }

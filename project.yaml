@@ -114,6 +114,10 @@ overrides:
     section: "Dependency direction"
     reason: "The API references the WebAssembly host project to serve the client from the same origin (SameSite=Strict cookie, no CORS); static hosting only, no UI types used in API code."
     doc: docs/kb-project/02_ARCHITECTURE/authentication.md
+  - core_file: 04_PROCESSES/release-process.md
+    section: "Feature flow"
+    reason: "Solo developer: an agent may squash-merge its own pull request into the integration branch when the full PR gate (including database-backed integration tests) is green; the production branch stays human-only. Also overrides the 'Humans merge' sentence of CLAUDE.md."
+    doc: docs/kb-project/CLAUDE.tail.md
 
 git:
   host: github
@@ -124,7 +128,7 @@ git:
   merge_into_integration: squash
   approvals_required: 0                 # solo developer; raise to 1 once a second reviewer joins
   agents_may_commit_on_feature_branches: true
-  agents_may_push_feature_branches: false
+  agents_may_push_feature_branches: true   # owner allowed agents to push feature branches; never dev/main
   agent_memory_branch: agents/memory
   agent_reports_branch: agents/reports
   ci_workflow_names: []

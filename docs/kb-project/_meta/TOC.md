@@ -59,4 +59,4 @@ Generated from `_meta/file-manifest.json`; do not edit by hand. Regenerate with
 
 ## Root
 
-- [CLAUDE.md — Project Tail](../CLAUDE.tail.md) — Project-only additions to the generic CLAUDE.md: short, binding instructions that do not fit project.yaml, invariants or any KB file; read right after CLAUDE.md.
+- [CLAUDE.md — Project Tail](../CLAUDE.tail.md) — Project-only additions to the generic CLAUDE.md for MojaMesara: agents may squash-merge a green pull request into dev, never into main.
