@@ -83,19 +83,25 @@ UI areas follow what the user sees (for example a shop page shows products), so 
 
 ### Feature folders (Application)
 
-None yet (0). Account work is an auth-transport exception and lives behind `IAccountService` (Application `Abstractions/`), not in a feature folder. The first features are expected around Shop, Product, Customer and Order (see [[what-is]]).
+One (1): `Shops` (`Commands/`, `Queries/`; see [[shop-profile]]). Account work is an auth-transport exception and lives behind `IAccountService` (Application `Abstractions/`), not in a feature folder. The next features are expected around Product, Customer and Order (see [[what-is]]).
+
+Shared Application folders: `Abstractions/` (ports: `ICurrentUser`, `IAccountService`, the repositories and the unit of work, see the project [[persistence]] overlay), `Mappers/`, `Extensions/`.
+
+### Domain areas
+
+One (1): `Aggregates/Shops/`. Base class `AggregateRoot<TId>` lives in `Common/`.
 
 ### API endpoint groups
 
-One (1): `Account` (`/v1/account`, see [[authentication]]).
+Two (2): `Account` (`/v1/account`, see [[authentication]]), `Shops` (`/v1/shops`).
 
 ### UI areas
 
-Two (2): `Account`, `Home`.
+Three (3): `Account`, `Home`, `Shops`.
 
 ### HTTP client areas
 
-One (1): `Account`. Every request and response type is also listed in `ApiJsonContext`.
+Two (2): `Account`, `Shops`. Every request and response type is also listed in `ApiJsonContext`.
 
 ## Regenerating this file
 

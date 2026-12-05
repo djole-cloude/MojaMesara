@@ -36,9 +36,19 @@
       "summary": "How MojaMesara signs users in: ASP.NET Core Identity stores in PostgreSQL, an httpOnly SameSite=Strict session cookie issued by the API, which also serves the WebAssembly client from the same origin, two self-service roles, and protected-by-default endpoints."
     },
     {
+      "path": "02_ARCHITECTURE/persistence.md",
+      "title": "Persistence — Project Surface",
+      "summary": "The real repository and unit-of-work surface of MojaMesara (where the generic interfaces live, how their signatures differ from the core reference table, how Save decides insert versus update) and the known gaps."
+    },
+    {
       "path": "03_FEATURES/README.md",
       "title": "Feature Docs — How They Are Organised",
       "summary": "What goes in 03_FEATURES: one map per feature area with its code locations and the business rules that bite, the house style every feature doc follows, and the list of areas not documented yet."
+    },
+    {
+      "path": "03_FEATURES/shop-profile.md",
+      "title": "Shop Profile",
+      "summary": "A shop owner creates and edits the one public profile of their butcher shop (name, address, phone, description, weekly opening hours) and anyone can list and read profiles; the owner always comes from the current user, never from a route or body value."
     },
     {
       "path": "04_STANDARDS/gotchas.md",
@@ -73,7 +83,7 @@
     {
       "path": "07_GLOSSARY/terms.md",
       "title": "Glossary",
-      "summary": "TEMPLATE: one-line definitions of the project's domain terms, legacy names, abbreviations and external systems, answering 'what does X mean in this product?'."
+      "summary": "One-line definitions of MojaMesara's domain terms and the Serbian words that appear in the UI, answering 'what does X mean in this product?'."
     },
     {
       "path": "08_OPERATIONS/break-glass-runbook.md",

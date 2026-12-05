@@ -29,7 +29,7 @@ The project specifics that core [[authorization-layers]] and [[security-auth]] l
 ```
 Browser (WASM, same origin) ──cookie──▶ API
   [0] fallback policy RequireAuthenticatedUser ....... no session → 401 (never a redirect)
-  [1] route policies ................................. none yet; add per feature with RequireAuthorization
+  [1] route policies ................................. per feature with RequireAuthorization (role ShopOwner on /v1/shops/mine) → 403
   [4] handler checks through ICurrentUser ............ ownership (invariant owner-only-writes)
 UI: AuthorizeView / AuthorizeRouteView ............... cosmetic only
 ```
@@ -47,7 +47,7 @@ These handlers call the account service directly instead of dispatching a comman
 
 ### Protected by default
 
-Every endpoint needs a signed-in user unless it carries `AllowAnonymous`. `EndpointProtectionTests` in `{{solution.projects.tests_integration}}` holds the allowlist of anonymous routes; a new anonymous endpoint fails it until it is added on purpose.
+Every endpoint needs a signed-in user unless it carries `AllowAnonymous`. `EndpointProtectionTests` in `{{solution.projects.tests_integration}}` holds the allowlist of anonymous routes; a new anonymous endpoint fails it until it is added on purpose. The public shop reads (`GET /v1/shops`, `GET /v1/shops/{shopId:guid}`) are on that list; a role-restricted route uses `RequireAuthorization(new AuthorizeAttribute { Roles = ... })` on the route, and the handler still checks the role through `ICurrentUser` where the rule is business-relevant (see [[shop-profile]]).
 
 ### Same-origin hosting
 
@@ -66,5 +66,6 @@ The API serves the WebAssembly client (`UseBlazorFrameworkFiles`, static files, 
 - [[authorization-layers]]
 - [[security-auth]]
 - [[owner-only-writes]]
+- [[shop-profile]]
 - [[solution-structure]]
 - [[build-and-run]]
